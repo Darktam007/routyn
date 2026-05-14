@@ -2,444 +2,522 @@
 <html lang="en" data-theme="light">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Routyn</title>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
 <style>
-*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+/* ═══════════════════════════════
+   RESET & ROOT
+═══════════════════════════════ */
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
 :root{
-  --bg:#F8F7FF;--bg2:#FFFFFF;--surface:#FFFFFF;--surface2:#F3F0FF;--surface3:#EDE9FE;
-  --purple:#7C3AED;--purple2:#6D28D9;--purple-light:rgba(124,58,237,0.1);--purple-mid:rgba(124,58,237,0.18);
-  --blue:#2563EB;--blue-light:rgba(37,99,235,0.1);
-  --green:#059669;--green-light:rgba(5,150,105,0.1);
-  --orange:#EA580C;--orange-light:rgba(234,88,12,0.1);
-  --red:#DC2626;--red-light:rgba(220,38,38,0.1);
-  --text:#0F0A1E;--text2:#3B2F6B;--text3:#6B7280;--text4:#9CA3AF;
-  --border:#E5E0FF;--border2:#C4B5FD;
-  --shadow:0 2px 8px rgba(124,58,237,0.08),0 8px 24px rgba(124,58,237,0.06);
-  --shadow-sm:0 1px 3px rgba(0,0,0,0.06);
-  --nav-h:68px;--radius:18px;--radius-sm:12px;--radius-xs:8px;--radius-full:999px
+  --p:#6C3CE1;--p2:#5A2FBF;--p-lo:rgba(108,60,225,.1);--p-mid:rgba(108,60,225,.18);
+  --blue:#2563EB;--blue-lo:rgba(37,99,235,.1);
+  --green:#059669;--green-lo:rgba(5,150,105,.1);
+  --orange:#EA580C;--orange-lo:rgba(234,88,12,.1);
+  --red:#DC2626;--red-lo:rgba(220,38,38,.1);
+  --bg:#F7F5FF;--surface:#FFFFFF;--s2:#F0EBFF;--s3:#E8E0FF;
+  --txt:#0D0820;--txt2:#3D3060;--txt3:#7B6FA0;--txt4:#B0A8CC;
+  --border:#EAE4FF;--border2:#C8BAEF;
+  --nav-h:62px;--hdr-h:64px;
+  --r:18px;--rs:12px;--rxs:8px;--rf:999px;
+  --shadow:0 4px 20px rgba(108,60,225,.12);--shadow-sm:0 1px 4px rgba(0,0,0,.06)
 }
 [data-theme="dark"]{
-  --bg:#0D0818;--bg2:#130D24;--surface:#1A1030;--surface2:#231540;--surface3:#2D1A50;
-  --text:#F5F0FF;--text2:#C4B5FD;--text3:#8B7FA8;--text4:#4C4268;
-  --border:#2D1A50;--border2:#4C3880;
-  --shadow:0 2px 8px rgba(0,0,0,0.3),0 8px 24px rgba(0,0,0,0.2);
-  --shadow-sm:0 1px 3px rgba(0,0,0,0.2)
+  --bg:#0B0718;--surface:#130E24;--s2:#1C1535;--s3:#251D42;
+  --txt:#F2EEFF;--txt2:#C4B5F5;--txt3:#7B6FA0;--txt4:#3D3560;
+  --border:#1C1535;--border2:#3D3060;
+  --shadow:0 4px 20px rgba(0,0,0,.4)
 }
-html,body{height:100%;background:#0D0818;display:flex;justify-content:center;font-family:'Plus Jakarta Sans',sans-serif;color:var(--text)}
-#app{width:100%;max-width:430px;min-height:100dvh;background:var(--bg);display:flex;flex-direction:column;position:relative}
-.screen{display:none;flex-direction:column;min-height:100dvh}
+
+/* ═══════════════════════════════
+   CRITICAL LAYOUT — fills screen
+═══════════════════════════════ */
+html{height:100%;height:100dvh;overflow:hidden;background:#0B0718}
+body{
+  width:100vw;height:100%;height:100dvh;
+  overflow:hidden;
+  font-family:'DM Sans',sans-serif;
+  color:var(--txt);
+  background:var(--bg);
+  display:flex;flex-direction:column
+}
+#app{
+  width:100%;height:100%;
+  display:flex;flex-direction:column;
+  overflow:hidden;
+  position:relative
+}
+
+/* ═══════════════════════════════
+   SCREENS (splash / onboard)
+═══════════════════════════════ */
+.screen{display:none;flex-direction:column;width:100%;height:100dvh;overflow:hidden}
 .screen.active{display:flex}
 
-/* ─── SPLASH ─── */
-#splash{background:linear-gradient(160deg,#4C1D95 0%,#7C3AED 50%,#5B21B6 100%);justify-content:center;align-items:center;padding:56px 32px;gap:0}
-.logo-box{width:72px;height:72px;background:rgba(255,255,255,0.15);border-radius:22px;display:flex;align-items:center;justify-content:center;border:2px solid rgba(255,255,255,0.25);margin-bottom:20px}
-.logo-r{font-size:38px;font-weight:800;color:#fff}
-.sp-title{font-size:40px;font-weight:800;color:#fff;letter-spacing:-1.5px;margin-bottom:6px}
-.sp-sub{font-size:15px;color:rgba(255,255,255,0.6);margin-bottom:56px}
-.sp-btns{width:100%;display:flex;flex-direction:column;gap:12px}
-.btn-sp{width:100%;padding:16px;border-radius:var(--radius-sm);font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;border:none;transition:all .18s}
-.btn-sp.prim{background:#fff;color:var(--purple)}
-.btn-sp.prim:hover{opacity:.92}
-.btn-sp.ghost{background:rgba(255,255,255,0.1);color:#fff;border:1.5px solid rgba(255,255,255,0.2)}
-.btn-sp.ghost:hover{background:rgba(255,255,255,0.18)}
-.sp-div{display:flex;align-items:center;gap:12px;color:rgba(255,255,255,0.3);font-size:13px}
-.sp-div::before,.sp-div::after{content:'';flex:1;height:1px;background:rgba(255,255,255,0.15)}
-.sp-foot{color:rgba(255,255,255,0.3);font-size:12px;text-align:center;margin-top:32px;line-height:1.8}
+/* ═══════════════════════════════
+   MAIN APP SHELL
+═══════════════════════════════ */
+#main{
+  display:none;
+  flex-direction:column;
+  width:100%;
+  height:100dvh; /* CRITICAL */
+  overflow:hidden
+}
+#main.active{display:flex}
 
-/* ─── ONBOARDING ─── */
+/* Header: fixed height */
+.hdr{
+  flex-shrink:0;
+  height:var(--hdr-h);
+  padding:0 20px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  background:var(--bg);
+  border-bottom:1.5px solid var(--border)
+}
+
+/* Tab container: takes ALL remaining space between header and nav */
+.tab-wrap{
+  flex:1;
+  min-height:0; /* CRITICAL — prevents overflow */
+  overflow:hidden;
+  display:flex;
+  flex-direction:column
+}
+
+/* Each tab page */
+.tab-page{
+  display:none;
+  flex-direction:column;
+  height:100%;
+  overflow:hidden
+}
+.tab-page.active{display:flex}
+
+/* Scrollable area inside a tab */
+.scroller{
+  flex:1;
+  overflow-y:auto;
+  -webkit-overflow-scrolling:touch;
+  padding:16px 20px calc(16px + env(safe-area-inset-bottom))
+}
+.scroller::-webkit-scrollbar{display:none}
+
+/* ─── BOTTOM NAV — always at bottom ─── */
+.bnav{
+  flex-shrink:0;
+  height:var(--nav-h);
+  background:var(--surface);
+  border-top:1.5px solid var(--border);
+  display:flex;
+  padding-bottom:env(safe-area-inset-bottom)
+}
+.bnav-btn{
+  flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:3px;border:none;background:none;cursor:pointer;
+  color:var(--txt4);font-family:'DM Sans',sans-serif;
+  transition:color .15s
+}
+.bnav-btn.active{color:var(--p)}
+.bnav-btn svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bnav-lbl{font-size:10px;font-weight:600;letter-spacing:.2px}
+
+/* ═══════════════════════════════
+   SPLASH
+═══════════════════════════════ */
+#splash{
+  background:linear-gradient(170deg,#3B1596 0%,#6C3CE1 55%,#9C6EF5 100%);
+  align-items:center;justify-content:center;
+  padding:0 32px;gap:0;
+  text-align:center
+}
+.sp-logo{width:72px;height:72px;background:rgba(255,255,255,.15);border-radius:22px;
+  display:flex;align-items:center;justify-content:center;
+  border:2px solid rgba(255,255,255,.3);margin:0 auto 20px;font-size:38px;font-weight:800;color:#fff;font-family:'Sora',sans-serif}
+.sp-name{font-family:'Sora',sans-serif;font-size:42px;font-weight:800;color:#fff;letter-spacing:-1.5px;line-height:1}
+.sp-tag{font-size:15px;color:rgba(255,255,255,.6);margin:8px 0 52px}
+.sp-stack{width:100%;display:flex;flex-direction:column;gap:12px}
+.sp-btn{width:100%;padding:16px;border-radius:var(--rs);font-family:'DM Sans',sans-serif;font-size:15px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;border:none;transition:opacity .18s}
+.sp-btn.primary{background:#fff;color:var(--p)}
+.sp-btn.outline{background:rgba(255,255,255,.1);color:#fff;border:1.5px solid rgba(255,255,255,.25)}
+.sp-btn:hover{opacity:.9}
+.sp-div{display:flex;align-items:center;gap:12px;color:rgba(255,255,255,.3);font-size:13px}
+.sp-div::before,.sp-div::after{content:'';flex:1;height:1px;background:rgba(255,255,255,.15)}
+.sp-foot{color:rgba(255,255,255,.3);font-size:12px;margin-top:28px;line-height:1.8}
+
+/* ═══════════════════════════════
+   ONBOARDING
+═══════════════════════════════ */
 #onboard{background:var(--bg);padding:0}
-.ob-wrap{flex:1;display:flex;flex-direction:column;padding:64px 24px 32px;justify-content:space-between}
-.ob-step{display:none;flex-direction:column;gap:14px}
-.ob-step.on{display:flex}
-.ob-step-num{font-size:12px;color:var(--purple);font-weight:700;letter-spacing:2px;text-transform:uppercase}
-.ob-title{font-size:30px;font-weight:800;color:var(--text);line-height:1.2;letter-spacing:-.5px}
-.ob-sub{font-size:15px;color:var(--text3);line-height:1.7}
-.field{width:100%;padding:14px 16px;background:var(--surface);border:2px solid var(--border);border-radius:var(--radius-sm);color:var(--text);font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;outline:none;transition:border .18s}
-.field:focus{border-color:var(--purple)}
-.field::placeholder{color:var(--text4)}
-select.field{cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236B7280' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;appearance:none;background-color:var(--surface)}
+.ob-inner{
+  flex:1;display:flex;flex-direction:column;
+  padding:env(safe-area-inset-top,20px) 24px 32px;
+  padding-top:calc(env(safe-area-inset-top,0px) + 52px);
+  overflow:hidden
+}
+.ob-step{display:none;flex-direction:column;gap:14px;flex:1}
+.ob-step.active{display:flex}
+.ob-num{font-size:12px;color:var(--p);font-weight:700;letter-spacing:2px;text-transform:uppercase}
+.ob-title{font-family:'Sora',sans-serif;font-size:28px;font-weight:800;color:var(--txt);line-height:1.2;letter-spacing:-.5px}
+.ob-sub{font-size:15px;color:var(--txt3);line-height:1.7}
+.field{width:100%;padding:14px 16px;background:var(--surface);border:2px solid var(--border);border-radius:var(--rs);color:var(--txt);font-family:'DM Sans',sans-serif;font-size:15px;outline:none;transition:border .18s}
+.field:focus{border-color:var(--p)}
+.field::placeholder{color:var(--txt4)}
 textarea.field{resize:none}
+select.field{cursor:pointer;appearance:none;background:var(--surface);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%237B6FA0' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
 .opt-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.opt-card{padding:16px 14px;background:var(--surface);border:2px solid var(--border);border-radius:var(--radius-sm);cursor:pointer;transition:all .18s;text-align:center}
-.opt-card.on{background:var(--purple-light);border-color:var(--purple)}
-.oc-icon{font-size:24px;display:block;margin-bottom:8px}
-.oc-lbl{font-size:14px;color:var(--text3);font-weight:600}
-.opt-card.on .oc-lbl{color:var(--purple)}
+.opt-card{padding:16px 12px;background:var(--surface);border:2px solid var(--border);border-radius:var(--rs);cursor:pointer;transition:all .18s;text-align:center}
+.opt-card.sel{background:var(--p-lo);border-color:var(--p)}
+.opt-card-icon{font-size:24px;display:block;margin-bottom:8px}
+.opt-card-lbl{font-size:14px;color:var(--txt3);font-weight:600}
+.opt-card.sel .opt-card-lbl{color:var(--p)}
+.ob-footer{flex-shrink:0;padding-top:24px}
 .ob-dots{display:flex;gap:6px;justify-content:center;margin-bottom:16px}
 .ob-dot{width:6px;height:6px;border-radius:3px;background:var(--border2);transition:all .25s}
-.ob-dot.on{width:22px;background:var(--purple)}
-.btn-main{width:100%;padding:16px;background:var(--purple);color:#fff;border:none;border-radius:var(--radius-sm);font-family:'Plus Jakarta Sans',sans-serif;font-size:16px;font-weight:700;cursor:pointer;transition:opacity .18s}
+.ob-dot.active{width:22px;background:var(--p)}
+.btn-main{width:100%;padding:16px;background:var(--p);color:#fff;border:none;border-radius:var(--rs);font-family:'Sora',sans-serif;font-size:16px;font-weight:700;cursor:pointer;transition:opacity .18s;letter-spacing:-.3px}
 .btn-main:hover{opacity:.9}
-.btn-main:active{opacity:.8}
 
-/* ─── MAIN ─── */
-#main{display:none;flex-direction:column;flex:1}
-#main.on{display:flex}
-
-/* ─── HEADER ─── */
-.hdr{padding:18px 20px 0;display:flex;justify-content:space-between;align-items:center;flex-shrink:0}
-.hdr-left .greet{font-size:12px;color:var(--text3);font-weight:500}
-.hdr-left .name{font-size:22px;font-weight:800;color:var(--text);letter-spacing:-.4px}
+/* ═══════════════════════════════
+   HEADER ELEMENTS
+═══════════════════════════════ */
+.hdr-left .greet{font-size:12px;color:var(--txt3);font-weight:500}
+.hdr-left .name{font-family:'Sora',sans-serif;font-size:20px;font-weight:700;color:var(--txt);letter-spacing:-.4px}
 .hdr-right{display:flex;gap:8px;align-items:center}
-.icon-btn{width:40px;height:40px;border-radius:12px;background:var(--surface);border:2px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative;transition:all .18s}
-.icon-btn:hover{border-color:var(--purple);background:var(--purple-light)}
-.icon-btn svg{width:18px;height:18px;stroke:var(--text3);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.ava{width:40px;height:40px;border-radius:12px;background:var(--purple);display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;font-size:16px;cursor:pointer;border:none;flex-shrink:0}
-.badge-dot{position:absolute;top:7px;right:7px;width:8px;height:8px;border-radius:50%;background:var(--red);border:2px solid var(--surface)}
+.ico-btn{width:38px;height:38px;border-radius:11px;background:var(--surface);border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative;transition:all .18s}
+.ico-btn:hover{border-color:var(--p);background:var(--p-lo)}
+.ico-btn svg{width:17px;height:17px;stroke:var(--txt3);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ava{width:38px;height:38px;border-radius:11px;background:var(--p);display:flex;align-items:center;justify-content:center;font-family:'Sora',sans-serif;font-weight:700;color:#fff;font-size:15px;cursor:pointer;border:none;flex-shrink:0}
+.notif-dot{position:absolute;top:7px;right:7px;width:8px;height:8px;border-radius:50%;background:var(--red);border:2px solid var(--surface)}
 
-/* ─── SCROLL ─── */
-.scroll{flex:1;overflow-y:auto;padding:0 20px 24px;-webkit-overflow-scrolling:touch}
-.scroll::-webkit-scrollbar{display:none}
+/* ═══════════════════════════════
+   COMPONENTS
+═══════════════════════════════ */
 
-/* ─── SECTIONS ─── */
-.sec-hdr{display:flex;justify-content:space-between;align-items:center;margin:22px 0 12px}
-.sec-title{font-size:16px;font-weight:700;color:var(--text)}
-.sec-action{font-size:13px;color:var(--purple);font-weight:600;cursor:pointer;border:none;background:none;padding:4px 0}
+/* Section header */
+.sec{display:flex;justify-content:space-between;align-items:center;margin:20px 0 12px}
+.sec-title{font-family:'Sora',sans-serif;font-size:15px;font-weight:700;color:var(--txt)}
+.sec-link{font-size:13px;color:var(--p);font-weight:600;cursor:pointer;border:none;background:none}
 
-/* ─── EMPTY STATE ─── */
-.empty{display:flex;flex-direction:column;align-items:center;text-align:center;padding:48px 20px;gap:14px}
-.empty-ico{width:68px;height:68px;border-radius:22px;background:var(--purple-light);display:flex;align-items:center;justify-content:center;font-size:28px}
-.empty-title{font-size:17px;font-weight:700;color:var(--text)}
-.empty-sub{font-size:14px;color:var(--text3);line-height:1.7;max-width:260px}
-.btn-empty{padding:12px 28px;background:var(--purple);color:#fff;border:none;border-radius:var(--radius-full);font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;font-weight:600;cursor:pointer}
+/* Empty state */
+.empty{display:flex;flex-direction:column;align-items:center;text-align:center;padding:40px 24px;gap:12px}
+.empty-icon{width:64px;height:64px;border-radius:20px;background:var(--p-lo);display:flex;align-items:center;justify-content:center;font-size:26px}
+.empty-title{font-family:'Sora',sans-serif;font-size:17px;font-weight:700;color:var(--txt)}
+.empty-sub{font-size:14px;color:var(--txt3);line-height:1.7;max-width:240px}
+.btn-empty{padding:12px 26px;background:var(--p);color:#fff;border:none;border-radius:var(--rf);font-family:'DM Sans',sans-serif;font-size:14px;font-weight:600;cursor:pointer;margin-top:4px}
 
-/* ─── TASK CARDS ─── */
-.task-card{border-radius:var(--radius);padding:16px;margin-bottom:10px;cursor:pointer;transition:all .18s;position:relative;overflow:hidden}
-.task-card-purple{background:var(--purple);color:#fff}
-.task-card-blue{background:var(--blue);color:#fff}
-.task-card-green{background:var(--green);color:#fff}
-.task-card-orange{background:var(--orange);color:#fff}
-.task-card-neutral{background:var(--surface);border:2px solid var(--border);color:var(--text)}
-.task-card:hover{transform:translateY(-1px);box-shadow:var(--shadow)}
-.tc-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
-.tc-title{font-size:15px;font-weight:700;line-height:1.3;flex:1}
-.tc-badge{font-size:11px;font-weight:700;padding:3px 9px;border-radius:var(--radius-full);flex-shrink:0;white-space:nowrap}
-.badge-done{background:rgba(255,255,255,0.2);color:#fff}
-.badge-pending{background:rgba(255,255,255,0.15);color:rgba(255,255,255,0.9)}
-.badge-done-dark{background:var(--green-light);color:var(--green)}
-.badge-pending-dark{background:var(--surface2);color:var(--text3)}
-.tc-meta{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:13px;opacity:.85}
-.tc-check{width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,0.2);border:none;cursor:pointer;font-size:16px;color:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+/* Streak banner */
+.streak-banner{background:linear-gradient(135deg,var(--p) 0%,#4A1FA8 100%);border-radius:var(--r);padding:18px 20px;display:flex;align-items:center;gap:14px;margin-bottom:4px}
+.sb-fire{font-size:34px}
+.sb-info{flex:1}
+.sb-num{font-family:'Sora',sans-serif;font-size:32px;font-weight:800;color:#fff;line-height:1}
+.sb-lbl{font-size:12px;color:rgba(255,255,255,.5);margin-top:2px}
+.sb-right{text-align:right}
+.sb-pct{font-family:'Sora',sans-serif;font-size:20px;font-weight:700;color:#fff}
+.sb-pct-lbl{font-size:11px;color:rgba(255,255,255,.45)}
 
-/* ─── CIRCLE CARDS ─── */
-.circle-card{background:var(--surface);border:2px solid var(--border);border-radius:var(--radius);padding:16px;margin-bottom:10px;cursor:pointer;transition:all .18s;display:flex;gap:14px;align-items:center}
-.circle-card:hover{border-color:var(--purple);box-shadow:var(--shadow)}
-.circle-ava{width:52px;height:52px;border-radius:15px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px;flex-shrink:0}
-.ca-purple{background:var(--purple-light);color:var(--purple)}
-.ca-blue{background:var(--blue-light);color:var(--blue)}
-.ca-green{background:var(--green-light);color:var(--green)}
-.ca-orange{background:var(--orange-light);color:var(--orange)}
-.circle-info{flex:1;min-width:0}
-.ci-name{font-size:15px;font-weight:700;color:var(--text)}
-.ci-meta{font-size:12px;color:var(--text3);margin-top:3px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.pill{display:inline-flex;padding:2px 8px;border-radius:var(--radius-full);font-size:10px;font-weight:700}
-.pill-purple{background:var(--purple-light);color:var(--purple)}
-.pill-green{background:var(--green-light);color:var(--green)}
-.pill-orange{background:var(--orange-light);color:var(--orange)}
-.pill-blue{background:var(--blue-light);color:var(--blue)}
+/* Task cards */
+.task-card{border-radius:var(--r);padding:16px;margin-bottom:10px;cursor:pointer;transition:transform .15s,box-shadow .15s;overflow:hidden}
+.task-card:active{transform:scale(.98)}
+.tc-p{background:var(--p);color:#fff}
+.tc-b{background:var(--blue);color:#fff}
+.tc-g{background:var(--green);color:#fff}
+.tc-o{background:var(--orange);color:#fff}
+.tc-done{background:var(--surface);border:1.5px solid var(--border);color:var(--txt)}
+.tc-row{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.tc-title{font-family:'Sora',sans-serif;font-size:15px;font-weight:700;line-height:1.35;flex:1}
+.tc-done .tc-title{text-decoration:line-through;opacity:.5;color:var(--txt3)}
+.tc-pill{font-size:10px;font-weight:700;padding:3px 9px;border-radius:var(--rf);flex-shrink:0;white-space:nowrap}
+.tp-white{background:rgba(255,255,255,.2);color:#fff}
+.tp-done{background:var(--green-lo);color:var(--green)}
+.tp-dark{background:var(--s2);color:var(--txt3)}
+.tc-meta{margin-top:10px;font-size:12px;opacity:.75;display:flex;gap:10px;align-items:center}
+.tc-check{width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.2);border:none;cursor:pointer;color:#fff;font-size:15px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 
-/* ─── STREAK CARD ─── */
-.streak-card{background:linear-gradient(135deg,var(--purple) 0%,#5B21B6 100%);border-radius:var(--radius);padding:20px;display:flex;align-items:center;gap:16px;margin-top:16px}
-.sc-fire{font-size:36px}
-.sc-num{font-size:34px;font-weight:800;color:#fff;line-height:1}
-.sc-lbl{font-size:12px;color:rgba(255,255,255,.6);margin-top:2px}
-.sc-right{text-align:right;margin-left:auto}
-.sc-pct{font-size:22px;font-weight:800;color:#fff}
-.sc-pct-lbl{font-size:11px;color:rgba(255,255,255,.5)}
+/* Circle cards */
+.circle-card{background:var(--surface);border:1.5px solid var(--border);border-radius:var(--r);padding:15px;margin-bottom:10px;cursor:pointer;display:flex;gap:13px;align-items:center;transition:box-shadow .18s}
+.circle-card:hover{box-shadow:var(--shadow)}
+.cir-ava{width:50px;height:50px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-family:'Sora',sans-serif;font-weight:800;font-size:16px;flex-shrink:0}
+.ca1{background:var(--p-lo);color:var(--p)}
+.ca2{background:var(--blue-lo);color:var(--blue)}
+.ca3{background:var(--green-lo);color:var(--green)}
+.ca4{background:var(--orange-lo);color:var(--orange)}
+.cir-info{flex:1;min-width:0}
+.cir-name{font-family:'Sora',sans-serif;font-size:15px;font-weight:700;color:var(--txt)}
+.cir-meta{font-size:12px;color:var(--txt3);margin-top:3px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.tag{display:inline-flex;padding:2px 8px;border-radius:var(--rf);font-size:10px;font-weight:700}
+.tag-p{background:var(--p-lo);color:var(--p)}
+.tag-g{background:var(--green-lo);color:var(--green)}
+.tag-o{background:var(--orange-lo);color:var(--orange)}
+.tag-b{background:var(--blue-lo);color:var(--blue)}
 
-/* ─── TABS ─── */
-.tab-bar{display:flex;gap:4px;padding:12px 20px 0;flex-shrink:0}
-.tab{flex:1;padding:9px 6px;background:var(--surface2);border:2px solid transparent;border-radius:var(--radius-xs);color:var(--text3);font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;font-weight:600;cursor:pointer;transition:all .18s;text-align:center}
-.tab.on{background:var(--purple-light);border-color:var(--purple);color:var(--purple)}
+/* Tab bar */
+.tab-bar{display:flex;gap:6px;padding:10px 20px 0;flex-shrink:0;background:var(--bg)}
+.tab{flex:1;padding:9px 6px;background:var(--s2);border:1.5px solid transparent;border-radius:var(--rxs);color:var(--txt3);font-family:'DM Sans',sans-serif;font-size:13px;font-weight:600;cursor:pointer;transition:all .18s;text-align:center}
+.tab.active{background:var(--p-lo);border-color:var(--p);color:var(--p)}
 
-/* ─── BOTTOM NAV ─── */
-.bnav{display:flex;background:var(--surface);border-top:2px solid var(--border);padding:6px 0 calc(6px + env(safe-area-inset-bottom));flex-shrink:0}
-.bnav-btn{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding:7px 4px;cursor:pointer;border:none;background:none;color:var(--text4);font-family:'Plus Jakarta Sans',sans-serif;transition:color .18s}
-.bnav-btn.on{color:var(--purple)}
-.bnav-btn svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.bnav-lbl{font-size:10px;font-weight:600}
+/* Chips */
+.chip-row{display:flex;gap:8px;flex-wrap:wrap}
+.chip{padding:7px 14px;border-radius:var(--rf);border:1.5px solid var(--border);background:var(--s2);color:var(--txt3);font-size:13px;cursor:pointer;transition:all .18s;font-family:'DM Sans',sans-serif;font-weight:500}
+.chip.sel{background:var(--p-lo);border-color:var(--p);color:var(--p);font-weight:600}
 
-/* ─── FAB ─── */
-.fab{position:absolute;bottom:80px;right:20px;width:56px;height:56px;border-radius:18px;background:var(--purple);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(124,58,237,.4);z-index:40;transition:transform .18s}
-.fab:hover{transform:scale(1.06)}
-.fab:active{transform:scale(.95)}
-.fab svg{width:26px;height:26px;stroke:#fff;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
-
-/* ─── OVERLAY / MODAL ─── */
-.overlay{position:absolute;inset:0;background:rgba(10,5,25,.65);z-index:200;display:none;align-items:flex-end;backdrop-filter:blur(3px)}
-.overlay.on{display:flex}
-.modal{width:100%;background:var(--surface);border-radius:26px 26px 0 0;padding:20px 24px 44px;max-height:93dvh;overflow-y:auto}
-.modal::-webkit-scrollbar{display:none}
-.modal-handle{width:38px;height:4px;border-radius:2px;background:var(--border2);margin:0 auto 20px}
-.modal-title{font-size:21px;font-weight:800;color:var(--text);margin-bottom:18px;letter-spacing:-.4px}
-.form-label{display:block;font-size:13px;color:var(--text3);font-weight:600;margin-bottom:7px}
+/* ═══════════════════════════════
+   OVERLAY / MODAL
+═══════════════════════════════ */
+.overlay{position:absolute;inset:0;background:rgba(8,4,20,.7);z-index:200;display:none;align-items:flex-end;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.overlay.open{display:flex}
+.modal-sheet{width:100%;background:var(--surface);border-radius:24px 24px 0 0;padding:18px 22px 40px;max-height:92dvh;overflow-y:auto}
+.modal-sheet::-webkit-scrollbar{display:none}
+.mhandle{width:36px;height:4px;border-radius:2px;background:var(--border2);margin:0 auto 18px}
+.modal-title{font-family:'Sora',sans-serif;font-size:20px;font-weight:800;color:var(--txt);margin-bottom:18px;letter-spacing:-.3px}
+.form-label{display:block;font-size:12px;color:var(--txt3);font-weight:700;margin-bottom:7px;text-transform:uppercase;letter-spacing:.8px}
 .form-group{margin-bottom:14px}
 .form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.chip-row{display:flex;gap:8px;flex-wrap:wrap}
-.chip{padding:7px 14px;border-radius:var(--radius-full);border:2px solid var(--border);background:var(--surface2);color:var(--text3);font-size:13px;cursor:pointer;transition:all .18s;font-family:'Plus Jakarta Sans',sans-serif;font-weight:500}
-.chip.on{background:var(--purple-light);border-color:var(--purple);color:var(--purple);font-weight:600}
-.btn-secondary{width:100%;padding:14px;background:var(--surface2);border:2px solid var(--border);border-radius:var(--radius-sm);font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;font-weight:600;color:var(--text3);cursor:pointer;margin-top:10px;transition:all .18s}
-.btn-secondary:hover{border-color:var(--purple);color:var(--purple)}
-.btn-danger{width:100%;padding:14px;background:var(--red-light);border:2px solid var(--red);border-radius:var(--radius-sm);font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;font-weight:600;color:var(--red);cursor:pointer;margin-top:10px}
-.info-box{background:var(--purple-light);border-radius:var(--radius-sm);padding:12px 14px;margin-bottom:14px;border-left:3px solid var(--purple)}
-.info-box p{font-size:13px;color:var(--text2);line-height:1.6}
-.warn-box{background:var(--orange-light);border-radius:var(--radius-sm);padding:12px 14px;margin-bottom:14px;border-left:3px solid var(--orange)}
-.warn-box p{font-size:13px;color:var(--orange);line-height:1.6;font-weight:500}
-
-/* ─── CIRCLE TYPE CARDS ─── */
-.ctype-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
-.ctype-card{padding:20px 14px;border:2px solid var(--border);border-radius:var(--radius-sm);cursor:pointer;text-align:center;transition:all .18s;background:var(--surface2)}
-.ctype-card.on{border-color:var(--purple);background:var(--purple-light)}
-.ctype-icon{font-size:30px;margin-bottom:10px;display:block}
-.ctype-card h3{font-size:16px;font-weight:700;color:var(--text);margin-bottom:6px}
-.ctype-card p{font-size:12px;color:var(--text3);line-height:1.5}
-.ctype-card.on h3{color:var(--purple)}
-
-/* ─── STEP DOTS ─── */
+.btn-secondary{width:100%;padding:14px;background:var(--s2);border:1.5px solid var(--border);border-radius:var(--rs);font-family:'DM Sans',sans-serif;font-size:15px;font-weight:600;color:var(--txt3);cursor:pointer;margin-top:8px;transition:all .18s}
+.btn-secondary:hover{border-color:var(--p);color:var(--p)}
+.btn-danger{width:100%;padding:14px;background:var(--red-lo);border:1.5px solid var(--red);border-radius:var(--rs);font-family:'DM Sans',sans-serif;font-size:15px;font-weight:600;color:var(--red);cursor:pointer;margin-top:8px}
+.info-box{background:var(--p-lo);border-left:3px solid var(--p);border-radius:var(--rxs);padding:12px 14px;margin-bottom:14px}
+.info-box p{font-size:13px;color:var(--txt2);line-height:1.6}
+.warn-box{background:var(--orange-lo);border-left:3px solid var(--orange);border-radius:var(--rxs);padding:12px 14px;margin-bottom:14px}
+.warn-box p{font-size:13px;color:var(--orange);font-weight:600;line-height:1.5}
 .step-dots{display:flex;gap:6px;justify-content:center;margin-bottom:18px}
 .step-dot{width:6px;height:6px;border-radius:3px;background:var(--border2);transition:all .25s}
-.step-dot.on{width:20px;background:var(--purple)}
+.step-dot.active{width:20px;background:var(--p)}
 
-/* ─── SIDE PANELS ─── */
-.panel{position:absolute;inset:0;background:var(--bg);z-index:250;display:none;flex-direction:column}
-.panel.on{display:flex}
-.panel-hdr{padding:16px 20px;display:flex;align-items:center;gap:14px;border-bottom:2px solid var(--border);flex-shrink:0}
-.back-btn{width:38px;height:38px;border-radius:11px;background:var(--surface2);border:2px solid var(--border);color:var(--text3);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;font-weight:700}
-.panel-title{font-size:18px;font-weight:800;color:var(--text);flex:1}
-.panel-sub{font-size:12px;color:var(--text3);margin-top:1px}
+/* Circle type cards */
+.ctype-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.ctype-card{padding:20px 14px;border:2px solid var(--border);border-radius:var(--rs);cursor:pointer;text-align:center;transition:all .18s;background:var(--s2)}
+.ctype-card.sel{border-color:var(--p);background:var(--p-lo)}
+.ctype-icon{font-size:28px;display:block;margin-bottom:10px}
+.ctype-card h3{font-family:'Sora',sans-serif;font-size:16px;font-weight:700;color:var(--txt);margin-bottom:6px}
+.ctype-card.sel h3{color:var(--p)}
+.ctype-card p{font-size:12px;color:var(--txt3);line-height:1.5}
 
-/* ─── CIRCLE DETAIL TABS ─── */
-.cd-tabs{display:flex;gap:4px;padding:10px 16px 0;flex-shrink:0}
-.cd-tab{flex:1;padding:8px;background:var(--surface2);border:2px solid transparent;border-radius:var(--radius-xs);color:var(--text3);font-size:12px;font-weight:700;cursor:pointer;transition:all .18s;text-align:center;font-family:'Plus Jakarta Sans',sans-serif}
-.cd-tab.on{background:var(--purple-light);border-color:var(--purple);color:var(--purple)}
+/* Invite box */
+.invite-box{background:var(--s2);border:1.5px dashed var(--border2);border-radius:var(--rs);padding:12px 14px;display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.invite-url{flex:1;font-size:12px;color:var(--p);font-weight:600;word-break:break-all;font-family:monospace}
+.copy-btn{padding:7px 14px;border:1.5px solid var(--p);border-radius:var(--rf);background:transparent;color:var(--p);font-size:12px;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;white-space:nowrap;flex-shrink:0;transition:all .18s}
+.copy-btn:hover{background:var(--p);color:#fff}
 
-/* ─── CHAT ─── */
-.chat-area{flex:1;overflow-y:auto;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+/* ═══════════════════════════════
+   FULL-SCREEN PANELS
+═══════════════════════════════ */
+.panel{position:absolute;inset:0;background:var(--bg);z-index:250;display:none;flex-direction:column;height:100dvh}
+.panel.open{display:flex}
+.panel-hdr{flex-shrink:0;height:var(--hdr-h);display:flex;align-items:center;gap:12px;padding:0 20px;border-bottom:1.5px solid var(--border);background:var(--surface)}
+.panel-scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.panel-scroll::-webkit-scrollbar{display:none}
+.back-btn{width:36px;height:36px;border-radius:11px;background:var(--s2);border:1.5px solid var(--border);color:var(--txt3);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:700;flex-shrink:0}
+.panel-title{font-family:'Sora',sans-serif;font-size:17px;font-weight:700;color:var(--txt)}
+.panel-sub{font-size:12px;color:var(--txt3);margin-top:1px}
+
+/* Circle detail tabs */
+.cd-tabs{display:flex;gap:4px;padding:8px 16px;flex-shrink:0;background:var(--bg);border-bottom:1.5px solid var(--border)}
+.cd-tab{flex:1;padding:8px 4px;background:var(--s2);border:1.5px solid transparent;border-radius:var(--rxs);color:var(--txt3);font-size:12px;font-weight:700;cursor:pointer;transition:all .18s;text-align:center;font-family:'DM Sans',sans-serif}
+.cd-tab.active{background:var(--p-lo);border-color:var(--p);color:var(--p)}
+
+/* ═══════════════════════════════
+   CHAT
+═══════════════════════════════ */
+.chat-area{flex:1;overflow-y:auto;padding:12px 16px;display:flex;flex-direction:column;gap:10px}
 .chat-area::-webkit-scrollbar{display:none}
 .msg{display:flex;flex-direction:column;max-width:78%}
 .msg.mine{align-self:flex-end;align-items:flex-end}
 .msg.theirs{align-self:flex-start;align-items:flex-start}
-.msg-name{font-size:11px;color:var(--text4);margin-bottom:3px;font-weight:600}
-.msg-bubble{padding:10px 14px;border-radius:16px;font-size:14px;line-height:1.5;word-break:break-word}
-.msg.mine .msg-bubble{background:var(--purple);color:#fff;border-radius:16px 16px 4px 16px}
-.msg.theirs .msg-bubble{background:var(--surface2);color:var(--text);border-radius:16px 16px 16px 4px;border:1px solid var(--border)}
-.msg-time{font-size:10px;margin-top:3px;color:var(--text4)}
-.msg-img{max-width:100%;border-radius:12px;margin-top:4px;cursor:pointer}
-.voice-bubble{display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:16px}
-.msg.mine .voice-bubble{background:var(--purple);border-radius:16px 16px 4px 16px}
-.msg.theirs .voice-bubble{background:var(--surface2);border-radius:16px 16px 16px 4px;border:1px solid var(--border)}
-.vplay{width:30px;height:30px;border-radius:50%;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0}
+.msg-sender{font-size:11px;color:var(--txt4);margin-bottom:3px;font-weight:600}
+.bubble{padding:10px 14px;border-radius:16px;font-size:14px;line-height:1.5;word-break:break-word}
+.msg.mine .bubble{background:var(--p);color:#fff;border-radius:16px 16px 4px 16px}
+.msg.theirs .bubble{background:var(--s2);color:var(--txt);border-radius:16px 16px 16px 4px;border:1px solid var(--border)}
+.msg-time{font-size:10px;margin-top:3px;color:var(--txt4)}
+.msg-img{max-width:180px;border-radius:12px;margin-top:2px;cursor:pointer}
+.voice-bubble{display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:16px;min-width:160px}
+.msg.mine .voice-bubble{background:var(--p);border-radius:16px 16px 4px 16px}
+.msg.theirs .voice-bubble{background:var(--s2);border-radius:16px 16px 16px 4px;border:1px solid var(--border)}
+.vplay{width:28px;height:28px;border-radius:50%;border:none;cursor:pointer;font-size:10px;flex-shrink:0;display:flex;align-items:center;justify-content:center}
 .msg.mine .vplay{background:rgba(255,255,255,.2);color:#fff}
-.msg.theirs .vplay{background:var(--purple);color:#fff}
-.vwave{flex:1;height:20px;display:flex;align-items:center;gap:2px}
-.vbar{width:3px;border-radius:2px;min-height:3px}
+.msg.theirs .vplay{background:var(--p);color:#fff}
+.vwaves{flex:1;height:20px;display:flex;align-items:center;gap:2px}
+.vbar{width:3px;border-radius:2px}
 .msg.mine .vbar{background:rgba(255,255,255,.5)}
-.msg.theirs .vbar{background:var(--purple)}
-.vdur{font-size:11px;flex-shrink:0}
-.msg.mine .vdur{color:rgba(255,255,255,.7)}
-.msg.theirs .vdur{color:var(--text3)}
-.chat-locked{display:flex;align-items:center;justify-content:center;padding:12px 20px;background:var(--orange-light);border-top:1px solid var(--border)}
-.chat-locked p{font-size:13px;color:var(--orange);font-weight:600}
-.chat-bar{display:flex;gap:8px;padding:10px 14px;border-top:2px solid var(--border);background:var(--surface);flex-shrink:0;align-items:center}
-.chat-input{flex:1;padding:10px 14px;background:var(--surface2);border:2px solid var(--border);border-radius:var(--radius-full);color:var(--text);font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;outline:none}
-.chat-input::placeholder{color:var(--text4)}
-.chat-input:focus{border-color:var(--purple)}
-.chat-action{width:38px;height:38px;border-radius:50%;border:2px solid var(--border);background:var(--surface2);cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .18s}
-.chat-action:hover{border-color:var(--purple);background:var(--purple-light)}
-.chat-action svg{width:16px;height:16px;stroke:var(--text3);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.chat-send{width:38px;height:38px;border-radius:50%;background:var(--purple);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.chat-send svg{width:16px;height:16px;stroke:#fff;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
-.mic-btn.recording{background:var(--red-light)!important;border-color:var(--red)!important}
-.mic-btn.recording svg{stroke:var(--red)!important}
+.msg.theirs .vbar{background:var(--p);opacity:.6}
+.vdur{font-size:10px;flex-shrink:0}
+.msg.mine .vdur{color:rgba(255,255,255,.65)}
+.msg.theirs .vdur{color:var(--txt3)}
+.chat-locked-bar{flex-shrink:0;padding:10px 16px;background:var(--orange-lo);border-top:1px solid var(--border);text-align:center;font-size:13px;color:var(--orange);font-weight:600}
+.chat-bar{flex-shrink:0;display:flex;gap:8px;padding:10px 14px;border-top:1.5px solid var(--border);background:var(--surface);align-items:center}
+.chat-input{flex:1;padding:10px 14px;background:var(--s2);border:1.5px solid var(--border);border-radius:var(--rf);color:var(--txt);font-family:'DM Sans',sans-serif;font-size:14px;outline:none;transition:border .18s}
+.chat-input:focus{border-color:var(--p)}
+.chat-input::placeholder{color:var(--txt4)}
+.chat-action{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--border);background:var(--s2);cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .18s}
+.chat-action:hover,.chat-action.rec{border-color:var(--p);background:var(--p-lo)}
+.chat-action.rec{border-color:var(--red)!important;background:var(--red-lo)!important}
+.chat-action svg{width:15px;height:15px;stroke:var(--txt3);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.chat-action.rec svg{stroke:var(--red)}
+.chat-send{width:36px;height:36px;border-radius:50%;background:var(--p);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.chat-send svg{width:15px;height:15px;stroke:#fff;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
 
-/* ─── MEMBER ROWS ─── */
+/* ═══════════════════════════════
+   MEMBERS
+═══════════════════════════════ */
 .member-row{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--border)}
-.member-ava{width:40px;height:40px;border-radius:12px;background:var(--purple-light);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;color:var(--purple);flex-shrink:0}
-.member-name{font-size:14px;font-weight:600;color:var(--text)}
-.member-sub{font-size:12px;color:var(--text3);margin-top:1px}
-.admin-badge{font-size:10px;padding:2px 7px;background:var(--purple);color:#fff;border-radius:4px;font-weight:700;margin-left:5px}
-.member-actions{margin-left:auto;display:flex;gap:6px}
-.m-action-btn{padding:5px 10px;border-radius:var(--radius-full);border:1.5px solid var(--border);background:transparent;font-size:11px;font-weight:600;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;color:var(--text3);transition:all .18s}
-.m-action-btn.remove{border-color:var(--red);color:var(--red)}
+.m-ava{width:40px;height:40px;border-radius:12px;background:var(--p-lo);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;color:var(--p);flex-shrink:0}
+.m-name{font-size:14px;font-weight:600;color:var(--txt);display:flex;align-items:center;gap:5px}
+.m-sub{font-size:12px;color:var(--txt3);margin-top:1px}
+.m-admin{font-size:10px;padding:2px 7px;background:var(--p);color:#fff;border-radius:4px;font-weight:700}
+.m-streak{margin-left:auto;font-family:'Sora',sans-serif;font-size:14px;font-weight:700;color:var(--txt)}
+.m-remove{padding:5px 10px;border:1.5px solid var(--red);border-radius:var(--rf);background:transparent;color:var(--red);font-size:11px;font-weight:700;cursor:pointer;margin-left:auto;font-family:'DM Sans',sans-serif}
 
-/* ─── PROFILE ─── */
-.profile-hero{padding:24px 20px;text-align:center;border-bottom:2px solid var(--border);flex-shrink:0}
-.pf-ava{width:80px;height:80px;border-radius:24px;background:var(--purple);display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:800;color:#fff;margin:0 auto 14px;cursor:pointer;position:relative}
-.pf-ava-edit{position:absolute;bottom:-4px;right:-4px;width:24px;height:24px;border-radius:50%;background:var(--purple2);border:2px solid var(--surface);display:flex;align-items:center;justify-content:center;font-size:12px}
-.pf-name{font-size:22px;font-weight:800;color:var(--text);letter-spacing:-.4px}
-.pf-uname{font-size:14px;color:var(--text3);margin-top:3px}
-.pf-bio{font-size:14px;color:var(--text3);margin-top:8px;line-height:1.6;max-width:280px;margin-left:auto;margin-right:auto}
-.pf-tz{font-size:12px;color:var(--purple);margin-top:6px;font-weight:600}
-.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:16px 20px;flex-shrink:0}
-.stat-box{background:var(--surface);border:2px solid var(--border);border-radius:var(--radius-sm);padding:14px;text-align:center}
-.stat-val{font-size:26px;font-weight:800;color:var(--purple)}
-.stat-lbl{font-size:11px;color:var(--text3);margin-top:2px}
-
-/* ─── CHART ─── */
-.chart-card{background:var(--surface);border:2px solid var(--border);border-radius:var(--radius);padding:16px;margin-bottom:16px}
+/* ═══════════════════════════════
+   PROFILE
+═══════════════════════════════ */
+.pf-hero{padding:24px 20px;text-align:center;border-bottom:1.5px solid var(--border)}
+.pf-ava{width:78px;height:78px;border-radius:24px;background:var(--p);display:flex;align-items:center;justify-content:center;font-family:'Sora',sans-serif;font-size:28px;font-weight:800;color:#fff;margin:0 auto 14px;cursor:pointer;position:relative;background-size:cover;background-position:center}
+.pf-ava-edit{position:absolute;bottom:-4px;right:-4px;width:22px;height:22px;border-radius:50%;background:var(--p2);border:2px solid var(--surface);display:flex;align-items:center;justify-content:center;font-size:11px}
+.pf-name{font-family:'Sora',sans-serif;font-size:21px;font-weight:800;color:var(--txt);letter-spacing:-.4px}
+.pf-uname{font-size:14px;color:var(--txt3);margin-top:3px}
+.pf-bio{font-size:14px;color:var(--txt3);margin-top:8px;line-height:1.6;max-width:280px;margin-left:auto;margin-right:auto}
+.pf-tz{font-size:12px;color:var(--p);margin-top:6px;font-weight:600}
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:16px 20px}
+.stat-box{background:var(--surface);border:1.5px solid var(--border);border-radius:var(--rs);padding:14px;text-align:center}
+.stat-val{font-family:'Sora',sans-serif;font-size:24px;font-weight:800;color:var(--p)}
+.stat-lbl{font-size:11px;color:var(--txt3);margin-top:2px}
+.chart-card{background:var(--surface);border:1.5px solid var(--border);border-radius:var(--r);padding:16px;margin-bottom:16px}
 .chart-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
-.chart-title{font-size:15px;font-weight:700;color:var(--text)}
-.chart-sel{background:var(--surface2);border:2px solid var(--border);border-radius:var(--radius-xs);padding:5px 10px;font-family:'Plus Jakarta Sans',sans-serif;font-size:12px;color:var(--text);cursor:pointer;outline:none;font-weight:600}
-.bar-chart{display:flex;gap:5px;align-items:flex-end;height:90px}
+.chart-title{font-family:'Sora',sans-serif;font-size:14px;font-weight:700;color:var(--txt)}
+.chart-sel{background:var(--s2);border:1.5px solid var(--border);border-radius:var(--rxs);padding:5px 10px;font-family:'DM Sans',sans-serif;font-size:12px;color:var(--txt);cursor:pointer;outline:none;font-weight:600}
+.bar-chart{display:flex;gap:4px;align-items:flex-end;height:80px}
 .bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px}
-.bar{width:100%;border-radius:4px 4px 0 0;background:var(--purple-light);transition:height .4s ease;min-height:4px;cursor:pointer}
-.bar:hover,.bar.today{background:var(--purple)}
-.bar-lbl{font-size:9px;color:var(--text4);font-weight:600}
-.chart-summary{font-size:13px;color:var(--text3);margin-top:10px;line-height:1.5}
-.chart-highlight{font-weight:700;color:var(--purple)}
+.bar{width:100%;border-radius:4px 4px 0 0;background:var(--p-lo);transition:height .35s ease;min-height:4px;cursor:pointer}
+.bar:hover,.bar.today{background:var(--p)}
+.bar-lbl{font-size:9px;color:var(--txt4);font-weight:600}
+.chart-summary{font-size:13px;color:var(--txt3);margin-top:10px;line-height:1.5}
+.chart-hi{color:var(--p);font-weight:700}
 
-/* ─── SETTINGS ─── */
-.settings-wrap{padding:0 20px}
-.settings-group{margin-bottom:8px}
-.settings-group-title{font-size:11px;color:var(--text4);font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:16px 0 8px}
-.setting-row{display:flex;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--border)}
+/* ═══════════════════════════════
+   SETTINGS
+═══════════════════════════════ */
+.settings-section{padding:0 20px}
+.settings-group-title{font-size:11px;color:var(--txt4);font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:16px 0 8px}
+.setting-row{display:flex;align-items:center;justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--border)}
 .setting-row:last-child{border-bottom:none}
-.setting-label{font-size:14px;color:var(--text);font-weight:500}
-.setting-right{font-size:13px;color:var(--text3)}
-.toggle{width:48px;height:27px;border-radius:13px;background:var(--border2);border:none;cursor:pointer;position:relative;transition:background .2s;flex-shrink:0}
-.toggle::after{content:'';position:absolute;left:3px;top:3px;width:21px;height:21px;border-radius:50%;background:#fff;transition:left .2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
-.toggle.on{background:var(--purple)}
-.toggle.on::after{left:24px}
+.setting-lbl{font-size:14px;color:var(--txt);font-weight:500}
+.setting-val{font-size:13px;color:var(--txt3)}
+.toggle{width:46px;height:26px;border-radius:13px;background:var(--border2);border:none;cursor:pointer;position:relative;transition:background .2s;flex-shrink:0}
+.toggle::after{content:'';position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.toggle.on{background:var(--p)}
+.toggle.on::after{left:23px}
 
-/* ─── INVITE LINK ─── */
-.invite-box{background:var(--surface2);border:2px dashed var(--border2);border-radius:var(--radius-sm);padding:14px;display:flex;align-items:center;gap:10px;margin-bottom:14px}
-.invite-url{flex:1;font-size:12px;color:var(--purple);font-weight:600;word-break:break-all;font-family:monospace}
-.copy-btn{padding:7px 14px;border:2px solid var(--purple);border-radius:var(--radius-full);background:transparent;color:var(--purple);font-size:12px;font-weight:700;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;white-space:nowrap;transition:all .18s}
-.copy-btn:hover{background:var(--purple);color:#fff}
-
-/* ─── DEEP WORK ─── */
-#dw-screen{position:absolute;inset:0;background:linear-gradient(160deg,#1E1040 0%,#3B1280 100%);z-index:350;display:none;flex-direction:column;align-items:center;justify-content:center;padding:40px 28px;text-align:center}
-#dw-screen.on{display:flex}
-.dw-close{position:absolute;top:20px;right:20px;width:38px;height:38px;border-radius:11px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);color:rgba(255,255,255,.6);font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-weight:700}
-.dw-lbl{font-size:11px;color:rgba(255,255,255,.5);font-weight:700;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:10px}
-.dw-circle-name{font-size:15px;font-weight:600;color:rgba(255,255,255,.7);margin-bottom:40px}
-.dw-ring{width:200px;height:200px;position:relative;margin:0 auto 40px}
-.dw-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
-.dw-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.dw-time{font-size:44px;font-weight:800;color:#fff;letter-spacing:-2px;line-height:1}
-.dw-time-lbl{font-size:12px;color:rgba(255,255,255,.4);margin-top:4px}
-.dw-status{font-size:14px;color:rgba(255,255,255,.6);margin-bottom:24px}
-.dw-duration-row{display:flex;gap:10px;margin-bottom:32px}
-.dw-dur-btn{flex:1;padding:10px;background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.2);border-radius:var(--radius-sm);color:#fff;font-size:14px;font-weight:700;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;transition:all .18s}
-.dw-dur-btn.on{background:var(--purple);border-color:var(--purple)}
-.dw-dur-btn.custom{font-size:12px}
-.btn-dw-start{width:100%;padding:16px;background:#fff;color:var(--purple);border:none;border-radius:var(--radius-sm);font-size:16px;font-weight:800;cursor:pointer;transition:opacity .18s}
-.btn-dw-start:hover{opacity:.9}
-.btn-dw-start:disabled{opacity:.4;cursor:not-allowed}
-
-/* ─── NOTIF ROWS ─── */
-.notif-row{display:flex;gap:12px;padding:14px 20px;border-bottom:1px solid var(--border);cursor:pointer}
-.notif-row:hover{background:var(--surface2)}
-.notif-row.unread{background:var(--purple-light)}
-.notif-ico{width:40px;height:40px;border-radius:12px;background:var(--surface2);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
-.notif-body{flex:1}
-.notif-title{font-size:14px;font-weight:600;color:var(--text);line-height:1.4}
-.notif-time{font-size:12px;color:var(--text3);margin-top:2px}
-
-/* ─── DISCOVER ─── */
-.disc-card{background:var(--surface);border:2px solid var(--border);border-radius:var(--radius);padding:16px;margin-bottom:10px}
-.disc-name{font-size:15px;font-weight:700;color:var(--text);margin-bottom:4px}
-.disc-desc{font-size:13px;color:var(--text3);margin-bottom:10px;line-height:1.5}
+/* ═══════════════════════════════
+   DISCOVER
+═══════════════════════════════ */
+.disc-card{background:var(--surface);border:1.5px solid var(--border);border-radius:var(--r);padding:15px;margin-bottom:10px}
+.disc-name{font-family:'Sora',sans-serif;font-size:15px;font-weight:700;color:var(--txt);margin-bottom:4px}
+.disc-desc{font-size:13px;color:var(--txt3);margin-bottom:10px;line-height:1.5}
 .disc-tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
-.disc-tag{font-size:11px;padding:3px 9px;border-radius:var(--radius-full);background:var(--surface2);color:var(--text3);font-weight:500}
+.disc-tag{font-size:11px;padding:3px 9px;border-radius:var(--rf);background:var(--s2);color:var(--txt3)}
 .disc-footer{display:flex;justify-content:space-between;align-items:center}
-.disc-stats{font-size:12px;color:var(--text3);display:flex;gap:10px}
-.btn-req{padding:7px 16px;border:2px solid var(--purple);border-radius:var(--radius-full);background:transparent;color:var(--purple);font-size:12px;font-weight:700;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;transition:all .18s}
-.btn-req:hover{background:var(--purple);color:#fff}
+.disc-stats{font-size:12px;color:var(--txt3)}
+.btn-req{padding:7px 15px;border:1.5px solid var(--p);border-radius:var(--rf);background:transparent;color:var(--p);font-size:12px;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .18s}
+.btn-req:hover{background:var(--p);color:#fff}
 
-/* ─── RATE ─── */
-.stars{display:flex;gap:8px;justify-content:center;margin:16px 0}
-.star{font-size:34px;cursor:pointer;opacity:.3;transition:all .18s;user-select:none}
+/* Search bar */
+.search-bar{display:flex;align-items:center;gap:10px;background:var(--surface);border:1.5px solid var(--border);border-radius:var(--rs);padding:10px 14px;margin-bottom:14px}
+.search-bar input{flex:1;background:none;border:none;outline:none;font-family:'DM Sans',sans-serif;font-size:14px;color:var(--txt)}
+.search-bar input::placeholder{color:var(--txt4)}
+.search-bar svg{width:16px;height:16px;stroke:var(--txt4);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+
+/* ═══════════════════════════════
+   STARS
+═══════════════════════════════ */
+.stars{display:flex;gap:8px;justify-content:center;margin:14px 0}
+.star{font-size:34px;cursor:pointer;opacity:.25;transition:opacity .15s;user-select:none}
 .star.on{opacity:1}
 
-/* ─── JOIN QUAL ─── */
-.qual-note{background:var(--purple-light);border-radius:var(--radius-sm);padding:12px 14px;margin-bottom:14px}
-.qual-note p{font-size:13px;color:var(--purple);font-weight:500;line-height:1.6}
-
-/* ─── EXEC MODE ─── */
-#exec-screen{position:absolute;inset:0;background:linear-gradient(160deg,#0F0525 0%,#3B0C8C 100%);z-index:300;display:none;flex-direction:column;align-items:center;justify-content:center;padding:40px 28px;text-align:center}
-#exec-screen.on{display:flex}
-.exec-close-btn{position:absolute;top:20px;right:20px;width:38px;height:38px;border-radius:11px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.5);font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-weight:700}
-.exec-lbl{font-size:11px;color:rgba(255,255,255,.5);font-weight:700;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:16px}
-.exec-title{font-size:28px;font-weight:800;color:#fff;line-height:1.2;margin-bottom:6px;letter-spacing:-.5px}
-.exec-sub{font-size:14px;color:rgba(255,255,255,.5);margin-bottom:44px}
-.exec-ring{width:195px;height:195px;position:relative;margin:0 auto 44px}
+/* ═══════════════════════════════
+   EXECUTION SCREEN
+═══════════════════════════════ */
+#exec-screen{position:absolute;inset:0;background:linear-gradient(170deg,#0D0525 0%,#3B0F8C 100%);z-index:300;display:none;flex-direction:column;align-items:center;justify-content:center;padding:40px 28px;text-align:center;height:100dvh}
+#exec-screen.open{display:flex}
+.exec-close{position:absolute;top:calc(20px + env(safe-area-inset-top));right:20px;width:36px;height:36px;border-radius:11px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.5);font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-weight:700}
+.exec-lbl{font-size:11px;color:rgba(255,255,255,.5);font-weight:700;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:14px}
+.exec-title{font-family:'Sora',sans-serif;font-size:27px;font-weight:800;color:#fff;line-height:1.2;letter-spacing:-.5px;margin-bottom:6px}
+.exec-sub{font-size:13px;color:rgba(255,255,255,.45);margin-bottom:44px}
+.exec-ring{width:190px;height:190px;position:relative;margin:0 auto 44px}
 .exec-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
-.exec-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.exec-timer{font-size:42px;font-weight:800;color:#fff;letter-spacing:-2px;line-height:1}
-.exec-timer-lbl{font-size:12px;color:rgba(255,255,255,.4);margin-top:4px}
-.btn-showedup{width:100%;padding:17px;background:var(--purple);border:none;border-radius:var(--radius-sm);font-size:17px;font-weight:800;color:#fff;cursor:pointer;transition:all .18s}
-.btn-showedup:active{transform:scale(.98)}
+.ring-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring-time{font-family:'Sora',sans-serif;font-size:40px;font-weight:800;color:#fff;letter-spacing:-2px;line-height:1}
+.ring-lbl{font-size:12px;color:rgba(255,255,255,.35);margin-top:4px}
+.btn-showedup{width:100%;padding:17px;background:var(--p);border:none;border-radius:var(--rs);font-family:'Sora',sans-serif;font-size:17px;font-weight:800;color:#fff;cursor:pointer}
 .exec-hint{font-size:12px;color:rgba(255,255,255,.3);margin-top:12px}
 
-/* ─── SUCCESS FLASH ─── */
-#success{position:absolute;inset:0;background:var(--green);z-index:400;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px}
-#success.on{display:flex}
-.suc-check{font-size:64px}
-.suc-title{font-size:28px;font-weight:800;color:#fff;letter-spacing:-.5px}
-.suc-sub{font-size:15px;color:rgba(255,255,255,.75)}
+/* Success flash */
+#success{position:absolute;inset:0;background:var(--green);z-index:400;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;height:100dvh}
+#success.open{display:flex}
+.suc-check{font-size:62px}
+.suc-title{font-family:'Sora',sans-serif;font-size:28px;font-weight:800;color:#fff;letter-spacing:-.5px}
+.suc-sub{font-size:14px;color:rgba(255,255,255,.7)}
 
-/* ─── TOAST ─── */
-#toast{position:fixed;bottom:88px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--text);color:var(--bg);padding:10px 22px;border-radius:var(--radius-full);font-size:13px;font-weight:600;z-index:9999;white-space:nowrap;opacity:0;transition:all .25s;pointer-events:none;font-family:'Plus Jakarta Sans',sans-serif}
+/* Toast */
+#toast{position:absolute;bottom:calc(var(--nav-h) + 12px);left:50%;transform:translateX(-50%) translateY(12px);background:var(--txt);color:var(--bg);padding:10px 22px;border-radius:var(--rf);font-size:13px;font-weight:600;z-index:9999;white-space:nowrap;opacity:0;transition:all .22s;pointer-events:none;font-family:'DM Sans',sans-serif}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
-/* ─── SEARCH BAR ─── */
-.search-bar{display:flex;align-items:center;gap:10px;background:var(--surface);border:2px solid var(--border);border-radius:var(--radius-sm);padding:11px 14px;margin-bottom:14px}
-.search-bar input{flex:1;background:none;border:none;outline:none;font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;color:var(--text);font-weight:500}
-.search-bar input::placeholder{color:var(--text4)}
-.search-bar svg{width:16px;height:16px;stroke:var(--text4);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
-
-/* ─── ADMIN SECTION ─── */
-.admin-section{background:var(--purple-light);border:2px solid var(--purple-mid);border-radius:var(--radius-sm);padding:14px;margin-bottom:14px}
-.admin-section-title{font-size:12px;font-weight:700;color:var(--purple);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:12px}
-.admin-btn{width:100%;padding:11px;background:var(--surface);border:2px solid var(--border);border-radius:var(--radius-xs);font-size:13px;font-weight:600;color:var(--text);cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;margin-bottom:8px;text-align:left;display:flex;align-items:center;gap:8px;transition:all .18s}
-.admin-btn:hover{border-color:var(--purple);color:var(--purple)}
+/* Admin section */
+.admin-section{background:var(--p-lo);border:1.5px solid var(--p-mid);border-radius:var(--rs);padding:14px;margin-bottom:14px}
+.admin-section-title{font-size:11px;font-weight:700;color:var(--p);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:10px}
+.admin-btn{width:100%;padding:11px 14px;background:var(--surface);border:1.5px solid var(--border);border-radius:var(--rxs);font-size:13px;font-weight:600;color:var(--txt);cursor:pointer;font-family:'DM Sans',sans-serif;margin-bottom:8px;text-align:left;display:flex;align-items:center;gap:10px;transition:all .18s}
+.admin-btn:hover{border-color:var(--p);color:var(--p)}
 .admin-btn:last-child{margin-bottom:0}
-.admin-btn-icon{width:28px;height:28px;border-radius:8px;background:var(--surface2);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.admin-btn-ico{width:28px;height:28px;border-radius:8px;background:var(--s2);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.qual-note{background:var(--p-lo);border-radius:var(--rs);padding:12px 14px;margin-bottom:14px}
+.qual-note p{font-size:13px;color:var(--p);font-weight:500;line-height:1.6}
 
-/* ─── SURVEY (QUALIFY) ─── */
-.survey-q{font-size:14px;font-weight:600;color:var(--text);margin-bottom:8px}
+/* FAB */
+.fab{position:absolute;bottom:calc(var(--nav-h) + 16px);right:20px;width:54px;height:54px;border-radius:17px;background:var(--p);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(108,60,225,.4);z-index:40;transition:transform .18s}
+.fab:active{transform:scale(.93)}
+.fab svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
 
-/* ─── ANIMATIONS ─── */
-@keyframes fadeSlideUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
-@keyframes slideInR{from{transform:translateX(100%)}to{transform:translateX(0)}}
 @keyframes slideUp{from{transform:translateY(40px);opacity:0}to{transform:translateY(0);opacity:1}}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
-.fade-up{animation:fadeSlideUp .3s ease forwards}
-.modal{animation:slideUp .25s ease}
-.panel.on{animation:slideInR .25s ease}
+@keyframes slideInR{from{transform:translateX(100%)}to{transform:translateX(0)}}
+.modal-sheet{animation:slideUp .22s ease}
+.panel.open{animation:slideInR .22s ease}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
 .pulse{animation:pulse 2s infinite}
 </style>
 </head>
 <body>
 <div id="app">
 
-<!-- ════ SPLASH ════ -->
+<!-- ══════ SPLASH ══════ -->
 <div class="screen active" id="splash">
-  <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center">
-    <div class="logo-box"><div class="logo-r">R</div></div>
-    <div class="sp-title">Routyn</div>
-    <div class="sp-sub">Execute. Consistently.</div>
-    <div class="sp-btns" style="width:100%;max-width:340px;padding:0 32px">
-      <button class="btn-sp prim" onclick="goOnboard()">Get started</button>
-      <div class="sp-div">or</div>
-      <button class="btn-sp ghost" onclick="goOnboard()">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/><path d="M12 5.38c1.62 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
-        Sign in with Google
-      </button>
-    </div>
-    <div class="sp-foot">By continuing you agree to our<br>Terms of Service &amp; Privacy Policy</div>
+  <div class="sp-logo">R</div>
+  <div class="sp-name">Routyn</div>
+  <div class="sp-tag">Execute. Consistently.</div>
+  <div class="sp-stack" style="max-width:320px;width:100%;padding:0 32px;align-self:center">
+    <button class="sp-btn primary" onclick="goOnboard()">Get started free</button>
+    <div class="sp-div">or continue with</div>
+    <button class="sp-btn outline" onclick="goOnboard()">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+      Google
+    </button>
+    <button class="sp-btn outline" onclick="goOnboard()">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="rgba(255,255,255,.85)"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.56-1.702z"/></svg>
+      Apple
+    </button>
   </div>
+  <div class="sp-foot">By continuing you agree to our Terms &amp; Privacy Policy</div>
 </div>
 
-<!-- ════ ONBOARDING ════ -->
+<!-- ══════ ONBOARDING ══════ -->
 <div class="screen" id="onboard">
-  <div class="ob-wrap">
-    <div>
-      <div class="ob-step on" id="ob1">
-        <div class="ob-step-num">Step 1 of 3</div>
+  <div class="ob-inner">
+    <div style="flex:1;overflow:hidden">
+      <div class="ob-step active" id="ob1">
+        <div class="ob-num">Step 1 of 3</div>
         <div class="ob-title">What should we call you?</div>
         <div class="ob-sub">This is your execution identity inside Routyn.</div>
         <input class="field" id="ob-name" type="text" placeholder="Your full name" autocomplete="off"/>
@@ -447,213 +525,224 @@ textarea.field{resize:none}
         <input class="field" id="ob-email" type="email" placeholder="Email address" autocomplete="off"/>
       </div>
       <div class="ob-step" id="ob2">
-        <div class="ob-step-num">Step 2 of 3</div>
+        <div class="ob-num">Step 2 of 3</div>
         <div class="ob-title">What are you building discipline around?</div>
-        <div class="ob-sub">Pick your primary focus — you can do more later.</div>
+        <div class="ob-sub">Choose your focus area — you can add more later.</div>
         <div class="opt-grid">
-          <div class="opt-card" onclick="selOpt(this)"><span class="oc-icon">📚</span><span class="oc-lbl">Study</span></div>
-          <div class="opt-card" onclick="selOpt(this)"><span class="oc-icon">💪</span><span class="oc-lbl">Fitness</span></div>
-          <div class="opt-card" onclick="selOpt(this)"><span class="oc-icon">⚡</span><span class="oc-lbl">Productivity</span></div>
-          <div class="opt-card" onclick="selOpt(this)"><span class="oc-icon">💼</span><span class="oc-lbl">Business</span></div>
+          <div class="opt-card" onclick="selOpt(this)"><span class="opt-card-icon">📚</span><span class="opt-card-lbl">Study</span></div>
+          <div class="opt-card" onclick="selOpt(this)"><span class="opt-card-icon">💪</span><span class="opt-card-lbl">Fitness</span></div>
+          <div class="opt-card" onclick="selOpt(this)"><span class="opt-card-icon">⚡</span><span class="opt-card-lbl">Productivity</span></div>
+          <div class="opt-card" onclick="selOpt(this)"><span class="opt-card-icon">💼</span><span class="opt-card-lbl">Business</span></div>
         </div>
       </div>
       <div class="ob-step" id="ob3">
-        <div class="ob-step-num">Step 3 of 3</div>
-        <div class="ob-title">How would you like to start?</div>
-        <div class="ob-sub">You can always do both later.</div>
+        <div class="ob-num">Step 3 of 3</div>
+        <div class="ob-title">How do you want to start?</div>
+        <div class="ob-sub">You can always switch or combine later.</div>
         <div style="display:flex;flex-direction:column;gap:10px;margin-top:4px">
           <div class="opt-card" onclick="selOpt(this)" style="display:flex;align-items:center;gap:14px;text-align:left;padding:18px">
-            <span class="oc-icon" style="margin:0;font-size:26px">🎯</span>
-            <div><div style="font-size:15px;font-weight:700;color:var(--text)">Personal mode</div><div style="font-size:13px;color:var(--text3);margin-top:2px">Execute alone. Track your own streaks.</div></div>
+            <span class="opt-card-icon" style="margin:0;font-size:26px">🎯</span>
+            <div><div style="font-size:15px;font-weight:700;color:var(--txt)">Personal mode</div><div style="font-size:13px;color:var(--txt3);margin-top:2px">Execute alone. Track your own streaks.</div></div>
           </div>
           <div class="opt-card" onclick="selOpt(this)" style="display:flex;align-items:center;gap:14px;text-align:left;padding:18px">
-            <span class="oc-icon" style="margin:0;font-size:26px">👥</span>
-            <div><div style="font-size:15px;font-weight:700;color:var(--text)">Join a Circle</div><div style="font-size:13px;color:var(--text3);margin-top:2px">Accountability with a focused group.</div></div>
+            <span class="opt-card-icon" style="margin:0;font-size:26px">👥</span>
+            <div><div style="font-size:15px;font-weight:700;color:var(--txt)">Join a Circle</div><div style="font-size:13px;color:var(--txt3);margin-top:2px">Accountability with a small group.</div></div>
           </div>
         </div>
       </div>
     </div>
-    <div>
-      <div class="ob-dots"><div class="ob-dot on" id="od1"></div><div class="ob-dot" id="od2"></div><div class="ob-dot" id="od3"></div></div>
-      <button class="btn-main" id="ob-next-btn" onclick="obNext()">Continue →</button>
+    <div class="ob-footer">
+      <div class="ob-dots">
+        <div class="ob-dot active" id="od1"></div>
+        <div class="ob-dot" id="od2"></div>
+        <div class="ob-dot" id="od3"></div>
+      </div>
+      <button class="btn-main" id="ob-next" onclick="obNext()">Continue →</button>
     </div>
   </div>
 </div>
 
-<!-- ════ MAIN ════ -->
+<!-- ══════════════════════════════
+     MAIN APP
+══════════════════════════════ -->
 <div id="main">
 
-  <!-- ── HOME TAB ── -->
-  <div id="tab-home" class="tab-content" style="display:flex;flex-direction:column;overflow:hidden">
-    <div class="hdr">
-      <div class="hdr-left">
-        <div class="greet" id="hdr-greet">Good morning 👋</div>
-        <div class="name" id="hdr-name">—</div>
-      </div>
-      <div class="hdr-right">
-        <div class="icon-btn" id="notif-bell" onclick="openPanel('notif-panel')">
-          <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-          <div class="badge-dot" id="notif-dot" style="display:none"></div>
-        </div>
-        <div class="ava" id="home-ava" onclick="switchTab('profile')">?</div>
-      </div>
+  <!-- HEADER -->
+  <div class="hdr">
+    <div class="hdr-left">
+      <div class="greet" id="hdr-greet">Good morning 👋</div>
+      <div class="name" id="hdr-name">—</div>
     </div>
-    <div class="scroll">
-      <div id="home-empty" style="display:none">
-        <div class="empty">
-          <div class="empty-ico">⚡</div>
-          <div class="empty-title">Your execution space is ready</div>
-          <div class="empty-sub">Schedule your first task or create a circle to get started with Routyn.</div>
-          <button class="btn-empty" onclick="openModal('task-modal')">+ Create first task</button>
-        </div>
+    <div class="hdr-right">
+      <div class="ico-btn" id="notif-bell" onclick="openPanel('panel-notif')">
+        <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        <div class="notif-dot" id="notif-dot" style="display:none"></div>
       </div>
-      <div id="home-content">
-        <div id="home-streak" style="display:none">
-          <div class="streak-card">
-            <div class="sc-fire">🔥</div>
-            <div><div class="sc-num" id="sc-num">0</div><div class="sc-lbl">Day streak</div></div>
-            <div class="sc-right"><div class="sc-pct" id="sc-pct">0%</div><div class="sc-pct-lbl">attendance</div></div>
-          </div>
-        </div>
-        <div id="home-tasks-section" style="display:none">
-          <div class="sec-hdr"><div class="sec-title">Today's Tasks</div><button class="sec-action" onclick="openModal('task-modal')">+ Add</button></div>
-          <div id="home-task-list"></div>
-        </div>
-        <div id="home-circles-section" style="display:none">
-          <div class="sec-hdr"><div class="sec-title">My Circles</div><button class="sec-action" onclick="switchTab('circles')">See all</button></div>
-          <div id="home-circles-list"></div>
-        </div>
-      </div>
+      <div class="ava" id="hdr-ava" onclick="switchTab('profile')">?</div>
     </div>
   </div>
 
-  <!-- ── CIRCLES TAB ── -->
-  <div id="tab-circles" class="tab-content" style="display:none;flex-direction:column;overflow:hidden">
-    <div class="hdr">
-      <div class="hdr-left"><div class="name">Circles</div></div>
-      <button class="btn-empty" style="margin:0;padding:9px 16px;font-size:13px" onclick="openModal('circle-type-modal')">+ New</button>
+  <!-- TAB CONTAINER — fills remaining height -->
+  <div class="tab-wrap">
+
+    <!-- HOME -->
+    <div class="tab-page active" id="page-home">
+      <div class="scroller">
+        <!-- Empty state -->
+        <div id="home-empty" style="display:none">
+          <div class="empty" style="padding-top:60px">
+            <div class="empty-icon">⚡</div>
+            <div class="empty-title">Your space is ready</div>
+            <div class="empty-sub">Schedule your first task or create a circle to begin.</div>
+            <button class="btn-empty" onclick="openTaskModal()">+ Create first task</button>
+          </div>
+        </div>
+        <!-- Content -->
+        <div id="home-content">
+          <div id="home-streak" style="display:none">
+            <div class="streak-banner">
+              <div class="sb-fire">🔥</div>
+              <div class="sb-info"><div class="sb-num" id="sc-num">0</div><div class="sb-lbl">Day streak</div></div>
+              <div class="sb-right"><div class="sb-pct" id="sc-pct">0%</div><div class="sb-pct-lbl">attendance</div></div>
+            </div>
+          </div>
+          <div id="home-tasks-sec" style="display:none">
+            <div class="sec"><div class="sec-title">Today's Tasks</div><button class="sec-link" onclick="openTaskModal()">+ Add</button></div>
+            <div id="home-task-list"></div>
+          </div>
+          <div id="home-circles-sec" style="display:none">
+            <div class="sec"><div class="sec-title">My Circles</div><button class="sec-link" onclick="switchTab('circles')">See all</button></div>
+            <div id="home-circles-list"></div>
+          </div>
+        </div>
+      </div>
     </div>
-    <div class="tab-bar">
-      <button class="tab on" id="ctab-mine" onclick="switchCTab('mine')">My Circles</button>
-      <button class="tab" id="ctab-disc" onclick="switchCTab('discover')">Discover</button>
+
+    <!-- CIRCLES -->
+    <div class="tab-page" id="page-circles">
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:14px 20px 0;flex-shrink:0">
+        <div style="font-family:'Sora',sans-serif;font-size:18px;font-weight:800;color:var(--txt)">Circles</div>
+        <button class="btn-empty" style="margin:0;padding:8px 16px;font-size:13px" onclick="openModal('modal-ctype')">+ New</button>
+      </div>
+      <div class="tab-bar">
+        <button class="tab active" id="ctab-mine" onclick="switchCTab('mine')">My Circles</button>
+        <button class="tab" id="ctab-disc" onclick="switchCTab('discover')">Discover</button>
+      </div>
+      <div class="scroller" style="padding-top:12px">
+        <div id="cir-mine">
+          <div id="my-circles-list"></div>
+          <div id="circles-empty" style="display:none">
+            <div class="empty">
+              <div class="empty-icon">👥</div>
+              <div class="empty-title">No circles yet</div>
+              <div class="empty-sub">Create a free or paid circle and invite people to hold each other accountable.</div>
+              <button class="btn-empty" onclick="openModal('modal-ctype')">+ Create Circle</button>
+            </div>
+          </div>
+        </div>
+        <div id="cir-disc" style="display:none">
+          <div class="search-bar">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" id="disc-search" placeholder="Search by name…" oninput="renderDiscover()"/>
+          </div>
+          <div id="discover-list"></div>
+        </div>
+      </div>
     </div>
-    <div class="scroll" style="padding-top:12px">
-      <div id="cir-mine">
-        <div id="my-circles-list"></div>
-        <div id="circles-empty" style="display:none">
+
+    <!-- TASKS -->
+    <div class="tab-page" id="page-tasks" style="position:relative">
+      <div class="tab-bar">
+        <button class="tab active" id="ttab-today" onclick="switchTTab('today')">Today</button>
+        <button class="tab" id="ttab-upcoming" onclick="switchTTab('upcoming')">Upcoming</button>
+        <button class="tab" id="ttab-done" onclick="switchTTab('done')">Completed</button>
+      </div>
+      <div class="scroller" style="padding-top:12px">
+        <div id="task-list"></div>
+        <div id="task-empty" style="display:none">
           <div class="empty">
-            <div class="empty-ico">👥</div>
-            <div class="empty-title">No circles yet</div>
-            <div class="empty-sub">Create a free or paid circle and invite people to hold each other accountable.</div>
-            <button class="btn-empty" onclick="openModal('circle-type-modal')">+ Create Circle</button>
+            <div class="empty-icon">📅</div>
+            <div class="empty-title">Nothing here</div>
+            <div class="empty-sub">Create a task to start tracking your execution.</div>
           </div>
         </div>
       </div>
-      <div id="cir-disc" style="display:none">
-        <div class="search-bar">
-          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <input type="text" id="disc-search" placeholder="Search circles by name…" oninput="renderDiscover()"/>
-        </div>
-        <div id="discover-list"></div>
-      </div>
+      <button class="fab" onclick="openTaskModal()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
     </div>
-  </div>
 
-  <!-- ── TASKS TAB ── -->
-  <div id="tab-tasks" class="tab-content" style="display:none;flex-direction:column;overflow:hidden;position:relative">
-    <div class="hdr"><div class="hdr-left"><div class="name">Tasks</div></div></div>
-    <div class="tab-bar">
-      <button class="tab on" id="ttab-today" onclick="switchTTab('today')">Today</button>
-      <button class="tab" id="ttab-upcoming" onclick="switchTTab('upcoming')">Upcoming</button>
-      <button class="tab" id="ttab-done" onclick="switchTTab('done')">Completed</button>
-    </div>
-    <div class="scroll" style="padding-top:12px">
-      <div id="task-list"></div>
-      <div id="task-empty" style="display:none">
-        <div class="empty">
-          <div class="empty-ico">📅</div>
-          <div class="empty-title">Nothing here yet</div>
-          <div class="empty-sub">Create a task to start tracking your execution.</div>
+    <!-- PROFILE -->
+    <div class="tab-page" id="page-profile">
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 20px;flex-shrink:0">
+        <div style="font-family:'Sora',sans-serif;font-size:18px;font-weight:800;color:var(--txt)">Profile</div>
+        <div class="ico-btn" onclick="openModal('modal-edit-profile')"><svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></div>
+      </div>
+      <div class="scroller" style="padding:0 0 24px">
+        <div class="pf-hero">
+          <div class="pf-ava" id="pf-ava" onclick="openModal('modal-edit-profile')">?<div class="pf-ava-edit">✏️</div></div>
+          <div class="pf-name" id="pf-name">—</div>
+          <div class="pf-uname" id="pf-uname">@—</div>
+          <div class="pf-bio" id="pf-bio">Tap edit to add your bio.</div>
+          <div class="pf-tz" id="pf-tz">📍 Detecting…</div>
         </div>
-      </div>
-    </div>
-    <button class="fab" onclick="openModal('task-modal')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
-  </div>
-
-  <!-- ── PROFILE TAB ── -->
-  <div id="tab-profile" class="tab-content" style="display:none;flex-direction:column;overflow:hidden">
-    <div class="hdr"><div class="hdr-left"><div class="name">Profile</div></div>
-      <button class="icon-btn" onclick="openModal('edit-profile-modal')">
-        <svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
-      </button>
-    </div>
-    <div class="scroll" style="padding:0 0 24px">
-      <div class="profile-hero">
-        <div class="pf-ava" id="pf-ava" onclick="openModal('edit-profile-modal')">?<div class="pf-ava-edit">✏️</div></div>
-        <div class="pf-name" id="pf-name">—</div>
-        <div class="pf-uname" id="pf-uname">@—</div>
-        <div class="pf-bio" id="pf-bio">Tap edit to add your bio.</div>
-        <div class="pf-tz" id="pf-tz">📍 Detecting timezone…</div>
-      </div>
-      <div class="stats-grid">
-        <div class="stat-box"><div class="stat-val" id="pf-streak">0</div><div class="stat-lbl">Day streak</div></div>
-        <div class="stat-box"><div class="stat-val" id="pf-done">0</div><div class="stat-lbl">Done</div></div>
-        <div class="stat-box"><div class="stat-val" id="pf-rate">0%</div><div class="stat-lbl">Attendance</div></div>
-      </div>
-      <div style="padding:0 20px">
-        <div class="sec-hdr"><div class="sec-title">Productivity</div></div>
-        <div class="chart-card">
-          <div class="chart-hdr">
-            <div class="chart-title">Sessions completed</div>
-            <select class="chart-sel" id="chart-period" onchange="renderChart()">
-              <option value="7">7 days</option>
-              <option value="30">30 days</option>
-              <option value="60">60 days</option>
-              <option value="90">90 days</option>
-            </select>
+        <div class="stats-grid">
+          <div class="stat-box"><div class="stat-val" id="pf-streak">0</div><div class="stat-lbl">Streak</div></div>
+          <div class="stat-box"><div class="stat-val" id="pf-done">0</div><div class="stat-lbl">Done</div></div>
+          <div class="stat-box"><div class="stat-val" id="pf-rate">0%</div><div class="stat-lbl">Rate</div></div>
+        </div>
+        <div style="padding:0 20px">
+          <div class="sec" style="margin-top:8px"><div class="sec-title">Productivity</div></div>
+          <div class="chart-card">
+            <div class="chart-hdr">
+              <div class="chart-title">Sessions completed</div>
+              <select class="chart-sel" id="chart-period" onchange="renderChart()">
+                <option value="7">7 days</option>
+                <option value="30">30 days</option>
+                <option value="60">60 days</option>
+                <option value="90">90 days</option>
+              </select>
+            </div>
+            <div class="bar-chart" id="prod-chart"></div>
+            <div class="chart-summary" id="chart-summary"></div>
           </div>
-          <div class="bar-chart" id="prod-chart"></div>
-          <div class="chart-summary" id="chart-summary"></div>
+          <div class="sec"><div class="sec-title">Achievements</div></div>
+          <div id="achievements"></div>
         </div>
-        <div class="sec-hdr"><div class="sec-title">Achievements</div></div>
-        <div id="achievements"></div>
       </div>
     </div>
-  </div>
 
-  <!-- ── SETTINGS TAB ── -->
-  <div id="tab-settings" class="tab-content" style="display:none;flex-direction:column;overflow:hidden">
-    <div class="hdr"><div class="hdr-left"><div class="name">Settings</div></div></div>
-    <div class="scroll" style="padding:0">
-      <div class="settings-wrap">
-        <div class="settings-group">
+    <!-- SETTINGS -->
+    <div class="tab-page" id="page-settings">
+      <div style="padding:14px 20px 0;flex-shrink:0"><div style="font-family:'Sora',sans-serif;font-size:18px;font-weight:800;color:var(--txt)">Settings</div></div>
+      <div class="scroller" style="padding:0">
+        <div class="settings-section">
           <div class="settings-group-title">Appearance</div>
-          <div class="setting-row"><span class="setting-label">Dark mode</span><button class="toggle" id="dark-toggle" onclick="toggleDark()"></button></div>
+          <div class="setting-row"><span class="setting-lbl">Dark mode</span><button class="toggle" id="dark-toggle" onclick="toggleDark()"></button></div>
         </div>
-        <div class="settings-group">
+        <div class="settings-section">
           <div class="settings-group-title">Notifications</div>
-          <div class="setting-row"><span class="setting-label">Execution reminders</span><button class="toggle on" onclick="this.classList.toggle('on')"></button></div>
-          <div class="setting-row"><span class="setting-label">Circle activity</span><button class="toggle on" onclick="this.classList.toggle('on')"></button></div>
-          <div class="setting-row"><span class="setting-label">Deep Work alerts</span><button class="toggle on" onclick="this.classList.toggle('on')"></button></div>
-          <div class="setting-row"><span class="setting-label">Email notifications</span><button class="toggle" onclick="this.classList.toggle('on')"></button></div>
+          <div class="setting-row"><span class="setting-lbl">Execution reminders</span><button class="toggle on" onclick="this.classList.toggle('on')"></button></div>
+          <div class="setting-row"><span class="setting-lbl">Circle activity</span><button class="toggle on" onclick="this.classList.toggle('on')"></button></div>
+          <div class="setting-row"><span class="setting-lbl">Deep Work alerts</span><button class="toggle on" onclick="this.classList.toggle('on')"></button></div>
+          <div class="setting-row"><span class="setting-lbl">Email (admin only)</span><button class="toggle" onclick="this.classList.toggle('on')"></button></div>
         </div>
-        <div class="settings-group">
+        <div class="settings-section">
           <div class="settings-group-title">Account</div>
-          <div class="setting-row" style="cursor:pointer" onclick="openModal('edit-profile-modal')"><span class="setting-label">Edit profile</span><span class="setting-right">→</span></div>
-          <div class="setting-row" style="cursor:pointer" onclick="openModal('change-email-modal')"><span class="setting-label">Change email</span><span class="setting-right" id="settings-email">—</span></div>
-          <div class="setting-row"><span class="setting-label">Timezone</span><span class="setting-right" id="settings-tz">Detecting…</span></div>
-          <div class="setting-row"><span class="setting-label">App version</span><span class="setting-right">3.0.0</span></div>
+          <div class="setting-row" style="cursor:pointer" onclick="openModal('modal-edit-profile')"><span class="setting-lbl">Edit profile</span><span class="setting-val">→</span></div>
+          <div class="setting-row" style="cursor:pointer" onclick="openModal('modal-email')"><span class="setting-lbl">Change email</span><span class="setting-val" id="settings-email">—</span></div>
+          <div class="setting-row"><span class="setting-lbl">Timezone</span><span class="setting-val" id="settings-tz">Detecting…</span></div>
+          <div class="setting-row"><span class="setting-lbl">Version</span><span class="setting-val">3.0.0</span></div>
         </div>
-        <div class="settings-group">
-          <div class="setting-row" style="cursor:pointer" onclick="signOut()"><span class="setting-label" style="color:var(--red)">Sign out</span></div>
+        <div class="settings-section">
+          <div class="setting-row" style="cursor:pointer;padding:16px 0" onclick="signOut()"><span class="setting-lbl" style="color:var(--red)">Sign out</span></div>
         </div>
       </div>
     </div>
-  </div>
 
-  <!-- ── BOTTOM NAV ── -->
+  </div><!-- end tab-wrap -->
+
+  <!-- BOTTOM NAV — always last child = always at bottom -->
   <nav class="bnav">
-    <button class="bnav-btn on" id="bnav-home" onclick="switchTab('home')">
+    <button class="bnav-btn active" id="bnav-home" onclick="switchTab('home')">
       <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
       <span class="bnav-lbl">Home</span>
     </button>
@@ -674,14 +763,14 @@ textarea.field{resize:none}
       <span class="bnav-lbl">Settings</span>
     </button>
   </nav>
-</div>
+</div><!-- end main -->
 
-<!-- ════════ MODALS ════════ -->
+<!-- ══════════ MODALS ══════════ -->
 
 <!-- CREATE TASK -->
-<div class="overlay" id="task-modal">
-  <div class="modal">
-    <div class="modal-handle"></div>
+<div class="overlay" id="modal-task">
+  <div class="modal-sheet">
+    <div class="mhandle"></div>
     <div class="modal-title">Schedule Task</div>
     <div class="form-group"><label class="form-label">Task title *</label><input class="field" id="t-title" type="text" placeholder="What will you execute?"/></div>
     <div class="form-group"><label class="form-label">Description</label><textarea class="field" id="t-desc" rows="2" placeholder="Optional details…"></textarea></div>
@@ -691,853 +780,624 @@ textarea.field{resize:none}
     </div>
     <div class="form-group"><label class="form-label">Priority</label>
       <div class="chip-row">
-        <div class="chip on" data-group="priority" onclick="selChip(this)">Normal</div>
-        <div class="chip" data-group="priority" onclick="selChip(this)">High</div>
-        <div class="chip" data-group="priority" onclick="selChip(this)">Critical</div>
+        <div class="chip sel" data-grp="priority" onclick="selChip(this)">Normal</div>
+        <div class="chip" data-grp="priority" onclick="selChip(this)">High</div>
+        <div class="chip" data-grp="priority" onclick="selChip(this)">Critical</div>
       </div>
     </div>
     <button class="btn-main" onclick="saveTask()">Schedule Task ✓</button>
-    <button class="btn-secondary" onclick="closeModal('task-modal')">Cancel</button>
+    <button class="btn-secondary" onclick="closeModal('modal-task')">Cancel</button>
   </div>
 </div>
 
 <!-- CIRCLE TYPE -->
-<div class="overlay" id="circle-type-modal">
-  <div class="modal">
-    <div class="modal-handle"></div>
+<div class="overlay" id="modal-ctype">
+  <div class="modal-sheet">
+    <div class="mhandle"></div>
     <div class="modal-title">Create a Circle</div>
-    <div class="ctype-row">
-      <div class="ctype-card on" id="ct-free" onclick="selCType('free')"><span class="ctype-icon">🆓</span><h3>Free Circle</h3><p>Up to 10 members. Admin approves all joins.</p></div>
-      <div class="ctype-card" id="ct-paid" onclick="selCType('paid')"><span class="ctype-icon">💎</span><h3>Paid Circle</h3><p>Up to 1000 members via Paystack payment.</p></div>
+    <div class="ctype-grid">
+      <div class="ctype-card sel" id="ct-free" onclick="pickCType('free')"><span class="ctype-icon">🆓</span><h3>Free</h3><p>Up to 10 members. Admin approves all joins.</p></div>
+      <div class="ctype-card" id="ct-paid" onclick="pickCType('paid')"><span class="ctype-icon">💎</span><h3>Paid</h3><p>Up to 1000 members via Paystack payment.</p></div>
     </div>
-    <div id="ct-paid-note" style="display:none"><div class="info-box"><p>Paid circles accept members after payment through your Paystack link. You must provide this link during setup.</p></div></div>
-    <button class="btn-main" onclick="startCircleCreation()">Continue →</button>
-    <button class="btn-secondary" onclick="closeModal('circle-type-modal')">Cancel</button>
+    <div id="ct-paid-note" style="display:none"><div class="info-box"><p>Paid circles accept members after Paystack payment. You'll provide the payment link in the next step.</p></div></div>
+    <button class="btn-main" onclick="startCCreate()">Continue →</button>
+    <button class="btn-secondary" onclick="closeModal('modal-ctype')">Cancel</button>
   </div>
 </div>
 
 <!-- CREATE CIRCLE -->
-<div class="overlay" id="circle-modal">
-  <div class="modal" id="circle-modal-inner">
-    <div class="modal-handle"></div>
-    <div class="step-dots"><div class="step-dot on" id="cd1"></div><div class="step-dot" id="cd2"></div><div class="step-dot" id="cd3"></div></div>
-    <!-- Step 1 -->
-    <div id="cc1">
+<div class="overlay" id="modal-ccreate">
+  <div class="modal-sheet" id="ccreate-inner">
+    <div class="mhandle"></div>
+    <div class="step-dots"><div class="step-dot active" id="sd1"></div><div class="step-dot" id="sd2"></div><div class="step-dot" id="sd3"></div></div>
+    <div id="cc-s1">
       <div class="modal-title">Circle Details</div>
-      <div class="form-group"><label class="form-label">Circle name *</label><input class="field" id="c-name" type="text" placeholder="e.g. Morning Builders"/></div>
+      <div class="form-group"><label class="form-label">Name *</label><input class="field" id="c-name" type="text" placeholder="e.g. Morning Builders"/></div>
       <div class="form-group"><label class="form-label">Description</label><textarea class="field" id="c-desc" rows="2" placeholder="What is this circle for?"></textarea></div>
-      <div class="form-group"><label class="form-label">Tags</label><input class="field" id="c-tags" type="text" placeholder="e.g. productivity, business"/></div>
-      <div id="c-capacity-row" style="display:none">
+      <div class="form-group"><label class="form-label">Tags (comma separated)</label><input class="field" id="c-tags" type="text" placeholder="e.g. productivity, business"/></div>
+      <div id="cc-paid-fields" style="display:none">
         <div class="form-group"><label class="form-label">Member capacity</label>
-          <div class="chip-row"><div class="chip on" data-group="cap" onclick="selChip(this)">100</div><div class="chip" data-group="cap" onclick="selChip(this)">200</div><div class="chip" data-group="cap" onclick="selChip(this)">500</div><div class="chip" data-group="cap" onclick="selChip(this)">1000</div></div>
+          <div class="chip-row"><div class="chip sel" data-grp="cap" onclick="selChip(this)">100</div><div class="chip" data-grp="cap" onclick="selChip(this)">200</div><div class="chip" data-grp="cap" onclick="selChip(this)">500</div><div class="chip" data-grp="cap" onclick="selChip(this)">1000</div></div>
         </div>
+        <div class="form-group"><label class="form-label">Paystack payment link *</label><input class="field" id="c-paystack" type="url" placeholder="https://paystack.com/pay/…"/></div>
       </div>
-      <div id="c-paystack-row" style="display:none">
-        <div class="form-group"><label class="form-label">Paystack payment link *</label><input class="field" id="c-paystack" type="url" placeholder="https://paystack.com/pay/your-link"/></div>
-      </div>
-      <button class="btn-main" onclick="ccStep(2)">Continue →</button>
-      <button class="btn-secondary" onclick="closeModal('circle-modal')">Cancel</button>
+      <button class="btn-main" onclick="ccGo(2)">Continue →</button>
+      <button class="btn-secondary" onclick="closeModal('modal-ccreate')">Cancel</button>
     </div>
-    <!-- Step 2 -->
-    <div id="cc2" style="display:none">
+    <div id="cc-s2" style="display:none">
       <div class="modal-title">Visibility</div>
       <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:20px">
-        <div class="opt-card on" id="vis-private" onclick="selVis('private')" style="display:flex;align-items:center;gap:14px;text-align:left;padding:18px">
-          <span style="font-size:26px">🔒</span>
-          <div><div style="font-size:15px;font-weight:700;color:var(--text)">Private</div><div style="font-size:13px;color:var(--text3);margin-top:2px">Invite-only. Not searchable.</div></div>
-        </div>
-        <div class="opt-card" id="vis-public" onclick="selVis('public')" style="display:flex;align-items:center;gap:14px;text-align:left;padding:18px">
-          <span style="font-size:26px">🌐</span>
-          <div><div style="font-size:15px;font-weight:700;color:var(--text)">Public</div><div style="font-size:13px;color:var(--text3);margin-top:2px">Appears on Discover. Anyone can request to join.</div></div>
-        </div>
+        <div class="opt-card sel" id="vis-priv" onclick="pickVis('private')" style="display:flex;align-items:center;gap:14px;text-align:left;padding:16px"><span style="font-size:24px">🔒</span><div><div style="font-size:15px;font-weight:700;color:var(--txt)">Private</div><div style="font-size:13px;color:var(--txt3);margin-top:2px">Invite-only. Not searchable.</div></div></div>
+        <div class="opt-card" id="vis-pub" onclick="pickVis('public')" style="display:flex;align-items:center;gap:14px;text-align:left;padding:16px"><span style="font-size:24px">🌐</span><div><div style="font-size:15px;font-weight:700;color:var(--txt)">Public</div><div style="font-size:13px;color:var(--txt3);margin-top:2px">Visible on Discover. Anyone can request to join.</div></div></div>
       </div>
-      <button class="btn-main" onclick="ccStep(3)">Continue →</button>
-      <button class="btn-secondary" onclick="ccStep(1)">← Back</button>
+      <button class="btn-main" onclick="ccGo(3)">Continue →</button>
+      <button class="btn-secondary" onclick="ccGo(1)">← Back</button>
     </div>
-    <!-- Step 3: confirm + invite link -->
-    <div id="cc3" style="display:none">
-      <div class="modal-title">Circle Ready 🎉</div>
-      <div class="info-box"><p>Your circle has been created. Share the invite link below to bring members in.</p></div>
-      <div class="invite-box">
-        <div class="invite-url" id="confirm-invite-url">routyn://circle/xxx</div>
-        <button class="copy-btn" onclick="copyInvite()">Copy</button>
-      </div>
-      <div style="font-size:13px;color:var(--text3);margin-bottom:16px;line-height:1.6">
-        Admin: <strong id="confirm-admin" style="color:var(--text)">You</strong> &nbsp;·&nbsp; Type: <strong id="confirm-type" style="color:var(--text)">Free</strong> &nbsp;·&nbsp; Visibility: <strong id="confirm-vis" style="color:var(--text)">Private</strong>
-      </div>
-      <button class="btn-main" onclick="finalizeCircle()">Open Circle →</button>
+    <div id="cc-s3" style="display:none">
+      <div class="modal-title">Circle Created 🎉</div>
+      <div class="info-box"><p>Share the invite link below to bring members in. You are the admin.</p></div>
+      <div class="invite-box"><div class="invite-url" id="confirm-link">routyn://join/xxx</div><button class="copy-btn" onclick="copyLink('confirm-link')">Copy</button></div>
+      <div style="font-size:13px;color:var(--txt3);line-height:1.7;margin-bottom:16px">Admin: <strong style="color:var(--txt)" id="confirm-admin">You</strong> · Type: <strong style="color:var(--txt)" id="confirm-type">Free</strong> · Visibility: <strong style="color:var(--txt)" id="confirm-vis">Private</strong></div>
+      <button class="btn-main" onclick="finaliseCircle()">Open Circle →</button>
     </div>
   </div>
 </div>
 
 <!-- EDIT PROFILE -->
-<div class="overlay" id="edit-profile-modal">
-  <div class="modal">
-    <div class="modal-handle"></div>
+<div class="overlay" id="modal-edit-profile">
+  <div class="modal-sheet">
+    <div class="mhandle"></div>
     <div class="modal-title">Edit Profile</div>
     <div class="form-group"><label class="form-label">Full name</label><input class="field" id="ep-name" type="text"/></div>
     <div class="form-group"><label class="form-label">Username</label><input class="field" id="ep-username" type="text"/></div>
-    <div class="form-group"><label class="form-label">Bio</label><textarea class="field" id="ep-bio" rows="3" placeholder="Tell people a bit about you…"></textarea></div>
+    <div class="form-group"><label class="form-label">Bio</label><textarea class="field" id="ep-bio" rows="3" placeholder="Tell people about you…"></textarea></div>
     <div class="form-group"><label class="form-label">Profile photo</label>
       <div style="display:flex;align-items:center;gap:12px">
-        <div class="ava" id="ep-ava-preview" style="width:56px;height:56px;font-size:22px;border-radius:16px">?</div>
-        <button class="btn-secondary" style="width:auto;padding:10px 18px;margin:0" onclick="document.getElementById('ep-photo-input').click()">Upload photo</button>
-        <input type="file" id="ep-photo-input" accept="image/*" style="display:none" onchange="handlePhotoUpload(this)"/>
+        <div style="width:52px;height:52px;border-radius:16px;background:var(--p);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;color:#fff;font-family:'Sora',sans-serif" id="ep-ava-prev">?</div>
+        <button class="btn-secondary" style="width:auto;padding:10px 18px;margin:0" onclick="G('ep-photo').click()">Upload photo</button>
+        <input type="file" id="ep-photo" accept="image/*" style="display:none" onchange="handlePhoto(this)"/>
       </div>
     </div>
     <button class="btn-main" onclick="saveProfile()">Save Changes</button>
-    <button class="btn-secondary" onclick="closeModal('edit-profile-modal')">Cancel</button>
+    <button class="btn-secondary" onclick="closeModal('modal-edit-profile')">Cancel</button>
   </div>
 </div>
 
 <!-- CHANGE EMAIL -->
-<div class="overlay" id="change-email-modal">
-  <div class="modal">
-    <div class="modal-handle"></div>
+<div class="overlay" id="modal-email">
+  <div class="modal-sheet">
+    <div class="mhandle"></div>
     <div class="modal-title">Change Email</div>
-    <div class="form-group"><label class="form-label">New email address</label><input class="field" id="new-email" type="email" placeholder="your@email.com"/></div>
-    <div class="form-group"><label class="form-label">Confirm email</label><input class="field" id="new-email2" type="email" placeholder="Confirm email"/></div>
+    <div class="form-group"><label class="form-label">New email *</label><input class="field" id="new-email1" type="email" placeholder="your@email.com"/></div>
+    <div class="form-group"><label class="form-label">Confirm email *</label><input class="field" id="new-email2" type="email" placeholder="Confirm email"/></div>
     <button class="btn-main" onclick="saveEmail()">Update Email</button>
-    <button class="btn-secondary" onclick="closeModal('change-email-modal')">Cancel</button>
+    <button class="btn-secondary" onclick="closeModal('modal-email')">Cancel</button>
   </div>
 </div>
 
 <!-- JOIN CIRCLE -->
-<div class="overlay" id="join-modal">
-  <div class="modal">
-    <div class="modal-handle"></div>
-    <div class="modal-title" id="join-modal-title">Join Circle</div>
-    <div id="join-free-section">
-      <div class="qual-note"><p>This circle requires a short application. The admin will review and decide.</p></div>
+<div class="overlay" id="modal-join">
+  <div class="modal-sheet">
+    <div class="mhandle"></div>
+    <div class="modal-title" id="join-title">Join Circle</div>
+    <div id="join-free">
+      <div class="qual-note"><p>This circle requires a short application. The admin will review your request.</p></div>
       <div class="form-group"><label class="form-label">Your name *</label><input class="field" id="j-name" type="text" placeholder="Full name"/></div>
-      <div class="form-group"><label class="form-label">Why do you want to join? *</label><textarea class="field" id="j-reason" rows="4" placeholder="Tell the admin about yourself and why this circle is right for you…"></textarea></div>
+      <div class="form-group"><label class="form-label">Why do you want to join? *</label><textarea class="field" id="j-reason" rows="4" placeholder="Tell the admin about yourself…"></textarea></div>
       <button class="btn-main" onclick="submitJoin()">Submit Application</button>
     </div>
-    <div id="join-paid-section" style="display:none">
-      <div class="warn-box"><p>This is a paid circle. Complete payment via the link below to join automatically.</p></div>
+    <div id="join-paid" style="display:none">
+      <div class="warn-box"><p>This is a paid circle. Complete payment to join automatically.</p></div>
       <button class="btn-main" onclick="simulatePay()">Pay &amp; Join via Paystack →</button>
     </div>
-    <button class="btn-secondary" onclick="closeModal('join-modal')">Cancel</button>
+    <button class="btn-secondary" onclick="closeModal('modal-join')">Cancel</button>
   </div>
 </div>
 
-<!-- RATE MODAL -->
-<div class="overlay" id="rate-modal">
-  <div class="modal" style="text-align:center">
-    <div class="modal-handle"></div>
+<!-- RATE -->
+<div class="overlay" id="modal-rate">
+  <div class="modal-sheet" style="text-align:center">
+    <div class="mhandle"></div>
     <div class="modal-title">Rate this Circle</div>
-    <div style="font-size:14px;color:var(--text3);margin-bottom:4px">How's your experience been?</div>
+    <div style="font-size:14px;color:var(--txt3)">How's your experience been?</div>
     <div class="stars" id="star-row">
       <span class="star" onclick="tapStar(1)">★</span><span class="star" onclick="tapStar(2)">★</span><span class="star" onclick="tapStar(3)">★</span><span class="star" onclick="tapStar(4)">★</span><span class="star" onclick="tapStar(5)">★</span>
     </div>
     <button class="btn-main" onclick="submitRate()">Submit</button>
-    <button class="btn-secondary" onclick="closeModal('rate-modal')">Cancel</button>
-  </div>
-</div>
-
-<!-- DEEP WORK SETUP -->
-<div class="overlay" id="dw-setup-modal">
-  <div class="modal">
-    <div class="modal-handle"></div>
-    <div class="modal-title">⚡ Deep Work Session</div>
-    <div class="info-box"><p>Set the duration. Once started, no one can end it early — not even you. This ensures full accountability.</p></div>
-    <div class="form-group"><label class="form-label">Duration</label>
-      <div class="chip-row">
-        <div class="chip on" data-group="dw" onclick="selChip(this)">1 hour</div>
-        <div class="chip" data-group="dw" onclick="selChip(this)">2 hours</div>
-        <div class="chip" data-group="dw" onclick="selChip(this)">3 hours</div>
-        <div class="chip" data-group="dw" onclick="selChip(this)">Custom</div>
-      </div>
-    </div>
-    <div id="dw-custom" style="display:none">
-      <div class="form-group"><label class="form-label">Custom duration (minutes)</label><input class="field" id="dw-custom-mins" type="number" min="10" max="480" placeholder="e.g. 90"/></div>
-    </div>
-    <button class="btn-main" onclick="startDW()">Start Deep Work →</button>
-    <button class="btn-secondary" onclick="closeModal('dw-setup-modal')">Cancel</button>
+    <button class="btn-secondary" onclick="closeModal('modal-rate')">Cancel</button>
   </div>
 </div>
 
 <!-- ADMIN PANEL -->
-<div class="overlay" id="admin-panel-modal">
-  <div class="modal">
-    <div class="modal-handle"></div>
-    <div class="modal-title">⚙️ Circle Settings</div>
+<div class="overlay" id="modal-admin">
+  <div class="modal-sheet">
+    <div class="mhandle"></div>
+    <div class="modal-title">⚙️ Admin Settings</div>
     <div class="form-group"><label class="form-label">Circle name</label><input class="field" id="ap-name" type="text"/></div>
     <div class="form-group"><label class="form-label">Description</label><textarea class="field" id="ap-desc" rows="2"></textarea></div>
-    <div id="ap-paystack-row" style="display:none">
-      <div class="form-group"><label class="form-label">Payment link</label><input class="field" id="ap-paystack" type="url"/></div>
+    <div id="ap-pay-row" style="display:none"><div class="form-group"><label class="form-label">Paystack link</label><input class="field" id="ap-pay" type="url"/></div></div>
+    <div class="form-group" style="display:flex;align-items:center;justify-content:space-between">
+      <label class="form-label" style="margin:0">Lock chat</label>
+      <button class="toggle" id="chat-lock-toggle" onclick="toggleChatLock()"></button>
     </div>
-    <div class="form-group">
-      <label class="form-label">Chat lock</label>
-      <div style="display:flex;align-items:center;gap:12px">
-        <button class="toggle" id="chat-lock-toggle" onclick="toggleChatLock()"></button>
-        <span style="font-size:13px;color:var(--text3)" id="chat-lock-label">Chat is unlocked</span>
-      </div>
-    </div>
-    <button class="btn-main" onclick="saveAdminSettings()">Save Changes</button>
+    <button class="btn-main" onclick="saveAdminPanel()">Save Changes</button>
     <button class="btn-secondary" style="color:var(--orange);border-color:var(--orange)" onclick="pauseCircle()">⏸ Pause Circle</button>
     <button class="btn-danger" onclick="deleteCircle()">🗑 Delete Circle</button>
-    <button class="btn-secondary" onclick="closeModal('admin-panel-modal')">Cancel</button>
+    <button class="btn-secondary" onclick="closeModal('modal-admin')">Cancel</button>
   </div>
 </div>
 
-<!-- ════ PANELS ════ -->
+<!-- ══════════ PANELS ══════════ -->
 
 <!-- NOTIFICATIONS -->
-<div class="panel" id="notif-panel">
+<div class="panel" id="panel-notif">
   <div class="panel-hdr">
-    <button class="back-btn" onclick="closePanel('notif-panel')">←</button>
+    <button class="back-btn" onclick="closePanel('panel-notif')">←</button>
     <div class="panel-title">Notifications</div>
   </div>
-  <div class="scroll" id="notif-list" style="padding:0">
-    <div class="empty" id="notif-empty"><div class="empty-ico">🔔</div><div class="empty-title">All caught up</div><div class="empty-sub">Notifications will appear here.</div></div>
+  <div class="panel-scroll" id="notif-list" style="padding:0">
+    <div class="empty" id="notif-empty"><div class="empty-icon">🔔</div><div class="empty-title">All caught up</div><div class="empty-sub">Your notifications will appear here.</div></div>
   </div>
 </div>
 
 <!-- CIRCLE DETAIL -->
-<div class="panel" id="circle-detail-panel">
+<div class="panel" id="panel-circle">
   <div class="panel-hdr">
-    <button class="back-btn" onclick="closePanel('circle-detail-panel')">←</button>
-    <div>
-      <div class="panel-title" id="cd-title">—</div>
+    <button class="back-btn" onclick="closePanel('panel-circle')">←</button>
+    <div style="flex:1">
+      <div class="panel-title" id="cd-name">—</div>
       <div class="panel-sub" id="cd-sub">—</div>
     </div>
-    <div style="display:flex;gap:6px;margin-left:auto">
-      <div class="icon-btn" id="cd-admin-btn" style="display:none" onclick="openAdminPanel()">
-        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-      </div>
+    <div class="ico-btn" id="cd-admin-btn" style="display:none" onclick="openAdminPanel()">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
     </div>
   </div>
   <div class="cd-tabs">
-    <button class="cd-tab on" id="cdt-chat" onclick="switchCDTab('chat')">Chat</button>
+    <button class="cd-tab active" id="cdt-chat" onclick="switchCDTab('chat')">Chat</button>
     <button class="cd-tab" id="cdt-members" onclick="switchCDTab('members')">Members</button>
     <button class="cd-tab" id="cdt-info" onclick="switchCDTab('info')">Info</button>
-    <button class="cd-tab" id="cdt-dw" onclick="switchCDTab('dw')">Deep Work</button>
   </div>
-
-  <!-- CHAT -->
-  <div id="cdt-chat-content" style="display:flex;flex-direction:column;flex:1;overflow:hidden">
+  <!-- Chat tab -->
+  <div id="cdtc-chat" style="display:flex;flex-direction:column;flex:1;overflow:hidden">
     <div class="chat-area" id="chat-msgs"></div>
-    <div id="chat-locked-bar" class="chat-locked" style="display:none"><p>🔒 Chat is locked by the admin</p></div>
-    <div class="chat-bar" id="chat-bar-input">
-      <label class="chat-action" for="img-upload" title="Send image" style="cursor:pointer">
-        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-      </label>
-      <input type="file" id="img-upload" accept="image/*" style="display:none" onchange="sendImage(this)"/>
-      <button class="chat-action mic-btn" id="mic-btn" onclick="toggleMic()">
-        <svg viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
-      </button>
+    <div id="chat-locked-bar" class="chat-locked-bar" style="display:none">🔒 Chat locked by admin</div>
+    <div class="chat-bar" id="chat-bar">
+      <label class="chat-action" for="img-input" style="cursor:pointer"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></label>
+      <input type="file" id="img-input" accept="image/*" style="display:none" onchange="sendImage(this)"/>
+      <button class="chat-action" id="mic-btn" onclick="toggleMic()"><svg viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg></button>
       <input class="chat-input" id="chat-input" type="text" placeholder="Message the circle…" onkeydown="if(event.key==='Enter')sendMsg()"/>
       <button class="chat-send" onclick="sendMsg()"><svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></button>
     </div>
   </div>
-
-  <!-- MEMBERS -->
-  <div id="cdt-members-content" style="display:none;flex:1;overflow-y:auto;flex-direction:column">
+  <!-- Members tab -->
+  <div id="cdtc-members" style="display:none;flex:1;overflow-y:auto;flex-direction:column">
     <div id="cd-members-list"></div>
-    <div style="padding:14px 16px">
-      <button onclick="openModal('rate-modal')" style="width:100%;padding:12px;background:var(--purple-light);border:2px solid var(--purple);border-radius:var(--radius-sm);color:var(--purple);font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;font-weight:700;cursor:pointer">⭐ Rate this circle</button>
-    </div>
+    <div style="padding:14px 16px"><button onclick="openModal('modal-rate')" style="width:100%;padding:12px;background:var(--p-lo);border:1.5px solid var(--p);border-radius:var(--rs);color:var(--p);font-family:'DM Sans',sans-serif;font-size:14px;font-weight:700;cursor:pointer">⭐ Rate this circle</button></div>
   </div>
-
-  <!-- INFO -->
-  <div id="cdt-info-content" style="display:none;padding:16px;overflow-y:auto;flex:1">
+  <!-- Info tab -->
+  <div id="cdtc-info" style="display:none;padding:16px;overflow-y:auto;flex:1">
     <div id="cd-info-body"></div>
-    <div style="margin-top:16px">
-      <div class="invite-box"><div class="invite-url" id="cd-invite-link">—</div><button class="copy-btn" onclick="copyInvite()">Copy</button></div>
-    </div>
+    <div style="margin-top:14px"><div class="invite-box"><div class="invite-url" id="cd-invite-link">—</div><button class="copy-btn" onclick="copyLink('cd-invite-link')">Copy</button></div></div>
     <button class="btn-danger" style="margin-top:8px" onclick="leaveCircle()">Leave Circle</button>
-  </div>
-
-  <!-- DEEP WORK -->
-  <div id="cdt-dw-content" style="display:none;padding:16px;flex:1;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center">
-    <div style="font-size:48px;margin-bottom:16px">⚡</div>
-    <div style="font-size:18px;font-weight:700;color:var(--text);margin-bottom:8px">Deep Work Mode</div>
-    <div style="font-size:14px;color:var(--text3);margin-bottom:24px;line-height:1.6;max-width:260px">Start a locked focus session for the whole circle. Nobody can leave early.</div>
-    <div id="dw-status-display" style="display:none">
-      <div style="font-size:48px;font-weight:800;color:var(--purple);margin-bottom:8px" id="dw-live-timer">00:00</div>
-      <div style="font-size:14px;color:var(--text3)" id="dw-live-label">Deep Work in progress</div>
-    </div>
-    <button class="btn-main" id="dw-start-btn" onclick="openModal('dw-setup-modal')" style="width:100%;max-width:280px">Start Deep Work Session</button>
-    <div style="font-size:12px;color:var(--text4);margin-top:12px" id="dw-admin-note">Only the admin can start Deep Work sessions.</div>
   </div>
 </div>
 
-<!-- ════ EXEC SCREEN ════ -->
+<!-- ══════ EXECUTION SCREEN ══════ -->
 <div id="exec-screen">
-  <button class="exec-close-btn" onclick="closeExec()">✕</button>
+  <button class="exec-close" onclick="closeExec()">✕</button>
   <div class="exec-lbl">⚡ Execution Mode</div>
   <div class="exec-title" id="exec-title">—</div>
   <div class="exec-sub" id="exec-sub">—</div>
   <div class="exec-ring">
-    <svg viewBox="0 0 195 195">
-      <circle cx="97.5" cy="97.5" r="84" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="12"/>
-      <circle cx="97.5" cy="97.5" r="84" fill="none" stroke="var(--purple)" stroke-width="12" stroke-dasharray="528" stroke-dashoffset="132" stroke-linecap="round" id="exec-ring-circle"/>
+    <svg viewBox="0 0 190 190">
+      <circle cx="95" cy="95" r="83" fill="none" stroke="rgba(255,255,255,0.07)" stroke-width="12"/>
+      <circle cx="95" cy="95" r="83" fill="none" stroke="var(--p)" stroke-width="12" stroke-dasharray="521" stroke-dashoffset="130" stroke-linecap="round" id="exec-ring-c"/>
     </svg>
-    <div class="exec-center">
-      <div class="exec-timer" id="exec-timer">--:--</div>
-      <div class="exec-timer-lbl">until session</div>
-    </div>
+    <div class="ring-center"><div class="ring-time" id="exec-timer">--:--</div><div class="ring-lbl">until session</div></div>
   </div>
   <button class="btn-showedup" onclick="showedUp()">I showed up ✓</button>
   <div class="exec-hint">Check in to record your attendance and update your streak</div>
 </div>
 
-<!-- ════ SUCCESS ════ -->
+<!-- SUCCESS -->
 <div id="success">
   <div class="suc-check">✓</div>
   <div class="suc-title">You showed up!</div>
-  <div class="suc-sub" id="suc-sub">Streak updated · Keep it going!</div>
-</div>
-
-<!-- DEEP WORK SCREEN -->
-<div id="dw-screen">
-  <button class="dw-close" id="dw-close-btn" onclick="closeDW()" style="display:none">✕</button>
-  <div class="dw-lbl">⚡ Deep Work</div>
-  <div class="dw-circle-name" id="dw-circle-name">—</div>
-  <div class="dw-ring">
-    <svg viewBox="0 0 200 200">
-      <circle cx="100" cy="100" r="85" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="12"/>
-      <circle cx="100" cy="100" r="85" fill="none" stroke="var(--purple)" stroke-width="12" stroke-dasharray="534" stroke-dashoffset="134" stroke-linecap="round" id="dw-ring-circle"/>
-    </svg>
-    <div class="dw-center">
-      <div class="dw-time" id="dw-time">00:00</div>
-      <div class="dw-time-lbl" id="dw-time-lbl">remaining</div>
-    </div>
-  </div>
-  <div class="dw-status" id="dw-status">Focus. No distractions.</div>
+  <div class="suc-sub" id="suc-sub">Streak updated · Keep going!</div>
 </div>
 
 <!-- TOAST -->
 <div id="toast"></div>
 
 <script>
-// ══════════════════════════════════
-// STATE & PERSISTENCE
-// ══════════════════════════════════
-const DB_KEY='routyn_v3';
-let S={user:{name:'',username:'',email:'',bio:'',initials:'?',tz:'',photoUrl:''},tasks:[],circles:[],notifs:[],streak:0,sessionsCompleted:0,messages:{},darkMode:false};
-let activeCircle=null,selCType_='free',selVis_='private',selRating=0,circleBeingCreated={},dwInterval=null,dwTotal=0,dwRemaining=0,execInterval=null,execTask=null,recording=false,currentTTab='today',currentCDTab='chat',chatLocked=false;
+// ═══════════════════════════
+// STATE
+// ═══════════════════════════
+const KEY='routyn_v4';
+let S={user:{name:'',username:'',email:'',bio:'',initials:'?',tz:'',photo:''},tasks:[],circles:[],notifs:[],streak:0,done:0,dark:false,messages:{}};
+let activeC=null,cType='free',cVis='private',starRating=0,execTask=null,execIv=null,recording=false,chatLocked=false,currentTTab='today',pendingCircle={};
 
-function load(){try{const d=localStorage.getItem(DB_KEY);if(d){const p=JSON.parse(d);S={...S,...p};}}catch(e){}}
-function save(){try{localStorage.setItem(DB_KEY,JSON.stringify(S));}catch(e){}}
+function load(){try{const d=localStorage.getItem(KEY);if(d){const p=JSON.parse(d);S={...S,...p};}}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+const G=id=>document.getElementById(id);
 load();
 
-// ══════════════════════════════════
+// ═══════════════════════════
 // BOOT
-// ══════════════════════════════════
-function boot(){
-  if(S.darkMode){document.documentElement.setAttribute('data-theme','dark');document.getElementById('dark-toggle').classList.add('on');}
-  detectTZ();
-  if(S.user.name){showMain();}else{document.getElementById('splash').classList.add('active');}
-}
+// ═══════════════════════════
+(function boot(){
+  if(S.dark){document.documentElement.setAttribute('data-theme','dark');G('dark-toggle')?.classList.add('on');}
+  try{const tz=Intl.DateTimeFormat().resolvedOptions().timeZone;S.user.tz=tz;save();}catch(e){}
+  if(S.user.name){showMain();}else{G('splash').classList.add('active');}
+})();
 
-function detectTZ(){
-  try{const tz=Intl.DateTimeFormat().resolvedOptions().timeZone;S.user.tz=tz;save();const el=document.getElementById('pf-tz');if(el)el.textContent='📍 '+tz;const sel=document.getElementById('settings-tz');if(sel)sel.textContent=tz;}catch(e){}
-}
-
-boot();
-
-// ══════════════════════════════════
-// AUTH / ONBOARD
-// ══════════════════════════════════
+// ═══════════════════════════
+// ONBOARDING
+// ═══════════════════════════
 let obStep=1;
-function goOnboard(){document.getElementById('splash').classList.remove('active');document.getElementById('onboard').classList.add('active');}
-function selOpt(el){const p=el.closest('.opt-grid,.ob-step>div');if(p)p.querySelectorAll('.opt-card').forEach(c=>c.classList.remove('on'));el.classList.add('on');}
+function goOnboard(){G('splash').classList.remove('active');G('onboard').classList.add('active');}
+function selOpt(el){const p=el.closest('.opt-grid,.ob-step>div');if(p)p.querySelectorAll('.opt-card').forEach(c=>c.classList.remove('sel'));el.classList.add('sel');}
 function obNext(){
   if(obStep===1){
-    const name=document.getElementById('ob-name').value.trim()||'Friend';
-    S.user.name=name;S.user.username=document.getElementById('ob-username').value.trim().replace('@','')||name.toLowerCase().replace(/\s/g,'');S.user.email=document.getElementById('ob-email').value.trim();S.user.initials=name[0].toUpperCase();
+    const n=G('ob-name').value.trim()||'Friend';
+    S.user={...S.user,name:n,username:G('ob-username').value.trim().replace('@','')||n.toLowerCase().replace(/\s+/g,''),email:G('ob-email').value.trim(),initials:n[0].toUpperCase()};
     moveDots(2);obStep=2;
-  }else if(obStep===2){moveDots(3);document.getElementById('ob-next-btn').textContent='Start executing →';obStep=3;}
-  else{save();document.getElementById('onboard').classList.remove('active');showMain();}
+  }else if(obStep===2){moveDots(3);G('ob-next').textContent='Start executing →';obStep=3;}
+  else{save();G('onboard').classList.remove('active');showMain();}
 }
-function moveDots(n){[1,2,3].forEach(i=>{const d=document.getElementById('od'+i);d.classList.toggle('on',i===n);d.style.width=i===n?'22px':'6px';});['ob1','ob2','ob3'].forEach((id,i)=>{document.getElementById(id).classList.toggle('on',i+1===n);});}
+function moveDots(n){
+  [1,2,3].forEach(i=>{const d=G('od'+i);d.classList.toggle('active',i===n);d.style.width=i===n?'22px':'6px';});
+  ['ob1','ob2','ob3'].forEach((id,i)=>{const el=G(id);if(el){el.classList.toggle('active',i+1===n);}});
+}
 
-// ══════════════════════════════════
-// MAIN APP
-// ══════════════════════════════════
+// ═══════════════════════════
+// MAIN
+// ═══════════════════════════
 function showMain(){
-  document.getElementById('splash').classList.remove('active');
-  document.getElementById('onboard').classList.remove('active');
-  const m=document.getElementById('main');
-  m.style.display='flex';m.style.flexDirection='column';m.style.flex='1';
+  G('splash')?.classList.remove('active');
+  G('onboard')?.classList.remove('active');
+  G('main').classList.add('active');
   setGreeting();renderAll();
 }
-
 function setGreeting(){
   const h=new Date().getHours();
-  const g=h<12?'Good morning 👋':h<17?'Good afternoon ☀️':'Good evening 🌙';
-  el('hdr-greet').textContent=g;el('hdr-name').textContent=S.user.name||'Welcome';
-  el('home-ava').textContent=S.user.initials||'?';
+  G('hdr-greet').textContent=h<12?'Good morning 👋':h<17?'Good afternoon ☀️':'Good evening 🌙';
+  G('hdr-name').textContent=S.user.name||'Welcome';
+  G('hdr-ava').textContent=S.user.initials||'?';
 }
-
 function renderAll(){setGreeting();renderHome();renderTasks();renderCircles();renderProfile();updateNotifDot();}
 
-// ══════════════════════════════════
+// ═══════════════════════════
 // TAB SWITCHING
-// ══════════════════════════════════
+// ═══════════════════════════
 function switchTab(tab){
-  document.querySelectorAll('.tab-content').forEach(t=>t.style.display='none');
-  document.querySelectorAll('.bnav-btn').forEach(b=>b.classList.remove('on'));
-  const tc=document.getElementById('tab-'+tab);
-  if(tc){tc.style.display='flex';tc.style.flexDirection='column';}
-  const nb=document.getElementById('bnav-'+tab);
-  if(nb) nb.classList.add('on');
+  document.querySelectorAll('.tab-page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.bnav-btn').forEach(b=>b.classList.remove('active'));
+  G('page-'+tab)?.classList.add('active');
+  G('bnav-'+tab)?.classList.add('active');
   if(tab==='profile')renderProfile();
   if(tab==='circles')renderCircles();
 }
 
-// ══════════════════════════════════
+// ═══════════════════════════
 // HOME
-// ══════════════════════════════════
+// ═══════════════════════════
 function renderHome(){
   const today=todayStr();
-  const allTasks=S.tasks;
-  const hasAny=allTasks.length>0||S.circles.length>0;
-  el('home-empty').style.display=hasAny?'none':'block';
-  el('home-content').style.display=hasAny?'block':'none';
-  if(!hasAny)return;
-  // streak
-  const show=allTasks.length>0;
-  el('home-streak').style.display=show?'block':'none';
-  if(show){el('sc-num').textContent=S.streak;const rate=allTasks.length?Math.round((S.sessionsCompleted/allTasks.length)*100):0;el('sc-pct').textContent=rate+'%';}
-  // tasks
-  const todayTasks=allTasks.filter(t=>t.date===today);
-  el('home-tasks-section').style.display=todayTasks.length?'block':'none';
-  if(todayTasks.length){
-    const colors=['task-card-purple','task-card-blue','task-card-green','task-card-orange'];
-    el('home-task-list').innerHTML=todayTasks.map((t,i)=>{
-      const done=t.status==='completed';
-      const cls=done?'task-card-neutral':colors[i%4];
-      return`<div class="task-card ${cls}" onclick="openExec('${t.id}')">
-        <div class="tc-top"><div class="tc-title" style="${done?'text-decoration:line-through;opacity:.6':''}">${t.title}</div><span class="tc-badge ${done?'badge-done':'badge-pending'}">${done?'Done ✓':'Pending'}</span></div>
-        <div class="tc-meta"><span>🕐 ${fmtT(t.time)}</span>${t.priority!=='Normal'?`<span>· ${t.priority}</span>`:''}</div>
-      </div>`;
-    }).join('');
-  }
-  // circles
-  el('home-circles-section').style.display=S.circles.length?'block':'none';
-  if(S.circles.length){
-    const colors2=['ca-purple','ca-blue','ca-green','ca-orange'];
-    el('home-circles-list').innerHTML=S.circles.slice(0,3).map((c,i)=>`<div class="circle-card" onclick="openCircleDetail('${c.id}')">
-      <div class="circle-ava ${colors2[i%4]}">${c.name.substring(0,2).toUpperCase()}</div>
-      <div class="circle-info"><div class="ci-name">${c.name}</div><div class="ci-meta"><span>${c.members} member${c.members>1?'s':''}</span><span class="pill ${c.type==='paid'?'pill-orange':'pill-purple'}">${c.type==='paid'?'Paid':'Free'}</span></div></div>
-    </div>`).join('');
-  }
+  const hasData=S.tasks.length>0||S.circles.length>0;
+  G('home-empty').style.display=hasData?'none':'block';
+  G('home-content').style.display=hasData?'block':'none';
+  if(!hasData)return;
+  G('home-streak').style.display=S.tasks.length?'block':'none';
+  G('sc-num').textContent=S.streak;
+  const rate=S.tasks.length?Math.round((S.done/S.tasks.length)*100):0;
+  G('sc-pct').textContent=rate+'%';
+  const todayT=S.tasks.filter(t=>t.date===today);
+  G('home-tasks-sec').style.display=todayT.length?'block':'none';
+  const colors=['tc-p','tc-b','tc-g','tc-o'];
+  G('home-task-list').innerHTML=todayT.map((t,i)=>taskHTML(t,colors[i%4])).join('');
+  G('home-circles-sec').style.display=S.circles.length?'block':'none';
+  const ca=['ca1','ca2','ca3','ca4'];
+  G('home-circles-list').innerHTML=S.circles.slice(0,3).map((c,i)=>`<div class="circle-card" onclick="openCircleDetail('${c.id}')"><div class="cir-ava ${ca[i%4]}">${c.name.substring(0,2).toUpperCase()}</div><div class="cir-info"><div class="cir-name">${c.name}</div><div class="cir-meta"><span>${c.members} member${c.members>1?'s':''}</span><span class="tag ${c.type==='paid'?'tag-o':'tag-p'}">${c.type}</span></div></div></div>`).join('');
 }
 
-// ══════════════════════════════════
+// ═══════════════════════════
 // TASKS
-// ══════════════════════════════════
-function switchTTab(t){currentTTab=t;['today','upcoming','done'].forEach(x=>{document.getElementById('ttab-'+x).classList.toggle('on',x===t);});renderTasks();}
+// ═══════════════════════════
+function switchTTab(t){
+  currentTTab=t;
+  ['today','upcoming','done'].forEach(x=>{G('ttab-'+x).classList.toggle('active',x===t);});
+  renderTasks();
+}
 function renderTasks(){
   const today=todayStr();
-  let tasks=[];
-  if(currentTTab==='today') tasks=S.tasks.filter(t=>t.date===today);
-  else if(currentTTab==='upcoming') tasks=S.tasks.filter(t=>t.date>today);
-  else tasks=S.tasks.filter(t=>t.status==='completed');
-  const list=el('task-list');const empty=el('task-empty');
-  if(!tasks.length){list.innerHTML='';empty.style.display='block';return;}
-  empty.style.display='none';
-  const colors=['task-card-purple','task-card-blue','task-card-green','task-card-orange'];
-  list.innerHTML=tasks.map((t,i)=>{
-    const done=t.status==='completed';
-    const cls=done?'task-card-neutral':colors[i%colors.length];
-    return`<div class="task-card ${cls}" onclick="openExec('${t.id}')">
-      <div class="tc-top"><div class="tc-title" style="${done?'text-decoration:line-through;opacity:.6':''}">${t.title}</div>
-      <div style="display:flex;gap:6px;align-items:center">${!done?`<button class="tc-check" onclick="event.stopPropagation();completeTask('${t.id}')">✓</button>`:''}</div></div>
-      <div class="tc-meta"><span>🕐 ${fmtT(t.time)} · ${t.date}</span>${t.priority!=='Normal'?`<span>· ${t.priority}</span>`:''}</div>
-    </div>`;
-  }).join('');
+  let tasks=currentTTab==='today'?S.tasks.filter(t=>t.date===today):currentTTab==='upcoming'?S.tasks.filter(t=>t.date>today):S.tasks.filter(t=>t.status==='completed');
+  G('task-empty').style.display=!tasks.length?'block':'none';
+  const colors=['tc-p','tc-b','tc-g','tc-o'];
+  G('task-list').innerHTML=tasks.map((t,i)=>taskHTML(t,colors[i%colors.length])).join('');
 }
-
-function openCreateTask(){
+function taskHTML(t,col){
+  const done=t.status==='completed';
+  return`<div class="task-card ${done?'tc-done':col}" onclick="openExec('${t.id}')">
+    <div class="tc-row"><div class="tc-title" style="${done?'text-decoration:line-through;opacity:.5':''}">${t.title}</div>
+    <div style="display:flex;gap:6px">${!done?`<button class="tc-check" onclick="event.stopPropagation();completeTask('${t.id}')">✓</button>`:''}
+    <span class="tc-pill ${done?'tp-done':'tp-white'}">${done?'Done ✓':'Pending'}</span></div></div>
+    <div class="tc-meta"><span>🕐 ${fmtT(t.time)}</span>${t.priority!=='Normal'?`<span>· ${t.priority}</span>`:''}</div>
+  </div>`;
+}
+function openTaskModal(){
   const now=new Date();
-  el('t-date').value=todayStr();
-  el('t-time').value=padTime(now.getHours())+':'+padTime(roundMins(now.getMinutes()));
-  el('t-title').value='';el('t-desc').value='';
-  document.querySelector('[data-group="priority"].on')?.classList.remove('on');
-  document.querySelector('[data-group="priority"]')?.classList.add('on');
-  openModal('task-modal');
+  G('t-date').value=todayStr();
+  G('t-time').value=`${pad(now.getHours())}:${pad(Math.round(now.getMinutes()/15)*15%60||0)}`;
+  G('t-title').value='';G('t-desc').value='';
+  document.querySelectorAll('[data-grp="priority"]').forEach((c,i)=>c.classList.toggle('sel',i===0));
+  openModal('modal-task');
 }
-
 function saveTask(){
-  const title=el('t-title').value.trim();
-  if(!title){toast('Please enter a task title.');return;}
-  const task={id:'t'+Date.now(),title,desc:el('t-desc').value.trim(),date:el('t-date').value||todayStr(),time:el('t-time').value||'09:00',priority:document.querySelector('[data-group="priority"].on')?.textContent||'Normal',status:'pending',createdAt:Date.now()};
-  S.tasks.push(task);
-  addNotif('📅','Task scheduled',`"${title}" set for ${fmtT(task.time)}`);
-  save();closeModal('task-modal');renderAll();toast('Task scheduled!');
+  const title=G('t-title').value.trim();if(!title){toast('Please enter a task title.');return;}
+  const task={id:'t'+Date.now(),title,desc:G('t-desc').value.trim(),date:G('t-date').value||todayStr(),time:G('t-time').value||'09:00',priority:document.querySelector('[data-grp="priority"].sel')?.textContent||'Normal',status:'pending',createdAt:Date.now()};
+  S.tasks.push(task);addNotif('📅','Task scheduled',`"${title}" set for ${fmtT(task.time)}`);save();closeModal('modal-task');renderAll();toast('Task scheduled!');
 }
-
 function completeTask(id){
-  const t=S.tasks.find(x=>x.id===id);
-  if(t&&t.status!=='completed'){t.status='completed';S.sessionsCompleted++;S.streak++;save();renderAll();toast('Task completed! 🔥 Streak: '+S.streak);}
+  const t=S.tasks.find(x=>x.id===id);if(!t||t.status==='completed')return;
+  t.status='completed';S.done++;S.streak++;save();renderAll();toast('Done! 🔥 Streak: '+S.streak);
 }
 
-// ══════════════════════════════════
+// ═══════════════════════════
 // CIRCLES
-// ══════════════════════════════════
+// ═══════════════════════════
 function switchCTab(t){
-  el('cir-mine').style.display=t==='mine'?'block':'none';
-  el('cir-disc').style.display=t==='discover'?'block':'none';
-  el('ctab-mine').classList.toggle('on',t==='mine');
-  el('ctab-disc').classList.toggle('on',t==='discover');
+  G('cir-mine').style.display=t==='mine'?'block':'none';
+  G('cir-disc').style.display=t==='discover'?'block':'none';
+  G('ctab-mine').classList.toggle('active',t==='mine');
+  G('ctab-disc').classList.toggle('active',t==='discover');
   if(t==='discover')renderDiscover();
 }
 function renderCircles(){
-  const list=el('my-circles-list');const empty=el('circles-empty');
-  if(!S.circles.length){list.innerHTML='';empty.style.display='block';return;}
-  empty.style.display='none';
-  const colors=['ca-purple','ca-blue','ca-green','ca-orange'];
-  list.innerHTML=S.circles.map((c,i)=>`<div class="circle-card" onclick="openCircleDetail('${c.id}')">
-    <div class="circle-ava ${colors[i%4]}">${c.name.substring(0,2).toUpperCase()}</div>
-    <div class="circle-info">
-      <div class="ci-name">${c.name}</div>
-      <div class="ci-meta"><span>${c.members} member${c.members>1?'s':''}</span><span class="pill ${c.type==='paid'?'pill-orange':'pill-purple'}">${c.type}</span><span class="pill ${c.visibility==='public'?'pill-green':'pill-blue'}">${c.visibility}</span>${c.isAdmin?'<span class="pill pill-purple">Admin</span>':''}</div>
-    </div>
+  const ca=['ca1','ca2','ca3','ca4'];
+  G('circles-empty').style.display=!S.circles.length?'block':'none';
+  G('my-circles-list').innerHTML=S.circles.map((c,i)=>`<div class="circle-card" onclick="openCircleDetail('${c.id}')">
+    <div class="cir-ava ${ca[i%4]}">${c.name.substring(0,2).toUpperCase()}</div>
+    <div class="cir-info"><div class="cir-name">${c.name}</div>
+    <div class="cir-meta"><span>${c.members} member${c.members>1?'s':''}</span>
+    <span class="tag ${c.type==='paid'?'tag-o':'tag-p'}">${c.type}</span>
+    <span class="tag ${c.visibility==='public'?'tag-g':'tag-b'}">${c.visibility}</span>
+    ${c.isAdmin?'<span class="tag tag-p">Admin</span>':''}</div></div>
   </div>`).join('');
 }
 function renderDiscover(){
-  const q=(el('disc-search')?.value||'').toLowerCase();
-  const publicC=S.circles.filter(c=>c.visibility==='public'&&(q?c.name.toLowerCase().includes(q):true));
-  el('discover-list').innerHTML=publicC.length?publicC.map(c=>`<div class="disc-card">
-    <div class="disc-name">${c.name} ${c.type==='paid'?'<span class="pill pill-orange">Paid</span>':''}</div>
+  const q=(G('disc-search')?.value||'').toLowerCase();
+  const pub=S.circles.filter(c=>c.visibility==='public'&&(q?c.name.toLowerCase().includes(q):true));
+  G('discover-list').innerHTML=pub.length?pub.map(c=>`<div class="disc-card">
+    <div class="disc-name">${c.name} ${c.type==='paid'?'<span class="tag tag-o">Paid</span>':''}</div>
     <div class="disc-desc">${c.desc||'No description.'}</div>
     <div class="disc-tags">${(c.tags||[]).map(t=>`<span class="disc-tag">${t}</span>`).join('')}</div>
-    <div class="disc-footer"><div class="disc-stats"><span>👥 ${c.members}</span><span>⭐ ${c.rating||'New'}</span></div><button class="btn-req" onclick="openJoinModal('${c.id}','${c.name}','${c.type}')">Request →</button></div>
-  </div>`).join(''):`<div class="empty"><div class="empty-ico">🔍</div><div class="empty-title">${q?'No results found':'No public circles yet'}</div><div class="empty-sub">${q?'Try a different name.':'Public circles created by users will appear here.'}</div></div>`;
+    <div class="disc-footer"><div class="disc-stats">👥 ${c.members} members · ⭐ ${c.rating||'New'}</div>
+    <button class="btn-req" onclick="openJoinModal('${c.id}','${c.name}','${c.type}')">Request →</button></div>
+  </div>`).join(''):`<div class="empty"><div class="empty-icon">🔍</div><div class="empty-title">${q?'No results':'No public circles yet'}</div><div class="empty-sub">${q?'Try a different name.':'Public circles will appear here.'}</div></div>`;
 }
 
-// ── CIRCLE CREATION ──
-function selCType(t){selCType_=t;el('ct-free').classList.toggle('on',t==='free');el('ct-paid').classList.toggle('on',t==='paid');el('ct-paid-note').style.display=t==='paid'?'block':'none';}
-function selVis(v){selVis_=v;el('vis-private').classList.toggle('on',v==='private');el('vis-public').classList.toggle('on',v==='public');}
-function startCircleCreation(){closeModal('circle-type-modal');el('c-capacity-row').style.display=selCType_==='paid'?'block':'none';el('c-paystack-row').style.display=selCType_==='paid'?'block':'none';ccStep(1);openModal('circle-modal');}
-function ccStep(n){[1,2,3].forEach(i=>{el('cc'+i).style.display=i===n?'block':'none';const d=el('cd'+i);d.classList.toggle('on',i===n);d.style.width=i===n?'20px':'6px';});}
-function finalizeCircle(){
-  circleBeingCreated.id=circleBeingCreated.id||('c'+Date.now());
-  if(!S.circles.find(c=>c.id===circleBeingCreated.id)){S.circles.push(circleBeingCreated);}
-  if(!S.messages[circleBeingCreated.id])S.messages[circleBeingCreated.id]=[];
-  save();closeModal('circle-modal');renderAll();openCircleDetail(circleBeingCreated.id);
+// CIRCLE CREATION
+function pickCType(t){cType=t;G('ct-free').classList.toggle('sel',t==='free');G('ct-paid').classList.toggle('sel',t==='paid');G('ct-paid-note').style.display=t==='paid'?'block':'none';}
+function pickVis(v){cVis=v;G('vis-priv').classList.toggle('sel',v==='private');G('vis-pub').classList.toggle('sel',v==='public');}
+function startCCreate(){closeModal('modal-ctype');G('cc-paid-fields').style.display=cType==='paid'?'block':'none';ccGo(1);openModal('modal-ccreate');}
+function ccGo(n){
+  [1,2,3].forEach(i=>{G('cc-s'+i).style.display=i===n?'block':'none';const d=G('sd'+i);d.classList.toggle('active',i===n);d.style.width=i===n?'20px':'6px';});
+  if(n===2)return;
+  if(n===3){
+    const name=G('c-name').value.trim();if(!name){toast('Circle name required.');ccGo(1);return;}
+    const tags=G('c-tags').value.split(',').map(t=>t.trim()).filter(Boolean);
+    const cid='c'+Date.now();
+    pendingCircle={id:cid,name,desc:G('c-desc').value.trim(),tags,type:cType,visibility:cVis,paystack:G('c-paystack')?.value||'',capacity:document.querySelector('[data-grp="cap"].sel')?.textContent||'10',members:1,memberList:[{name:S.user.name,initials:S.user.initials,isAdmin:true,attendance:100,streak:S.streak}],isAdmin:true,adminName:S.user.name,chatLocked:false,rating:0,ratingCount:0,createdAt:Date.now()};
+    G('confirm-link').textContent=`routyn://join/${cid}`;
+    G('confirm-admin').textContent=S.user.name;
+    G('confirm-type').textContent=cType==='paid'?'Paid 💎':'Free';
+    G('confirm-vis').textContent=cVis==='public'?'Public 🌐':'Private 🔒';
+    addNotif('👥','Circle created',`"${name}" is live!`);
+  }
+}
+function finaliseCircle(){
+  if(!S.circles.find(c=>c.id===pendingCircle.id)){S.circles.push(pendingCircle);}
+  if(!S.messages[pendingCircle.id])S.messages[pendingCircle.id]=[];
+  save();closeModal('modal-ccreate');renderAll();openCircleDetail(pendingCircle.id);
 }
 
-function startCircleCreation_step3_save(){
-  const name=el('c-name').value.trim();
-  if(!name){toast('Circle name is required.');return;}
-  const tags=el('c-tags').value.split(',').map(t=>t.trim()).filter(Boolean);
-  const cid='c'+Date.now();
-  circleBeingCreated={id:cid,name,desc:el('c-desc').value.trim(),tags,type:selCType_,visibility:selVis_,paystack:el('c-paystack')?.value||'',capacity:document.querySelector('[data-group="cap"].on')?.textContent||'10',members:1,memberList:[{name:S.user.name,initials:S.user.initials,isAdmin:true,attendance:100,streak:S.streak}],isAdmin:true,adminName:S.user.name,chatLocked:false,rating:0,ratingCount:0,createdAt:Date.now()};
-  const inviteUrl=`routyn://join/${cid}`;
-  el('confirm-invite-url').textContent=inviteUrl;
-  el('confirm-admin').textContent=S.user.name;
-  el('confirm-type').textContent=selCType_==='paid'?'Paid 💎':'Free';
-  el('confirm-vis').textContent=selVis_==='public'?'Public 🌐':'Private 🔒';
-  addNotif('👥','Circle created',`"${name}" is live! Share the invite link.`);
-  ccStep(3);
-}
-
-// Override ccStep(2) call to save first
-const origCcStep=window.ccStep;
-document.getElementById('cc1')?.querySelector('.btn-main')?.addEventListener('click',function(e){e.preventDefault();startCircleCreation_step3_save();},false);
-
-// ── CIRCLE DETAIL ──
+// CIRCLE DETAIL
 function openCircleDetail(id){
-  activeCircle=S.circles.find(c=>c.id===id);
-  if(!activeCircle)return;
-  chatLocked=activeCircle.chatLocked||false;
-  el('cd-title').textContent=activeCircle.name;
-  el('cd-sub').textContent=`${activeCircle.members} member${activeCircle.members>1?'s':''} · ${activeCircle.type} · ${activeCircle.visibility}`;
-  el('cd-admin-btn').style.display=activeCircle.isAdmin?'flex':'none';
-  el('cd-invite-link').textContent=`routyn://join/${activeCircle.id}`;
+  activeC=S.circles.find(c=>c.id===id);if(!activeC)return;
+  chatLocked=activeC.chatLocked||false;
+  G('cd-name').textContent=activeC.name;
+  G('cd-sub').textContent=`${activeC.members} member${activeC.members>1?'s':''} · ${activeC.type} · ${activeC.visibility}`;
+  G('cd-admin-btn').style.display=activeC.isAdmin?'flex':'none';
+  G('cd-invite-link').textContent=`routyn://join/${activeC.id}`;
   switchCDTab('chat');renderChatMsgs();renderCDMembers();renderCDInfo();
-  el('dw-admin-note').style.display=activeCircle.isAdmin?'none':'block';
-  el('dw-start-btn').style.display=activeCircle.isAdmin?'block':'none';
-  el('dw-circle-name').textContent=activeCircle.name;
-  openPanel('circle-detail-panel');
+  openPanel('panel-circle');
 }
-
 function switchCDTab(t){
-  currentCDTab=t;
-  ['chat','members','info','dw'].forEach(x=>{
-    const btn=el('cdt-'+x);const content=el('cdt-'+x+'-content');
-    if(btn)btn.classList.toggle('on',x===t);
-    if(content)content.style.display=x===t?(x==='chat'?'flex':'block'):'none';
+  ['chat','members','info'].forEach(x=>{
+    G('cdt-'+x).classList.toggle('active',x===t);
+    G('cdtc-'+x).style.display=x===t?(x==='chat'?'flex':'block'):'none';
   });
-  updateChatLockUI();
+  updateChatUI();
 }
-
 function renderCDMembers(){
-  if(!activeCircle)return;
-  el('cd-members-list').innerHTML=(activeCircle.memberList||[]).map(m=>`<div class="member-row">
-    <div class="member-ava">${m.initials||m.name[0]}</div>
-    <div style="flex:1"><div class="member-name">${m.name}${m.isAdmin?'<span class="admin-badge">ADMIN</span>':''}</div><div class="member-sub">${m.attendance||100}% attendance · 🔥 ${m.streak||0}</div></div>
-    ${activeCircle.isAdmin&&!m.isAdmin?`<button class="m-action-btn remove" onclick="removeMember('${m.name}')">Remove</button>`:''}
+  if(!activeC)return;
+  G('cd-members-list').innerHTML=(activeC.memberList||[]).map(m=>`<div class="member-row">
+    <div class="m-ava">${m.initials||m.name[0]}</div>
+    <div style="flex:1"><div class="m-name">${m.name}${m.isAdmin?'<span class="m-admin">ADMIN</span>':''}</div><div class="m-sub">${m.attendance||100}% · 🔥 ${m.streak||0}</div></div>
+    ${activeC.isAdmin&&!m.isAdmin?`<button class="m-remove" onclick="removeMember('${m.name}')">Remove</button>`:`<div class="m-streak">🔥 ${m.streak||0}</div>`}
   </div>`).join('');
 }
-
-function removeMember(name){
-  if(!activeCircle||!confirm(`Remove ${name} from the circle?`))return;
-  activeCircle.memberList=activeCircle.memberList.filter(m=>m.name!==name);
-  activeCircle.members=(activeCircle.memberList||[]).length;
-  save();renderCDMembers();toast(`${name} removed.`);
-}
-
+function removeMember(name){if(!activeC||!confirm(`Remove ${name}?`))return;activeC.memberList=activeC.memberList.filter(m=>m.name!==name);activeC.members=(activeC.memberList||[]).length;save();renderCDMembers();toast(`${name} removed.`);}
 function renderCDInfo(){
-  if(!activeCircle)return;
-  el('cd-info-body').innerHTML=`
-    <div class="form-group"><label class="form-label">Description</label><div style="font-size:14px;color:var(--text3);line-height:1.6">${activeCircle.desc||'No description.'}</div></div>
-    <div class="form-group"><label class="form-label">Admin</label><div style="font-size:14px;color:var(--text);font-weight:600">${activeCircle.adminName||S.user.name}</div></div>
-    <div class="form-group"><label class="form-label">Tags</label><div style="display:flex;gap:6px;flex-wrap:wrap">${(activeCircle.tags||[]).map(t=>`<span class="disc-tag">${t}</span>`).join('')||'—'}</div></div>
-    <div class="form-group"><label class="form-label">Rating</label><div style="font-size:14px;color:var(--purple)">⭐ ${activeCircle.rating||'No ratings yet'}${activeCircle.ratingCount?` (${activeCircle.ratingCount})`:''}  </div></div>
-    ${activeCircle.paystack?`<div class="form-group"><label class="form-label">Payment link</label><div style="font-size:13px;color:var(--purple);word-break:break-all">${activeCircle.paystack}</div></div>`:''}
+  if(!activeC)return;
+  G('cd-info-body').innerHTML=`
+    <div class="form-group"><label class="form-label">Description</label><div style="font-size:14px;color:var(--txt3);line-height:1.6">${activeC.desc||'No description.'}</div></div>
+    <div class="form-group"><label class="form-label">Admin</label><div style="font-size:14px;font-weight:600;color:var(--txt)">${activeC.adminName||S.user.name}</div></div>
+    <div class="form-group"><label class="form-label">Tags</label><div style="display:flex;gap:6px;flex-wrap:wrap">${(activeC.tags||[]).map(t=>`<span class="disc-tag">${t}</span>`).join('')||'—'}</div></div>
+    <div class="form-group"><label class="form-label">Rating</label><div style="font-size:14px;color:#F59E0B">⭐ ${activeC.rating||(activeC.ratingCount?activeC.rating:'No ratings yet')}${activeC.ratingCount?` (${activeC.ratingCount})`:''}</div></div>
+    ${activeC.paystack?`<div class="form-group"><label class="form-label">Payment link</label><div style="font-size:12px;color:var(--p);word-break:break-all">${activeC.paystack}</div></div>`:''}
   `;
 }
-
-function leaveCircle(){
-  if(!activeCircle||!confirm('Leave this circle?'))return;
-  S.circles=S.circles.filter(c=>c.id!==activeCircle.id);
-  save();closePanel('circle-detail-panel');renderAll();toast('You left the circle.');
-}
-
-// ── ADMIN ──
+function leaveCircle(){if(!activeC||!confirm('Leave this circle?'))return;S.circles=S.circles.filter(c=>c.id!==activeC.id);save();closePanel('panel-circle');renderAll();toast('Left circle.');}
 function openAdminPanel(){
-  if(!activeCircle)return;
-  el('ap-name').value=activeCircle.name;el('ap-desc').value=activeCircle.desc||'';
-  el('ap-paystack-row').style.display=activeCircle.type==='paid'?'block':'none';
-  el('ap-paystack').value=activeCircle.paystack||'';
-  chatLocked=activeCircle.chatLocked||false;
-  el('chat-lock-toggle').classList.toggle('on',chatLocked);
-  el('chat-lock-label').textContent=chatLocked?'Chat is locked':'Chat is unlocked';
-  openModal('admin-panel-modal');
+  if(!activeC)return;G('ap-name').value=activeC.name;G('ap-desc').value=activeC.desc||'';
+  G('ap-pay-row').style.display=activeC.type==='paid'?'block':'none';G('ap-pay').value=activeC.paystack||'';
+  G('chat-lock-toggle').classList.toggle('on',!!activeC.chatLocked);
+  openModal('modal-admin');
 }
-function toggleChatLock(){chatLocked=!chatLocked;el('chat-lock-toggle').classList.toggle('on',chatLocked);el('chat-lock-label').textContent=chatLocked?'Chat is locked':'Chat is unlocked';}
-function saveAdminSettings(){
-  if(!activeCircle)return;
-  activeCircle.name=el('ap-name').value.trim()||activeCircle.name;
-  activeCircle.desc=el('ap-desc').value.trim();
-  activeCircle.paystack=el('ap-paystack').value.trim();
-  activeCircle.chatLocked=chatLocked;
-  save();closeModal('admin-panel-modal');renderCDInfo();el('cd-title').textContent=activeCircle.name;updateChatLockUI();toast('Circle settings saved!');
+function toggleChatLock(){G('chat-lock-toggle').classList.toggle('on');}
+function saveAdminPanel(){
+  if(!activeC)return;
+  activeC.name=G('ap-name').value.trim()||activeC.name;
+  activeC.desc=G('ap-desc').value.trim();
+  activeC.paystack=G('ap-pay').value.trim();
+  activeC.chatLocked=G('chat-lock-toggle').classList.contains('on');
+  chatLocked=activeC.chatLocked;
+  save();closeModal('modal-admin');renderCDInfo();G('cd-name').textContent=activeC.name;updateChatUI();toast('Saved!');
 }
-function pauseCircle(){if(!activeCircle||!confirm('Pause this circle?'))return;closeModal('admin-panel-modal');toast('Circle paused. Members have been notified.');}
-function deleteCircle(){if(!activeCircle||!confirm('Delete this circle? This cannot be undone.'))return;S.circles=S.circles.filter(c=>c.id!==activeCircle.id);save();closeModal('admin-panel-modal');closePanel('circle-detail-panel');renderAll();toast('Circle deleted.');}
-function updateChatLockUI(){
-  const locked=activeCircle?.chatLocked;
-  el('chat-locked-bar').style.display=locked?'flex':'none';
-  el('chat-bar-input').style.display=locked&&!activeCircle?.isAdmin?'none':'flex';
-}
+function pauseCircle(){if(!activeC)return;closeModal('modal-admin');toast('Circle paused.');}
+function deleteCircle(){if(!activeC||!confirm('Delete this circle permanently?'))return;S.circles=S.circles.filter(c=>c.id!==activeC.id);save();closeModal('modal-admin');closePanel('panel-circle');renderAll();toast('Circle deleted.');}
+function updateChatUI(){const locked=activeC?.chatLocked;G('chat-locked-bar').style.display=locked?'block':'none';G('chat-bar').style.display=locked&&!activeC?.isAdmin?'none':'flex';}
 
-// ── CHAT ──
+// CHAT
 function renderChatMsgs(){
-  if(!activeCircle)return;
-  const msgs=S.messages[activeCircle.id]||[];
-  const area=el('chat-msgs');
-  if(!msgs.length){area.innerHTML=`<div style="text-align:center;padding:40px 20px;color:var(--text4);font-size:14px">No messages yet. Say hello 👋</div>`;return;}
+  if(!activeC)return;
+  const msgs=S.messages[activeC.id]||[];
+  const area=G('chat-msgs');
+  if(!msgs.length){area.innerHTML=`<div style="text-align:center;padding:48px 20px;color:var(--txt4);font-size:14px">No messages yet. Say hello 👋</div>`;return;}
   area.innerHTML=msgs.map(m=>{
     const mine=m.sender===S.user.name;
-    if(m.type==='image')return`<div class="msg ${mine?'mine':'theirs'}">${!mine?`<div class="msg-name">${m.sender}</div>`:''}<img class="msg-img" src="${m.src}" style="max-width:200px"/><div class="msg-time">${m.time}</div></div>`;
-    if(m.type==='voice'){const bars=Array.from({length:18},(_,i)=>`<div class="vbar" style="height:${5+Math.random()*14}px"></div>`).join('');return`<div class="msg ${mine?'mine':'theirs'}">${!mine?`<div class="msg-name">${m.sender}</div>`:''}<div class="voice-bubble"><button class="vplay">▶</button><div class="vwave">${bars}</div><span class="vdur">${m.dur}</span></div><div class="msg-time">${m.time}</div></div>`;}
-    return`<div class="msg ${mine?'mine':'theirs'}">${!mine?`<div class="msg-name">${m.sender}</div>`:''}<div class="msg-bubble">${escHTML(m.text)}</div><div class="msg-time">${m.time}</div></div>`;
+    if(m.type==='image')return`<div class="msg ${mine?'mine':'theirs'}">${!mine?`<div class="msg-sender">${m.sender}</div>`:''}<img class="msg-img" src="${m.src}"/><div class="msg-time">${m.time}</div></div>`;
+    if(m.type==='voice'){const bars=Array.from({length:16},()=>`<div class="vbar" style="height:${4+Math.random()*14}px"></div>`).join('');return`<div class="msg ${mine?'mine':'theirs'}">${!mine?`<div class="msg-sender">${m.sender}</div>`:''}<div class="voice-bubble"><button class="vplay">▶</button><div class="vwaves">${bars}</div><span class="vdur">${m.dur}</span></div><div class="msg-time">${m.time}</div></div>`;}
+    return`<div class="msg ${mine?'mine':'theirs'}">${!mine?`<div class="msg-sender">${m.sender}</div>`:''}<div class="bubble">${esc(m.text)}</div><div class="msg-time">${m.time}</div></div>`;
   }).join('');
   area.scrollTop=area.scrollHeight;
 }
 function sendMsg(){
-  if(!activeCircle||(activeCircle.chatLocked&&!activeCircle.isAdmin))return;
-  const inp=el('chat-input');const text=inp.value.trim();if(!text)return;
-  const msg={id:'m'+Date.now(),sender:S.user.name,text,type:'text',time:timeNow()};
-  S.messages[activeCircle.id].push(msg);save();inp.value='';renderChatMsgs();
+  if(!activeC||(activeC.chatLocked&&!activeC.isAdmin))return;
+  const inp=G('chat-input');const text=inp.value.trim();if(!text)return;
+  S.messages[activeC.id].push({id:'m'+Date.now(),sender:S.user.name,text,type:'text',time:timeNow()});
+  save();inp.value='';renderChatMsgs();
 }
 function sendImage(input){
-  if(!activeCircle||!input.files[0])return;
-  const reader=new FileReader();
-  reader.onload=e=>{const msg={id:'m'+Date.now(),sender:S.user.name,src:e.target.result,type:'image',time:timeNow()};S.messages[activeCircle.id].push(msg);save();renderChatMsgs();};
-  reader.readAsDataURL(input.files[0]);input.value='';
+  if(!activeC||!input.files[0])return;
+  const r=new FileReader();r.onload=e=>{S.messages[activeC.id].push({id:'m'+Date.now(),sender:S.user.name,src:e.target.result,type:'image',time:timeNow()});save();renderChatMsgs();};r.readAsDataURL(input.files[0]);input.value='';
 }
 let voiceTO=null;
 function toggleMic(){
-  const btn=el('mic-btn');
-  if(!recording){recording=true;btn.classList.add('recording');toast('Recording… tap again to stop');voiceTO=setTimeout(()=>stopMic(),15000);}
+  const btn=G('mic-btn');
+  if(!recording){recording=true;btn.classList.add('rec');toast('Recording… tap to stop');voiceTO=setTimeout(()=>stopMic(),12000);}
   else stopMic();
 }
-function stopMic(){
-  clearTimeout(voiceTO);recording=false;el('mic-btn').classList.remove('recording');
-  if(!activeCircle)return;
-  const dur=`0:${String(3+Math.floor(Math.random()*10)).padStart(2,'0')}`;
-  S.messages[activeCircle.id].push({id:'m'+Date.now(),sender:S.user.name,type:'voice',dur,time:timeNow()});
-  save();renderChatMsgs();toast('Voice note sent (stored locally)');
-}
+function stopMic(){clearTimeout(voiceTO);recording=false;G('mic-btn').classList.remove('rec');if(!activeC)return;const dur=`0:${pad(3+Math.floor(Math.random()*9))}`;S.messages[activeC.id].push({id:'m'+Date.now(),sender:S.user.name,type:'voice',dur,time:timeNow()});save();renderChatMsgs();}
 
-// ── JOIN CIRCLE ──
-let joiningCircleId='',joiningCircleType='';
-function openJoinModal(id,name,type){joiningCircleId=id;joiningCircleType=type;el('join-modal-title').textContent='Join '+name;el('join-free-section').style.display=type==='free'?'block':'none';el('join-paid-section').style.display=type==='paid'?'block':'none';openModal('join-modal');}
-function submitJoin(){const reason=el('j-reason').value.trim();if(!reason){toast('Please tell the admin why you want to join.');return;}addNotif('📨','Request submitted','Waiting for admin approval.');closeModal('join-modal');toast('Application sent!');}
-function simulatePay(){addNotif('💎','Payment confirmed','You joined the paid circle!');closeModal('join-modal');toast('Paid! You are now a member.');}
+// JOIN
+let joiningId='',joiningType='';
+function openJoinModal(id,name,type){joiningId=id;joiningType=type;G('join-title').textContent='Join '+name;G('join-free').style.display=type==='free'?'block':'none';G('join-paid').style.display=type==='paid'?'block':'none';openModal('modal-join');}
+function submitJoin(){if(!G('j-reason').value.trim()){toast('Please explain why you want to join.');return;}addNotif('📨','Request sent','Waiting for admin approval.');closeModal('modal-join');toast('Application submitted!');}
+function simulatePay(){addNotif('💎','Payment confirmed','You joined the circle!');closeModal('modal-join');toast('Paid! You are now a member.');}
 
-// ── RATE ──
-function tapStar(n){selRating=n;document.querySelectorAll('#star-row .star').forEach((s,i)=>s.classList.toggle('on',i<n));}
-function submitRate(){if(!selRating){toast('Please select a rating.');return;}if(activeCircle){activeCircle.ratingCount=(activeCircle.ratingCount||0)+1;activeCircle.rating=Math.round(((activeCircle.rating||0)*(activeCircle.ratingCount-1)+selRating)/activeCircle.ratingCount*10)/10;save();renderCDInfo();}closeModal('rate-modal');toast(`Rated ${selRating}★ — thanks!`);}
+// RATE
+function tapStar(n){starRating=n;document.querySelectorAll('#star-row .star').forEach((s,i)=>s.classList.toggle('on',i<n));}
+function submitRate(){if(!starRating){toast('Please pick a rating.');return;}if(activeC){activeC.ratingCount=(activeC.ratingCount||0)+1;activeC.rating=Math.round(((activeC.rating||0)*(activeC.ratingCount-1)+starRating)/activeC.ratingCount*10)/10;save();renderCDInfo();}closeModal('modal-rate');toast(`Rated ${starRating}★ — thanks!`);}
 
-// ── DEEP WORK ──
-function selDWDuration(){const chip=document.querySelector('[data-group="dw"].on');el('dw-custom').style.display=chip?.textContent==='Custom'?'block':'none';}
-document.querySelectorAll('[data-group="dw"]').forEach(c=>c.addEventListener('click',()=>setTimeout(selDWDuration,50)));
-function startDW(){
-  const chip=document.querySelector('[data-group="dw"].on');
-  let mins=60;
-  if(chip?.textContent==='2 hours')mins=120;
-  else if(chip?.textContent==='3 hours')mins=180;
-  else if(chip?.textContent==='Custom'){mins=parseInt(el('dw-custom-mins').value)||60;}
-  dwTotal=mins*60;dwRemaining=dwTotal;
-  closeModal('dw-setup-modal');
-  el('dw-screen').classList.add('on');
-  clearInterval(dwInterval);
-  el('dw-close-btn').style.display='none';
-  el('dw-time').textContent=formatSecs(dwRemaining);
-  dwInterval=setInterval(()=>{
-    dwRemaining--;el('dw-time').textContent=formatSecs(dwRemaining);
-    const prog=dwRemaining/dwTotal;el('dw-ring-circle').style.strokeDashoffset=534*(1-prog*0.75);
-    if(dwRemaining<=0){clearInterval(dwInterval);el('dw-close-btn').style.display='flex';el('dw-status').textContent='Session complete! Great work 🎉';}
-  },1000);
-}
-function closeDW(){if(dwRemaining>0){toast('Timer still running — focus!');return;}el('dw-screen').classList.remove('on');clearInterval(dwInterval);}
-
-// ── EXECUTION MODE ──
+// EXECUTION
 function openExec(id){
   execTask=S.tasks.find(t=>t.id===id);if(!execTask)return;
-  el('exec-title').textContent=execTask.title;el('exec-sub').textContent='Scheduled: '+fmtT(execTask.time)+' · '+execTask.date;
-  let secs=1500;clearInterval(execInterval);
-  el('exec-timer').textContent=formatSecs(secs);
-  execInterval=setInterval(()=>{if(secs<=0){clearInterval(execInterval);return;}secs--;el('exec-timer').textContent=formatSecs(secs);const p=secs/1500;el('exec-ring-circle').style.strokeDashoffset=528*(1-p*0.75);},1000);
-  el('exec-screen').classList.add('on');
+  G('exec-title').textContent=execTask.title;G('exec-sub').textContent='Scheduled: '+fmtT(execTask.time)+' · '+execTask.date;
+  let secs=1500;clearInterval(execIv);G('exec-timer').textContent=fmtSecs(secs);
+  execIv=setInterval(()=>{if(secs<=0){clearInterval(execIv);return;}secs--;G('exec-timer').textContent=fmtSecs(secs);G('exec-ring-c').style.strokeDashoffset=521*(1-(secs/1500)*.75);},1000);
+  G('exec-screen').classList.add('open');
 }
-function closeExec(){clearInterval(execInterval);el('exec-screen').classList.remove('on');}
+function closeExec(){clearInterval(execIv);G('exec-screen').classList.remove('open');}
 function showedUp(){
   closeExec();
-  if(execTask){const t=S.tasks.find(x=>x.id===execTask.id);if(t&&t.status!=='completed'){t.status='completed';S.sessionsCompleted++;S.streak++;}}
-  save();
-  el('suc-sub').textContent=`Streak: ${S.streak} days · Keep going!`;
-  el('success').classList.add('on');
-  setTimeout(()=>{el('success').classList.remove('on');renderAll();},2200);
+  if(execTask){const t=S.tasks.find(x=>x.id===execTask.id);if(t&&t.status!=='completed'){t.status='completed';S.done++;S.streak++;}}
+  save();G('suc-sub').textContent=`Streak: ${S.streak} days · Keep going!`;
+  G('success').classList.add('open');setTimeout(()=>{G('success').classList.remove('open');renderAll();},2200);
 }
 
-// ── PROFILE ──
+// PROFILE
 function renderProfile(){
   const u=S.user;
-  el('pf-ava').childNodes[0].textContent=u.photoUrl?'':u.initials||'?';
-  if(u.photoUrl){el('pf-ava').style.backgroundImage=`url(${u.photoUrl})`;el('pf-ava').style.backgroundSize='cover';el('pf-ava').childNodes[0].textContent='';}
-  el('pf-name').textContent=u.name||'—';el('pf-uname').textContent='@'+(u.username||'—');el('pf-bio').textContent=u.bio||'Tap edit to add your bio.';
-  el('pf-tz').textContent='📍 '+(u.tz||'Unknown timezone');
-  el('pf-streak').textContent=S.streak;el('pf-done').textContent=S.sessionsCompleted;
-  const rate=S.tasks.length?Math.round((S.sessionsCompleted/S.tasks.length)*100):0;el('pf-rate').textContent=rate+'%';
-  el('settings-email').textContent=u.email||'Not set';
+  const pf=G('pf-ava');
+  if(u.photo){pf.style.backgroundImage=`url(${u.photo})`;pf.childNodes[0].textContent='';}
+  else{pf.style.backgroundImage='';pf.childNodes[0].textContent=u.initials||'?';}
+  G('pf-name').textContent=u.name||'—';G('pf-uname').textContent='@'+(u.username||'—');
+  G('pf-bio').textContent=u.bio||'Tap edit to add your bio.';
+  G('pf-tz').textContent='📍 '+(u.tz||'Unknown');
+  G('pf-streak').textContent=S.streak;G('pf-done').textContent=S.done;
+  G('pf-rate').textContent=(S.tasks.length?Math.round((S.done/S.tasks.length)*100):0)+'%';
+  G('settings-email').textContent=u.email||'Not set';
+  G('settings-tz').textContent=u.tz||'—';
   renderChart();renderAchievements();
 }
-function openEditProfile(){const u=S.user;el('ep-name').value=u.name||'';el('ep-username').value=u.username||'';el('ep-bio').value=u.bio||'';el('ep-ava-preview').textContent=u.initials||'?';openModal('edit-profile-modal');}
-function handlePhotoUpload(input){
-  if(!input.files[0])return;
-  const reader=new FileReader();
-  reader.onload=e=>{S.user.photoUrl=e.target.result;el('ep-ava-preview').style.backgroundImage=`url(${e.target.result})`;el('ep-ava-preview').style.backgroundSize='cover';el('ep-ava-preview').textContent='';save();};
-  reader.readAsDataURL(input.files[0]);
-}
+function handlePhoto(input){if(!input.files[0])return;const r=new FileReader();r.onload=e=>{S.user.photo=e.target.result;save();};r.readAsDataURL(input.files[0]);}
 function saveProfile(){
-  const name=el('ep-name').value.trim()||S.user.name;
-  S.user.name=name;S.user.username=el('ep-username').value.trim().replace('@','')||S.user.username;S.user.bio=el('ep-bio').value.trim();S.user.initials=name[0].toUpperCase();
-  save();closeModal('edit-profile-modal');renderProfile();setGreeting();toast('Profile updated!');
+  const name=G('ep-name').value.trim()||S.user.name;
+  S.user={...S.user,name,username:G('ep-username').value.trim().replace('@','')||S.user.username,bio:G('ep-bio').value.trim(),initials:name[0].toUpperCase()};
+  save();closeModal('modal-edit-profile');renderAll();toast('Profile updated!');
 }
 function saveEmail(){
-  const e1=el('new-email').value.trim();const e2=el('new-email2').value.trim();
-  if(!e1){toast('Please enter an email.');return;}if(e1!==e2){toast('Emails do not match.');return;}
-  S.user.email=e1;save();closeModal('change-email-modal');renderProfile();toast('Email updated!');
+  const e1=G('new-email1').value.trim(),e2=G('new-email2').value.trim();
+  if(!e1){toast('Enter an email.');return;}if(e1!==e2){toast('Emails do not match.');return;}
+  S.user.email=e1;save();closeModal('modal-email');renderProfile();toast('Email updated!');
 }
 
-// ── CHART ──
+// CHART
 function renderChart(){
-  const days=parseInt(el('chart-period')?.value||'7');
+  const days=parseInt(G('chart-period')?.value||'7');
   const today=new Date();const cols=[];
-  const maxCols=days<=7?days:days<=30?10:12;
-  const step=Math.ceil(days/maxCols);
-  let totalDone=0;
-  for(let i=maxCols-1;i>=0;i--){
-    const d=new Date(today);d.setDate(d.getDate()-(i*step));
-    const ds=dtStr(d);
-    const done=S.tasks.filter(t=>t.date===ds&&t.status==='completed').length;
-    totalDone+=done;
-    cols.push({lbl:d.toLocaleDateString('en',{weekday:'short'}).slice(0,1),done,isToday:ds===todayStr()});
-  }
+  const maxC=days<=7?days:days<=30?10:12;const step=Math.ceil(days/maxC);let total=0;
+  for(let i=maxC-1;i>=0;i--){const d=new Date(today);d.setDate(d.getDate()-i*step);const ds=dtStr(d);const done=S.tasks.filter(t=>t.date===ds&&t.status==='completed').length;total+=done;cols.push({l:d.toLocaleDateString('en',{weekday:'short'}).slice(0,1),done,today:ds===todayStr()});}
   const max=Math.max(...cols.map(c=>c.done),1);
-  el('prod-chart').innerHTML=cols.map(c=>`<div class="bar-col"><div class="bar${c.isToday?' today':''}" style="height:${Math.max(4,Math.round((c.done/max)*80))}px" title="${c.done} tasks"></div><div class="bar-lbl">${c.lbl}</div></div>`).join('');
-  el('chart-summary').innerHTML=`<span class="chart-highlight">${totalDone} session${totalDone!==1?'s':''}</span> completed in the last ${days} days.`;
+  G('prod-chart').innerHTML=cols.map(c=>`<div class="bar-col"><div class="bar${c.today?' today':''}" style="height:${Math.max(4,Math.round((c.done/max)*72))}px"></div><div class="bar-lbl">${c.l}</div></div>`).join('');
+  G('chart-summary').innerHTML=`<span class="chart-hi">${total} session${total!==1?'s':''}</span> completed in the last ${days} days.`;
 }
-
-// ── ACHIEVEMENTS ──
 function renderAchievements(){
   const list=[];
-  if(S.sessionsCompleted>=1)list.push({icon:'⚡',t:'First execution',s:'Completed your first session'});
-  if(S.streak>=7)list.push({icon:'🔥',t:'7-day streak',s:'7 consecutive days of showing up'});
-  if(S.circles.length>=1)list.push({icon:'👥',t:'Circle founder',s:'Created your first accountability circle'});
-  if(S.sessionsCompleted>=10)list.push({icon:'💪',t:'10 done',s:'10 sessions completed'});
-  if(S.sessionsCompleted>=50)list.push({icon:'🏆',t:'50 sessions',s:'Incredible consistency'});
-  const locked=[];
-  if(S.streak<30)locked.push({icon:'🌟',t:'30-day streak',s:`${30-S.streak} days to go`,locked:true});
-  const all=[...list,...locked];
-  el('achievements').innerHTML=all.length?all.map(a=>`<div style="display:flex;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--border);${a.locked?'opacity:.38':''}">
-    <div style="width:44px;height:44px;border-radius:13px;background:var(--purple-light);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0">${a.icon}</div>
-    <div><div style="font-size:14px;font-weight:600;color:var(--text)">${a.t}</div><div style="font-size:12px;color:var(--text3);margin-top:2px">${a.s}</div></div>
-  </div>`).join(''):`<div class="empty" style="padding:24px 0"><div class="empty-sub">Complete sessions to unlock achievements.</div></div>`;
+  if(S.done>=1)list.push({i:'⚡',t:'First execution',s:'Completed your first session'});
+  if(S.streak>=7)list.push({i:'🔥',t:'7-day streak',s:'7 consecutive days of showing up'});
+  if(S.circles.length)list.push({i:'👥',t:'Circle founder',s:'Created your first circle'});
+  if(S.done>=10)list.push({i:'💪',t:'10 sessions done',s:'Building real momentum'});
+  const locked=[{i:'🏆',t:'30-day streak',s:`${Math.max(0,30-S.streak)} days to go`,locked:true}];
+  G('achievements').innerHTML=[...list,...locked].map(a=>`<div style="display:flex;gap:14px;align-items:center;padding:13px 0;border-bottom:1px solid var(--border);${a.locked?'opacity:.35':''}"><div style="width:44px;height:44px;border-radius:13px;background:var(--p-lo);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0">${a.i}</div><div><div style="font-size:14px;font-weight:600;color:var(--txt)">${a.t}</div><div style="font-size:12px;color:var(--txt3);margin-top:1px">${a.s}</div></div></div>`).join('')||`<div class="empty" style="padding:20px 0"><div class="empty-sub">Complete sessions to unlock achievements.</div></div>`;
 }
 
-// ── NOTIFICATIONS ──
+// NOTIFICATIONS
 function addNotif(icon,title,body){S.notifs.unshift({id:'n'+Date.now(),icon,title,body,time:timeNow(),read:false});updateNotifDot();save();}
-function updateNotifDot(){const u=S.notifs.filter(n=>!n.read).length;el('notif-dot').style.display=u>0?'block':'none';}
-function openNotifPanel(){S.notifs.forEach(n=>n.read=true);updateNotifDot();save();
-  const list=el('notif-list');const empty=el('notif-empty');
-  if(!S.notifs.length){list.innerHTML='';list.appendChild(empty);empty.style.display='flex';return;}
-  empty.style.display='none';
-  list.innerHTML=S.notifs.map(n=>`<div class="notif-row ${n.unread?'unread':''}"><div class="notif-ico">${n.icon}</div><div class="notif-body"><div class="notif-title">${n.title} — ${n.body}</div><div class="notif-time">${n.time}</div></div></div>`).join('');
-  openPanel('notif-panel');
+function updateNotifDot(){G('notif-dot').style.display=S.notifs.filter(n=>!n.read).length?'block':'none';}
+function openNotifPanel(){
+  S.notifs.forEach(n=>n.read=true);updateNotifDot();save();
+  const list=G('notif-list');
+  if(!S.notifs.length){list.innerHTML='';list.appendChild(G('notif-empty'));G('notif-empty').style.display='flex';return;}
+  G('notif-empty').style.display='none';
+  list.innerHTML=S.notifs.map(n=>`<div style="display:flex;gap:12px;padding:14px 20px;border-bottom:1px solid var(--border)"><div style="width:40px;height:40px;border-radius:12px;background:var(--p-lo);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0">${n.icon}</div><div><div style="font-size:14px;font-weight:500;color:var(--txt);line-height:1.4">${n.title} — ${n.body}</div><div style="font-size:11px;color:var(--txt4);margin-top:2px">${n.time}</div></div></div>`).join('');
+  openPanel('panel-notif');
 }
+G('notif-bell').addEventListener('click',openNotifPanel);
 
-// ── DARK MODE ──
-function toggleDark(){const dark=document.documentElement.getAttribute('data-theme')==='dark';document.documentElement.setAttribute('data-theme',dark?'light':'dark');el('dark-toggle').classList.toggle('on',!dark);S.darkMode=!dark;save();}
+// DARK MODE
+function toggleDark(){const dark=document.documentElement.getAttribute('data-theme')==='dark';document.documentElement.setAttribute('data-theme',dark?'light':'dark');G('dark-toggle').classList.toggle('on',!dark);S.dark=!dark;save();}
 
-// ── INVITE ──
-function copyInvite(){const url=el('confirm-invite-url')?.textContent||el('cd-invite-link')?.textContent||'';navigator.clipboard?.writeText(url).catch(()=>{});toast('Invite link copied!');}
-
-// ── SIGN OUT ──
-function signOut(){if(confirm('Sign out of Routyn?')){localStorage.removeItem(DB_KEY);location.reload();}}
-
-// ── MODALS / PANELS ──
-function openModal(id){el(id).classList.add('on');}
-function closeModal(id){el(id).classList.remove('on');}
-function openPanel(id){el(id).classList.add('on');}
-function closePanel(id){el(id).classList.remove('on');}
-document.querySelectorAll('.overlay').forEach(o=>o.addEventListener('click',e=>{if(e.target===o)o.classList.remove('on');}));
-
-// ── CHIP SELECT ──
-function selChip(el_){el_.closest('.chip-row').querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));el_.classList.add('on');}
-
-// ── HELPERS ──
-function el(id){return document.getElementById(id);}
+// UTILS
+function openModal(id){G(id).classList.add('open');}
+function closeModal(id){G(id).classList.remove('open');}
+function openPanel(id){G(id).classList.add('open');}
+function closePanel(id){G(id).classList.remove('open');}
+document.querySelectorAll('.overlay').forEach(o=>o.addEventListener('click',e=>{if(e.target===o)o.classList.remove('open');}));
+function selChip(el){el.closest('.chip-row').querySelectorAll('.chip').forEach(c=>c.classList.remove('sel'));el.classList.add('sel');}
+function copyLink(id){const t=G(id)?.textContent||'';navigator.clipboard?.writeText(t).catch(()=>{});toast('Link copied!');}
+function signOut(){if(confirm('Sign out?')){localStorage.removeItem(KEY);location.reload();}}
 function todayStr(){return dtStr(new Date());}
 function dtStr(d){return d.toISOString().slice(0,10);}
-function padTime(n){return String(n).padStart(2,'0');}
-function roundMins(m){return Math.ceil(m/15)*15%60;}
+function pad(n){return String(n).padStart(2,'0');}
 function fmtT(t){if(!t)return'—';const[h,m]=t.split(':');const hr=parseInt(h);return`${hr%12||12}:${m} ${hr<12?'AM':'PM'}`;}
+function fmtSecs(s){return`${pad(Math.floor(s/60))}:${pad(s%60)}`;}
 function timeNow(){return new Date().toLocaleTimeString('en',{hour:'2-digit',minute:'2-digit'});}
-function formatSecs(s){const m=Math.floor(s/60);return`${padTime(m)}:${padTime(s%60)}`;}
-function escHTML(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
-function toast(msg){const t=el('toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),2600);}
-
-// Connect task modal open to auto-fill
-document.getElementById('task-modal')?.addEventListener('click',()=>{});
-// Override btn inside task modal
-document.querySelector('#task-modal .btn-main')?.addEventListener('click',saveTask);
-
-// Fix circle creation: wire up Step 1 continue button properly
-document.getElementById('cc1')?.querySelectorAll('.btn-main')[0]?.addEventListener('click',function(e){e.stopPropagation();startCircleCreation_step3_save();});
-document.getElementById('cc2')?.querySelectorAll('.btn-main')[0]?.addEventListener('click',function(e){e.stopPropagation();ccStep(3);startCircleCreation_step3_save();});
-// Re-wire cc2 to actually go to step 3 with saving
-function goCC2toCC3(){startCircleCreation_step3_save();}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function toast(msg){const t=G('toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),2500);}
 </script>
 </body>
 </html>
