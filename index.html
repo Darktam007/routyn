@@ -4,225 +4,112 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Routyn</title>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* ═══════════════════════════════
-   RESET & ROOT
-═══════════════════════════════ */
-*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{
-  --p:#6C3CE1;--p2:#5A2FBF;--p-lo:rgba(108,60,225,.1);--p-mid:rgba(108,60,225,.18);
-  --blue:#2563EB;--blue-lo:rgba(37,99,235,.1);
-  --green:#059669;--green-lo:rgba(5,150,105,.1);
-  --orange:#EA580C;--orange-lo:rgba(234,88,12,.1);
-  --red:#DC2626;--red-lo:rgba(220,38,38,.1);
-  --bg:#F7F5FF;--surface:#FFFFFF;--s2:#F0EBFF;--s3:#E8E0FF;
+  --p:#6C3CE1;--p2:#5A2FBF;--plo:rgba(108,60,225,.1);--pmid:rgba(108,60,225,.2);
+  --blue:#2563EB;--bluelo:rgba(37,99,235,.1);
+  --green:#059669;--greenlo:rgba(5,150,105,.1);
+  --orange:#EA580C;--orangelo:rgba(234,88,12,.1);
+  --red:#DC2626;--redlo:rgba(220,38,38,.1);
+  --bg:#F7F5FF;--surface:#fff;--s2:#F0EBFF;--s3:#E8E0FF;
   --txt:#0D0820;--txt2:#3D3060;--txt3:#7B6FA0;--txt4:#B0A8CC;
   --border:#EAE4FF;--border2:#C8BAEF;
-  --nav-h:62px;--hdr-h:64px;
   --r:18px;--rs:12px;--rxs:8px;--rf:999px;
-  --shadow:0 4px 20px rgba(108,60,225,.12);--shadow-sm:0 1px 4px rgba(0,0,0,.06)
+  --navh:62px;--hdrh:60px;
+  --shadow:0 4px 20px rgba(108,60,225,.12)
 }
 [data-theme="dark"]{
   --bg:#0B0718;--surface:#130E24;--s2:#1C1535;--s3:#251D42;
   --txt:#F2EEFF;--txt2:#C4B5F5;--txt3:#7B6FA0;--txt4:#3D3560;
-  --border:#1C1535;--border2:#3D3060;
-  --shadow:0 4px 20px rgba(0,0,0,.4)
+  --border:#1C1535;--border2:#3D3060
 }
+html,body{width:100vw;height:100dvh;overflow:hidden;background:#0B0718;font-family:'DM Sans',sans-serif;color:var(--txt)}
+#app{width:100%;height:100dvh;display:flex;flex-direction:column;background:var(--bg);position:relative;overflow:hidden}
 
-/* ═══════════════════════════════
-   CRITICAL LAYOUT — fills screen
-═══════════════════════════════ */
-html{height:100%;height:100dvh;overflow:hidden;background:#0B0718}
-body{
-  width:100vw;height:100%;height:100dvh;
-  overflow:hidden;
-  font-family:'DM Sans',sans-serif;
-  color:var(--txt);
-  background:var(--bg);
-  display:flex;flex-direction:column
-}
-#app{
-  width:100%;height:100%;
-  display:flex;flex-direction:column;
-  overflow:hidden;
-  position:relative
-}
+/* SCREENS */
+.screen{display:none;flex-direction:column;width:100%;height:100dvh;overflow:hidden;background:var(--bg)}
+.screen.on{display:flex}
 
-/* ═══════════════════════════════
-   SCREENS (splash / onboard)
-═══════════════════════════════ */
-.screen{display:none;flex-direction:column;width:100%;height:100dvh;overflow:hidden}
-.screen.active{display:flex}
+/* MAINTENANCE */
+#maintenance{background:linear-gradient(160deg,#3B1596,#6C3CE1);align-items:center;justify-content:center;text-align:center;padding:40px 32px;gap:0}
+.mt-icon{font-size:64px;margin-bottom:24px}
+.mt-title{font-family:'Sora',sans-serif;font-size:28px;font-weight:800;color:#fff;margin-bottom:12px}
+.mt-sub{font-size:15px;color:rgba(255,255,255,.65);line-height:1.7;max-width:280px}
+.mt-admin-btn{margin-top:40px;padding:12px 24px;background:rgba(255,255,255,.15);border:1.5px solid rgba(255,255,255,.3);border-radius:var(--rf);color:#fff;font-size:13px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif}
 
-/* ═══════════════════════════════
-   MAIN APP SHELL
-═══════════════════════════════ */
-#main{
-  display:none;
-  flex-direction:column;
-  width:100%;
-  height:100dvh; /* CRITICAL */
-  overflow:hidden
-}
-#main.active{display:flex}
-
-/* Header: fixed height */
-.hdr{
-  flex-shrink:0;
-  height:var(--hdr-h);
-  padding:0 20px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  background:var(--bg);
-  border-bottom:1.5px solid var(--border)
-}
-
-/* Tab container: takes ALL remaining space between header and nav */
-.tab-wrap{
-  flex:1;
-  min-height:0; /* CRITICAL — prevents overflow */
-  overflow:hidden;
-  display:flex;
-  flex-direction:column
-}
-
-/* Each tab page */
-.tab-page{
-  display:none;
-  flex-direction:column;
-  height:100%;
-  overflow:hidden
-}
-.tab-page.active{display:flex}
-
-/* Scrollable area inside a tab */
-.scroller{
-  flex:1;
-  overflow-y:auto;
-  -webkit-overflow-scrolling:touch;
-  padding:16px 20px calc(16px + env(safe-area-inset-bottom))
-}
-.scroller::-webkit-scrollbar{display:none}
-
-/* ─── BOTTOM NAV — always at bottom ─── */
-.bnav{
-  flex-shrink:0;
-  height:var(--nav-h);
-  background:var(--surface);
-  border-top:1.5px solid var(--border);
-  display:flex;
-  padding-bottom:env(safe-area-inset-bottom)
-}
-.bnav-btn{
-  flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
-  gap:3px;border:none;background:none;cursor:pointer;
-  color:var(--txt4);font-family:'DM Sans',sans-serif;
-  transition:color .15s
-}
-.bnav-btn.active{color:var(--p)}
-.bnav-btn svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.bnav-lbl{font-size:10px;font-weight:600;letter-spacing:.2px}
-
-/* ═══════════════════════════════
-   SPLASH
-═══════════════════════════════ */
-#splash{
-  background:linear-gradient(170deg,#3B1596 0%,#6C3CE1 55%,#9C6EF5 100%);
-  align-items:center;justify-content:center;
-  padding:0 32px;gap:0;
-  text-align:center
-}
-.sp-logo{width:72px;height:72px;background:rgba(255,255,255,.15);border-radius:22px;
-  display:flex;align-items:center;justify-content:center;
-  border:2px solid rgba(255,255,255,.3);margin:0 auto 20px;font-size:38px;font-weight:800;color:#fff;font-family:'Sora',sans-serif}
-.sp-name{font-family:'Sora',sans-serif;font-size:42px;font-weight:800;color:#fff;letter-spacing:-1.5px;line-height:1}
-.sp-tag{font-size:15px;color:rgba(255,255,255,.6);margin:8px 0 52px}
-.sp-stack{width:100%;display:flex;flex-direction:column;gap:12px}
-.sp-btn{width:100%;padding:16px;border-radius:var(--rs);font-family:'DM Sans',sans-serif;font-size:15px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;border:none;transition:opacity .18s}
-.sp-btn.primary{background:#fff;color:var(--p)}
-.sp-btn.outline{background:rgba(255,255,255,.1);color:#fff;border:1.5px solid rgba(255,255,255,.25)}
-.sp-btn:hover{opacity:.9}
-.sp-div{display:flex;align-items:center;gap:12px;color:rgba(255,255,255,.3);font-size:13px}
-.sp-div::before,.sp-div::after{content:'';flex:1;height:1px;background:rgba(255,255,255,.15)}
-.sp-foot{color:rgba(255,255,255,.3);font-size:12px;margin-top:28px;line-height:1.8}
-
-/* ═══════════════════════════════
-   ONBOARDING
-═══════════════════════════════ */
-#onboard{background:var(--bg);padding:0}
-.ob-inner{
-  flex:1;display:flex;flex-direction:column;
-  padding:env(safe-area-inset-top,20px) 24px 32px;
-  padding-top:calc(env(safe-area-inset-top,0px) + 52px);
-  overflow:hidden
-}
-.ob-step{display:none;flex-direction:column;gap:14px;flex:1}
-.ob-step.active{display:flex}
-.ob-num{font-size:12px;color:var(--p);font-weight:700;letter-spacing:2px;text-transform:uppercase}
-.ob-title{font-family:'Sora',sans-serif;font-size:28px;font-weight:800;color:var(--txt);line-height:1.2;letter-spacing:-.5px}
-.ob-sub{font-size:15px;color:var(--txt3);line-height:1.7}
-.field{width:100%;padding:14px 16px;background:var(--surface);border:2px solid var(--border);border-radius:var(--rs);color:var(--txt);font-family:'DM Sans',sans-serif;font-size:15px;outline:none;transition:border .18s}
+/* AUTH */
+#auth{background:var(--bg);align-items:center;justify-content:flex-start;padding:0}
+.auth-inner{width:100%;flex:1;display:flex;flex-direction:column;padding:60px 28px 40px;overflow-y:auto}
+.auth-inner::-webkit-scrollbar{display:none}
+.auth-logo{width:60px;height:60px;background:var(--p);border-radius:18px;display:flex;align-items:center;justify-content:center;font-family:'Sora',sans-serif;font-size:28px;font-weight:800;color:#fff;margin:0 auto 20px}
+.auth-title{font-family:'Sora',sans-serif;font-size:30px;font-weight:800;color:var(--txt);text-align:center;letter-spacing:-.5px;margin-bottom:6px}
+.auth-sub{font-size:14px;color:var(--txt3);text-align:center;margin-bottom:32px}
+.auth-tab-row{display:flex;background:var(--s2);border-radius:var(--rxs);padding:4px;margin-bottom:24px}
+.auth-tab{flex:1;padding:10px;border-radius:6px;border:none;background:transparent;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:600;color:var(--txt3);cursor:pointer;transition:all .18s}
+.auth-tab.on{background:var(--surface);color:var(--p);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.field{width:100%;padding:14px 16px;background:var(--surface);border:2px solid var(--border);border-radius:var(--rs);color:var(--txt);font-family:'DM Sans',sans-serif;font-size:15px;outline:none;transition:border .18s;margin-bottom:12px}
 .field:focus{border-color:var(--p)}
 .field::placeholder{color:var(--txt4)}
-textarea.field{resize:none}
-select.field{cursor:pointer;appearance:none;background:var(--surface);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%237B6FA0' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
-.opt-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.opt-card{padding:16px 12px;background:var(--surface);border:2px solid var(--border);border-radius:var(--rs);cursor:pointer;transition:all .18s;text-align:center}
-.opt-card.sel{background:var(--p-lo);border-color:var(--p)}
-.opt-card-icon{font-size:24px;display:block;margin-bottom:8px}
-.opt-card-lbl{font-size:14px;color:var(--txt3);font-weight:600}
-.opt-card.sel .opt-card-lbl{color:var(--p)}
-.ob-footer{flex-shrink:0;padding-top:24px}
-.ob-dots{display:flex;gap:6px;justify-content:center;margin-bottom:16px}
-.ob-dot{width:6px;height:6px;border-radius:3px;background:var(--border2);transition:all .25s}
-.ob-dot.active{width:22px;background:var(--p)}
-.btn-main{width:100%;padding:16px;background:var(--p);color:#fff;border:none;border-radius:var(--rs);font-family:'Sora',sans-serif;font-size:16px;font-weight:700;cursor:pointer;transition:opacity .18s;letter-spacing:-.3px}
+.btn-main{width:100%;padding:16px;background:var(--p);color:#fff;border:none;border-radius:var(--rs);font-family:'Sora',sans-serif;font-size:16px;font-weight:700;cursor:pointer;transition:opacity .18s;letter-spacing:-.2px;display:flex;align-items:center;justify-content:center;gap:8px}
 .btn-main:hover{opacity:.9}
+.btn-main:disabled{opacity:.5;cursor:not-allowed}
+.auth-err{background:var(--redlo);border:1px solid var(--red);border-radius:var(--rxs);padding:10px 14px;font-size:13px;color:var(--red);margin-bottom:12px;display:none}
+.auth-foot{font-size:12px;color:var(--txt4);text-align:center;margin-top:20px;line-height:1.7}
 
-/* ═══════════════════════════════
-   HEADER ELEMENTS
-═══════════════════════════════ */
-.hdr-left .greet{font-size:12px;color:var(--txt3);font-weight:500}
-.hdr-left .name{font-family:'Sora',sans-serif;font-size:20px;font-weight:700;color:var(--txt);letter-spacing:-.4px}
+/* JOIN LANDING */
+#join-landing{background:var(--bg);align-items:center;justify-content:center;padding:32px 24px;text-align:center}
+.jl-badge{display:inline-block;padding:6px 16px;background:var(--plo);color:var(--p);border-radius:var(--rf);font-size:12px;font-weight:700;margin-bottom:16px}
+.jl-name{font-family:'Sora',sans-serif;font-size:26px;font-weight:800;color:var(--txt);margin-bottom:8px}
+.jl-desc{font-size:14px;color:var(--txt3);margin-bottom:24px;line-height:1.6}
+.jl-meta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:32px}
+.jl-meta-item{font-size:13px;color:var(--txt3);background:var(--s2);padding:6px 14px;border-radius:var(--rf)}
+
+/* MAIN */
+#main{display:none;flex-direction:column;height:100dvh;overflow:hidden}
+#main.on{display:flex}
+.hdr{flex-shrink:0;height:var(--hdrh);padding:0 20px;display:flex;align-items:center;justify-content:space-between;background:var(--bg);border-bottom:1.5px solid var(--border)}
+.hdr-name{font-family:'Sora',sans-serif;font-size:20px;font-weight:800;color:var(--txt);letter-spacing:-.4px}
+.hdr-greet{font-size:12px;color:var(--txt3);font-weight:500}
 .hdr-right{display:flex;gap:8px;align-items:center}
 .ico-btn{width:38px;height:38px;border-radius:11px;background:var(--surface);border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative;transition:all .18s}
-.ico-btn:hover{border-color:var(--p);background:var(--p-lo)}
+.ico-btn:hover{border-color:var(--p)}
 .ico-btn svg{width:17px;height:17px;stroke:var(--txt3);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.ava{width:38px;height:38px;border-radius:11px;background:var(--p);display:flex;align-items:center;justify-content:center;font-family:'Sora',sans-serif;font-weight:700;color:#fff;font-size:15px;cursor:pointer;border:none;flex-shrink:0}
-.notif-dot{position:absolute;top:7px;right:7px;width:8px;height:8px;border-radius:50%;background:var(--red);border:2px solid var(--surface)}
+.ava{width:38px;height:38px;border-radius:11px;background:var(--p);display:flex;align-items:center;justify-content:center;font-family:'Sora',sans-serif;font-weight:800;color:#fff;font-size:15px;cursor:pointer;border:none;flex-shrink:0}
+.ndot{position:absolute;top:7px;right:7px;width:8px;height:8px;border-radius:50%;background:var(--red);border:2px solid var(--surface)}
+.tab-wrap{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column}
+.tab-page{display:none;flex-direction:column;height:100%;overflow:hidden}
+.tab-page.on{display:flex}
+.scroller{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:16px 20px 24px}
+.scroller::-webkit-scrollbar{display:none}
 
-/* ═══════════════════════════════
-   COMPONENTS
-═══════════════════════════════ */
+/* BOTTOM NAV */
+.bnav{flex-shrink:0;height:var(--navh);background:var(--surface);border-top:1.5px solid var(--border);display:flex;padding-bottom:env(safe-area-inset-bottom)}
+.nb{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:none;background:none;cursor:pointer;color:var(--txt4);font-family:'DM Sans',sans-serif;transition:color .15s}
+.nb.on{color:var(--p)}
+.nb svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.nb-lbl{font-size:10px;font-weight:600}
 
-/* Section header */
+/* COMPONENTS */
 .sec{display:flex;justify-content:space-between;align-items:center;margin:20px 0 12px}
 .sec-title{font-family:'Sora',sans-serif;font-size:15px;font-weight:700;color:var(--txt)}
 .sec-link{font-size:13px;color:var(--p);font-weight:600;cursor:pointer;border:none;background:none}
-
-/* Empty state */
-.empty{display:flex;flex-direction:column;align-items:center;text-align:center;padding:40px 24px;gap:12px}
-.empty-icon{width:64px;height:64px;border-radius:20px;background:var(--p-lo);display:flex;align-items:center;justify-content:center;font-size:26px}
+.empty{display:flex;flex-direction:column;align-items:center;text-align:center;padding:48px 20px;gap:12px}
+.empty-ico{width:64px;height:64px;border-radius:20px;background:var(--plo);display:flex;align-items:center;justify-content:center;font-size:26px}
 .empty-title{font-family:'Sora',sans-serif;font-size:17px;font-weight:700;color:var(--txt)}
 .empty-sub{font-size:14px;color:var(--txt3);line-height:1.7;max-width:240px}
 .btn-empty{padding:12px 26px;background:var(--p);color:#fff;border:none;border-radius:var(--rf);font-family:'DM Sans',sans-serif;font-size:14px;font-weight:600;cursor:pointer;margin-top:4px}
-
-/* Streak banner */
-.streak-banner{background:linear-gradient(135deg,var(--p) 0%,#4A1FA8 100%);border-radius:var(--r);padding:18px 20px;display:flex;align-items:center;gap:14px;margin-bottom:4px}
-.sb-fire{font-size:34px}
-.sb-info{flex:1}
+.streak-banner{background:linear-gradient(135deg,var(--p),#4A1FA8);border-radius:var(--r);padding:18px 20px;display:flex;align-items:center;gap:14px;margin-bottom:4px}
 .sb-num{font-family:'Sora',sans-serif;font-size:32px;font-weight:800;color:#fff;line-height:1}
 .sb-lbl{font-size:12px;color:rgba(255,255,255,.5);margin-top:2px}
-.sb-right{text-align:right}
 .sb-pct{font-family:'Sora',sans-serif;font-size:20px;font-weight:700;color:#fff}
 .sb-pct-lbl{font-size:11px;color:rgba(255,255,255,.45)}
 
-/* Task cards */
-.task-card{border-radius:var(--r);padding:16px;margin-bottom:10px;cursor:pointer;transition:transform .15s,box-shadow .15s;overflow:hidden}
+/* TASK CARDS */
+.task-card{border-radius:var(--r);padding:16px;margin-bottom:10px;cursor:pointer;transition:transform .15s;overflow:hidden}
 .task-card:active{transform:scale(.98)}
 .tc-p{background:var(--p);color:#fff}
 .tc-b{background:var(--blue);color:#fff}
@@ -231,99 +118,95 @@ select.field{cursor:pointer;appearance:none;background:var(--surface);background
 .tc-done{background:var(--surface);border:1.5px solid var(--border);color:var(--txt)}
 .tc-row{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
 .tc-title{font-family:'Sora',sans-serif;font-size:15px;font-weight:700;line-height:1.35;flex:1}
-.tc-done .tc-title{text-decoration:line-through;opacity:.5;color:var(--txt3)}
-.tc-pill{font-size:10px;font-weight:700;padding:3px 9px;border-radius:var(--rf);flex-shrink:0;white-space:nowrap}
-.tp-white{background:rgba(255,255,255,.2);color:#fff}
-.tp-done{background:var(--green-lo);color:var(--green)}
-.tp-dark{background:var(--s2);color:var(--txt3)}
-.tc-meta{margin-top:10px;font-size:12px;opacity:.75;display:flex;gap:10px;align-items:center}
+.tc-pill{font-size:10px;font-weight:700;padding:3px 9px;border-radius:var(--rf);flex-shrink:0}
+.tp-w{background:rgba(255,255,255,.2);color:#fff}
+.tp-done{background:var(--greenlo);color:var(--green)}
+.tp-dk{background:var(--s2);color:var(--txt3)}
+.tc-meta{margin-top:10px;font-size:12px;opacity:.8;display:flex;gap:10px}
 .tc-check{width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.2);border:none;cursor:pointer;color:#fff;font-size:15px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 
-/* Circle cards */
+/* CIRCLE CARDS */
 .circle-card{background:var(--surface);border:1.5px solid var(--border);border-radius:var(--r);padding:15px;margin-bottom:10px;cursor:pointer;display:flex;gap:13px;align-items:center;transition:box-shadow .18s}
 .circle-card:hover{box-shadow:var(--shadow)}
 .cir-ava{width:50px;height:50px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-family:'Sora',sans-serif;font-weight:800;font-size:16px;flex-shrink:0}
-.ca1{background:var(--p-lo);color:var(--p)}
-.ca2{background:var(--blue-lo);color:var(--blue)}
-.ca3{background:var(--green-lo);color:var(--green)}
-.ca4{background:var(--orange-lo);color:var(--orange)}
-.cir-info{flex:1;min-width:0}
+.ca1{background:var(--plo);color:var(--p)}
+.ca2{background:var(--bluelo);color:var(--blue)}
+.ca3{background:var(--greenlo);color:var(--green)}
+.ca4{background:var(--orangelo);color:var(--orange)}
 .cir-name{font-family:'Sora',sans-serif;font-size:15px;font-weight:700;color:var(--txt)}
 .cir-meta{font-size:12px;color:var(--txt3);margin-top:3px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 .tag{display:inline-flex;padding:2px 8px;border-radius:var(--rf);font-size:10px;font-weight:700}
-.tag-p{background:var(--p-lo);color:var(--p)}
-.tag-g{background:var(--green-lo);color:var(--green)}
-.tag-o{background:var(--orange-lo);color:var(--orange)}
-.tag-b{background:var(--blue-lo);color:var(--blue)}
+.tag-p{background:var(--plo);color:var(--p)}
+.tag-g{background:var(--greenlo);color:var(--green)}
+.tag-o{background:var(--orangelo);color:var(--orange)}
+.tag-b{background:var(--bluelo);color:var(--blue)}
 
-/* Tab bar */
+/* TABS */
 .tab-bar{display:flex;gap:6px;padding:10px 20px 0;flex-shrink:0;background:var(--bg)}
 .tab{flex:1;padding:9px 6px;background:var(--s2);border:1.5px solid transparent;border-radius:var(--rxs);color:var(--txt3);font-family:'DM Sans',sans-serif;font-size:13px;font-weight:600;cursor:pointer;transition:all .18s;text-align:center}
-.tab.active{background:var(--p-lo);border-color:var(--p);color:var(--p)}
+.tab.on{background:var(--plo);border-color:var(--p);color:var(--p)}
 
-/* Chips */
+/* CHIPS */
 .chip-row{display:flex;gap:8px;flex-wrap:wrap}
 .chip{padding:7px 14px;border-radius:var(--rf);border:1.5px solid var(--border);background:var(--s2);color:var(--txt3);font-size:13px;cursor:pointer;transition:all .18s;font-family:'DM Sans',sans-serif;font-weight:500}
-.chip.sel{background:var(--p-lo);border-color:var(--p);color:var(--p);font-weight:600}
+.chip.on{background:var(--plo);border-color:var(--p);color:var(--p);font-weight:600}
 
-/* ═══════════════════════════════
-   OVERLAY / MODAL
-═══════════════════════════════ */
-.overlay{position:absolute;inset:0;background:rgba(8,4,20,.7);z-index:200;display:none;align-items:flex-end;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
-.overlay.open{display:flex}
-.modal-sheet{width:100%;background:var(--surface);border-radius:24px 24px 0 0;padding:18px 22px 40px;max-height:92dvh;overflow-y:auto}
-.modal-sheet::-webkit-scrollbar{display:none}
+/* OVERLAY / MODAL */
+.overlay{position:absolute;inset:0;background:rgba(8,4,20,.7);z-index:200;display:none;align-items:flex-end;backdrop-filter:blur(4px)}
+.overlay.on{display:flex}
+.modal{width:100%;background:var(--surface);border-radius:24px 24px 0 0;padding:18px 22px 44px;max-height:92dvh;overflow-y:auto}
+.modal::-webkit-scrollbar{display:none}
 .mhandle{width:36px;height:4px;border-radius:2px;background:var(--border2);margin:0 auto 18px}
 .modal-title{font-family:'Sora',sans-serif;font-size:20px;font-weight:800;color:var(--txt);margin-bottom:18px;letter-spacing:-.3px}
-.form-label{display:block;font-size:12px;color:var(--txt3);font-weight:700;margin-bottom:7px;text-transform:uppercase;letter-spacing:.8px}
-.form-group{margin-bottom:14px}
-.form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.btn-secondary{width:100%;padding:14px;background:var(--s2);border:1.5px solid var(--border);border-radius:var(--rs);font-family:'DM Sans',sans-serif;font-size:15px;font-weight:600;color:var(--txt3);cursor:pointer;margin-top:8px;transition:all .18s}
-.btn-secondary:hover{border-color:var(--p);color:var(--p)}
-.btn-danger{width:100%;padding:14px;background:var(--red-lo);border:1.5px solid var(--red);border-radius:var(--rs);font-family:'DM Sans',sans-serif;font-size:15px;font-weight:600;color:var(--red);cursor:pointer;margin-top:8px}
-.info-box{background:var(--p-lo);border-left:3px solid var(--p);border-radius:var(--rxs);padding:12px 14px;margin-bottom:14px}
+.flabel{display:block;font-size:12px;color:var(--txt3);font-weight:700;margin-bottom:7px;text-transform:uppercase;letter-spacing:.8px}
+.fgroup{margin-bottom:14px}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.field-m{width:100%;padding:13px 16px;background:var(--surface);border:2px solid var(--border);border-radius:var(--rs);color:var(--txt);font-family:'DM Sans',sans-serif;font-size:14px;outline:none;transition:border .18s}
+.field-m:focus{border-color:var(--p)}
+.field-m::placeholder{color:var(--txt4)}
+textarea.field-m{resize:none}
+.btn-sec{width:100%;padding:14px;background:var(--s2);border:1.5px solid var(--border);border-radius:var(--rs);font-family:'DM Sans',sans-serif;font-size:15px;font-weight:600;color:var(--txt3);cursor:pointer;margin-top:8px;transition:all .18s}
+.btn-sec:hover{border-color:var(--p);color:var(--p)}
+.btn-danger{width:100%;padding:14px;background:var(--redlo);border:1.5px solid var(--red);border-radius:var(--rs);font-family:'DM Sans',sans-serif;font-size:15px;font-weight:600;color:var(--red);cursor:pointer;margin-top:8px}
+.info-box{background:var(--plo);border-left:3px solid var(--p);border-radius:var(--rxs);padding:12px 14px;margin-bottom:14px}
 .info-box p{font-size:13px;color:var(--txt2);line-height:1.6}
-.warn-box{background:var(--orange-lo);border-left:3px solid var(--orange);border-radius:var(--rxs);padding:12px 14px;margin-bottom:14px}
+.warn-box{background:var(--orangelo);border-left:3px solid var(--orange);border-radius:var(--rxs);padding:12px 14px;margin-bottom:14px}
 .warn-box p{font-size:13px;color:var(--orange);font-weight:600;line-height:1.5}
 .step-dots{display:flex;gap:6px;justify-content:center;margin-bottom:18px}
 .step-dot{width:6px;height:6px;border-radius:3px;background:var(--border2);transition:all .25s}
-.step-dot.active{width:20px;background:var(--p)}
+.step-dot.on{width:20px;background:var(--p)}
 
-/* Circle type cards */
+/* CIRCLE TYPE */
 .ctype-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
 .ctype-card{padding:20px 14px;border:2px solid var(--border);border-radius:var(--rs);cursor:pointer;text-align:center;transition:all .18s;background:var(--s2)}
-.ctype-card.sel{border-color:var(--p);background:var(--p-lo)}
+.ctype-card.on{border-color:var(--p);background:var(--plo)}
 .ctype-icon{font-size:28px;display:block;margin-bottom:10px}
 .ctype-card h3{font-family:'Sora',sans-serif;font-size:16px;font-weight:700;color:var(--txt);margin-bottom:6px}
-.ctype-card.sel h3{color:var(--p)}
+.ctype-card.on h3{color:var(--p)}
 .ctype-card p{font-size:12px;color:var(--txt3);line-height:1.5}
 
-/* Invite box */
+/* INVITE BOX */
 .invite-box{background:var(--s2);border:1.5px dashed var(--border2);border-radius:var(--rs);padding:12px 14px;display:flex;align-items:center;gap:10px;margin-bottom:14px}
-.invite-url{flex:1;font-size:12px;color:var(--p);font-weight:600;word-break:break-all;font-family:monospace}
+.invite-url{flex:1;font-size:12px;color:var(--p);font-weight:600;word-break:break-all}
 .copy-btn{padding:7px 14px;border:1.5px solid var(--p);border-radius:var(--rf);background:transparent;color:var(--p);font-size:12px;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;white-space:nowrap;flex-shrink:0;transition:all .18s}
 .copy-btn:hover{background:var(--p);color:#fff}
 
-/* ═══════════════════════════════
-   FULL-SCREEN PANELS
-═══════════════════════════════ */
+/* PANELS */
 .panel{position:absolute;inset:0;background:var(--bg);z-index:250;display:none;flex-direction:column;height:100dvh}
-.panel.open{display:flex}
-.panel-hdr{flex-shrink:0;height:var(--hdr-h);display:flex;align-items:center;gap:12px;padding:0 20px;border-bottom:1.5px solid var(--border);background:var(--surface)}
-.panel-scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
-.panel-scroll::-webkit-scrollbar{display:none}
+.panel.on{display:flex}
+.panel-hdr{flex-shrink:0;height:var(--hdrh);display:flex;align-items:center;gap:12px;padding:0 20px;border-bottom:1.5px solid var(--border);background:var(--surface)}
 .back-btn{width:36px;height:36px;border-radius:11px;background:var(--s2);border:1.5px solid var(--border);color:var(--txt3);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:700;flex-shrink:0}
 .panel-title{font-family:'Sora',sans-serif;font-size:17px;font-weight:700;color:var(--txt)}
 .panel-sub{font-size:12px;color:var(--txt3);margin-top:1px}
+.panel-scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.panel-scroll::-webkit-scrollbar{display:none}
 
-/* Circle detail tabs */
+/* CIRCLE DETAIL */
 .cd-tabs{display:flex;gap:4px;padding:8px 16px;flex-shrink:0;background:var(--bg);border-bottom:1.5px solid var(--border)}
 .cd-tab{flex:1;padding:8px 4px;background:var(--s2);border:1.5px solid transparent;border-radius:var(--rxs);color:var(--txt3);font-size:12px;font-weight:700;cursor:pointer;transition:all .18s;text-align:center;font-family:'DM Sans',sans-serif}
-.cd-tab.active{background:var(--p-lo);border-color:var(--p);color:var(--p)}
+.cd-tab.on{background:var(--plo);border-color:var(--p);color:var(--p)}
 
-/* ═══════════════════════════════
-   CHAT
-═══════════════════════════════ */
+/* CHAT */
 .chat-area{flex:1;overflow-y:auto;padding:12px 16px;display:flex;flex-direction:column;gap:10px}
 .chat-area::-webkit-scrollbar{display:none}
 .msg{display:flex;flex-direction:column;max-width:78%}
@@ -334,47 +217,26 @@ select.field{cursor:pointer;appearance:none;background:var(--surface);background
 .msg.mine .bubble{background:var(--p);color:#fff;border-radius:16px 16px 4px 16px}
 .msg.theirs .bubble{background:var(--s2);color:var(--txt);border-radius:16px 16px 16px 4px;border:1px solid var(--border)}
 .msg-time{font-size:10px;margin-top:3px;color:var(--txt4)}
-.msg-img{max-width:180px;border-radius:12px;margin-top:2px;cursor:pointer}
-.voice-bubble{display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:16px;min-width:160px}
-.msg.mine .voice-bubble{background:var(--p);border-radius:16px 16px 4px 16px}
-.msg.theirs .voice-bubble{background:var(--s2);border-radius:16px 16px 16px 4px;border:1px solid var(--border)}
-.vplay{width:28px;height:28px;border-radius:50%;border:none;cursor:pointer;font-size:10px;flex-shrink:0;display:flex;align-items:center;justify-content:center}
-.msg.mine .vplay{background:rgba(255,255,255,.2);color:#fff}
-.msg.theirs .vplay{background:var(--p);color:#fff}
-.vwaves{flex:1;height:20px;display:flex;align-items:center;gap:2px}
-.vbar{width:3px;border-radius:2px}
-.msg.mine .vbar{background:rgba(255,255,255,.5)}
-.msg.theirs .vbar{background:var(--p);opacity:.6}
-.vdur{font-size:10px;flex-shrink:0}
-.msg.mine .vdur{color:rgba(255,255,255,.65)}
-.msg.theirs .vdur{color:var(--txt3)}
-.chat-locked-bar{flex-shrink:0;padding:10px 16px;background:var(--orange-lo);border-top:1px solid var(--border);text-align:center;font-size:13px;color:var(--orange);font-weight:600}
+.msg-img{max-width:180px;border-radius:12px;margin-top:2px}
+.chat-locked-bar{flex-shrink:0;padding:10px 16px;background:var(--orangelo);border-top:1px solid var(--border);text-align:center;font-size:13px;color:var(--orange);font-weight:600}
 .chat-bar{flex-shrink:0;display:flex;gap:8px;padding:10px 14px;border-top:1.5px solid var(--border);background:var(--surface);align-items:center}
 .chat-input{flex:1;padding:10px 14px;background:var(--s2);border:1.5px solid var(--border);border-radius:var(--rf);color:var(--txt);font-family:'DM Sans',sans-serif;font-size:14px;outline:none;transition:border .18s}
 .chat-input:focus{border-color:var(--p)}
 .chat-input::placeholder{color:var(--txt4)}
-.chat-action{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--border);background:var(--s2);cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .18s}
-.chat-action:hover,.chat-action.rec{border-color:var(--p);background:var(--p-lo)}
-.chat-action.rec{border-color:var(--red)!important;background:var(--red-lo)!important}
-.chat-action svg{width:15px;height:15px;stroke:var(--txt3);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.chat-action.rec svg{stroke:var(--red)}
 .chat-send{width:36px;height:36px;border-radius:50%;background:var(--p);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .chat-send svg{width:15px;height:15px;stroke:#fff;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.chat-action{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--border);background:var(--s2);cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .18s}
+.chat-action svg{width:15px;height:15px;stroke:var(--txt3);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
-/* ═══════════════════════════════
-   MEMBERS
-═══════════════════════════════ */
+/* MEMBERS */
 .member-row{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--border)}
-.m-ava{width:40px;height:40px;border-radius:12px;background:var(--p-lo);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;color:var(--p);flex-shrink:0}
+.m-ava{width:40px;height:40px;border-radius:12px;background:var(--plo);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;color:var(--p);flex-shrink:0}
 .m-name{font-size:14px;font-weight:600;color:var(--txt);display:flex;align-items:center;gap:5px}
 .m-sub{font-size:12px;color:var(--txt3);margin-top:1px}
 .m-admin{font-size:10px;padding:2px 7px;background:var(--p);color:#fff;border-radius:4px;font-weight:700}
-.m-streak{margin-left:auto;font-family:'Sora',sans-serif;font-size:14px;font-weight:700;color:var(--txt)}
 .m-remove{padding:5px 10px;border:1.5px solid var(--red);border-radius:var(--rf);background:transparent;color:var(--red);font-size:11px;font-weight:700;cursor:pointer;margin-left:auto;font-family:'DM Sans',sans-serif}
 
-/* ═══════════════════════════════
-   PROFILE
-═══════════════════════════════ */
+/* PROFILE */
 .pf-hero{padding:24px 20px;text-align:center;border-bottom:1.5px solid var(--border)}
 .pf-ava{width:78px;height:78px;border-radius:24px;background:var(--p);display:flex;align-items:center;justify-content:center;font-family:'Sora',sans-serif;font-size:28px;font-weight:800;color:#fff;margin:0 auto 14px;cursor:pointer;position:relative;background-size:cover;background-position:center}
 .pf-ava-edit{position:absolute;bottom:-4px;right:-4px;width:22px;height:22px;border-radius:50%;background:var(--p2);border:2px solid var(--surface);display:flex;align-items:center;justify-content:center;font-size:11px}
@@ -392,17 +254,15 @@ select.field{cursor:pointer;appearance:none;background:var(--surface);background
 .chart-sel{background:var(--s2);border:1.5px solid var(--border);border-radius:var(--rxs);padding:5px 10px;font-family:'DM Sans',sans-serif;font-size:12px;color:var(--txt);cursor:pointer;outline:none;font-weight:600}
 .bar-chart{display:flex;gap:4px;align-items:flex-end;height:80px}
 .bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px}
-.bar{width:100%;border-radius:4px 4px 0 0;background:var(--p-lo);transition:height .35s ease;min-height:4px;cursor:pointer}
+.bar{width:100%;border-radius:4px 4px 0 0;background:var(--plo);transition:height .35s ease;min-height:4px;cursor:pointer}
 .bar:hover,.bar.today{background:var(--p)}
 .bar-lbl{font-size:9px;color:var(--txt4);font-weight:600}
-.chart-summary{font-size:13px;color:var(--txt3);margin-top:10px;line-height:1.5}
+.chart-sum{font-size:13px;color:var(--txt3);margin-top:10px;line-height:1.5}
 .chart-hi{color:var(--p);font-weight:700}
 
-/* ═══════════════════════════════
-   SETTINGS
-═══════════════════════════════ */
-.settings-section{padding:0 20px}
-.settings-group-title{font-size:11px;color:var(--txt4);font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:16px 0 8px}
+/* SETTINGS */
+.settings-wrap{padding:0 20px}
+.sg-title{font-size:11px;color:var(--txt4);font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:16px 0 8px}
 .setting-row{display:flex;align-items:center;justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--border)}
 .setting-row:last-child{border-bottom:none}
 .setting-lbl{font-size:14px;color:var(--txt);font-weight:500}
@@ -412,9 +272,7 @@ select.field{cursor:pointer;appearance:none;background:var(--surface);background
 .toggle.on{background:var(--p)}
 .toggle.on::after{left:23px}
 
-/* ═══════════════════════════════
-   DISCOVER
-═══════════════════════════════ */
+/* DISCOVER */
 .disc-card{background:var(--surface);border:1.5px solid var(--border);border-radius:var(--r);padding:15px;margin-bottom:10px}
 .disc-name{font-family:'Sora',sans-serif;font-size:15px;font-weight:700;color:var(--txt);margin-bottom:4px}
 .disc-desc{font-size:13px;color:var(--txt3);margin-bottom:10px;line-height:1.5}
@@ -424,25 +282,19 @@ select.field{cursor:pointer;appearance:none;background:var(--surface);background
 .disc-stats{font-size:12px;color:var(--txt3)}
 .btn-req{padding:7px 15px;border:1.5px solid var(--p);border-radius:var(--rf);background:transparent;color:var(--p);font-size:12px;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .18s}
 .btn-req:hover{background:var(--p);color:#fff}
-
-/* Search bar */
 .search-bar{display:flex;align-items:center;gap:10px;background:var(--surface);border:1.5px solid var(--border);border-radius:var(--rs);padding:10px 14px;margin-bottom:14px}
 .search-bar input{flex:1;background:none;border:none;outline:none;font-family:'DM Sans',sans-serif;font-size:14px;color:var(--txt)}
 .search-bar input::placeholder{color:var(--txt4)}
 .search-bar svg{width:16px;height:16px;stroke:var(--txt4);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
 
-/* ═══════════════════════════════
-   STARS
-═══════════════════════════════ */
+/* STARS */
 .stars{display:flex;gap:8px;justify-content:center;margin:14px 0}
 .star{font-size:34px;cursor:pointer;opacity:.25;transition:opacity .15s;user-select:none}
 .star.on{opacity:1}
 
-/* ═══════════════════════════════
-   EXECUTION SCREEN
-═══════════════════════════════ */
-#exec-screen{position:absolute;inset:0;background:linear-gradient(170deg,#0D0525 0%,#3B0F8C 100%);z-index:300;display:none;flex-direction:column;align-items:center;justify-content:center;padding:40px 28px;text-align:center;height:100dvh}
-#exec-screen.open{display:flex}
+/* EXEC SCREEN */
+#exec-screen{position:absolute;inset:0;background:linear-gradient(170deg,#0D0525,#3B0F8C);z-index:300;display:none;flex-direction:column;align-items:center;justify-content:center;padding:40px 28px;text-align:center;height:100dvh}
+#exec-screen.on{display:flex}
 .exec-close{position:absolute;top:calc(20px + env(safe-area-inset-top));right:20px;width:36px;height:36px;border-radius:11px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.5);font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-weight:700}
 .exec-lbl{font-size:11px;color:rgba(255,255,255,.5);font-weight:700;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:14px}
 .exec-title{font-family:'Sora',sans-serif;font-size:27px;font-weight:800;color:#fff;line-height:1.2;letter-spacing:-.5px;margin-bottom:6px}
@@ -455,159 +307,140 @@ select.field{cursor:pointer;appearance:none;background:var(--surface);background
 .btn-showedup{width:100%;padding:17px;background:var(--p);border:none;border-radius:var(--rs);font-family:'Sora',sans-serif;font-size:17px;font-weight:800;color:#fff;cursor:pointer}
 .exec-hint{font-size:12px;color:rgba(255,255,255,.3);margin-top:12px}
 
-/* Success flash */
+/* SUCCESS */
 #success{position:absolute;inset:0;background:var(--green);z-index:400;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;height:100dvh}
-#success.open{display:flex}
+#success.on{display:flex}
 .suc-check{font-size:62px}
 .suc-title{font-family:'Sora',sans-serif;font-size:28px;font-weight:800;color:#fff;letter-spacing:-.5px}
 .suc-sub{font-size:14px;color:rgba(255,255,255,.7)}
 
-/* Toast */
-#toast{position:absolute;bottom:calc(var(--nav-h) + 12px);left:50%;transform:translateX(-50%) translateY(12px);background:var(--txt);color:var(--bg);padding:10px 22px;border-radius:var(--rf);font-size:13px;font-weight:600;z-index:9999;white-space:nowrap;opacity:0;transition:all .22s;pointer-events:none;font-family:'DM Sans',sans-serif}
-#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-
-/* Admin section */
-.admin-section{background:var(--p-lo);border:1.5px solid var(--p-mid);border-radius:var(--rs);padding:14px;margin-bottom:14px}
-.admin-section-title{font-size:11px;font-weight:700;color:var(--p);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:10px}
-.admin-btn{width:100%;padding:11px 14px;background:var(--surface);border:1.5px solid var(--border);border-radius:var(--rxs);font-size:13px;font-weight:600;color:var(--txt);cursor:pointer;font-family:'DM Sans',sans-serif;margin-bottom:8px;text-align:left;display:flex;align-items:center;gap:10px;transition:all .18s}
-.admin-btn:hover{border-color:var(--p);color:var(--p)}
-.admin-btn:last-child{margin-bottom:0}
-.admin-btn-ico{width:28px;height:28px;border-radius:8px;background:var(--s2);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
-.qual-note{background:var(--p-lo);border-radius:var(--rs);padding:12px 14px;margin-bottom:14px}
-.qual-note p{font-size:13px;color:var(--p);font-weight:500;line-height:1.6}
-
 /* FAB */
-.fab{position:absolute;bottom:calc(var(--nav-h) + 16px);right:20px;width:54px;height:54px;border-radius:17px;background:var(--p);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(108,60,225,.4);z-index:40;transition:transform .18s}
+.fab{position:absolute;bottom:calc(var(--navh) + 16px);right:20px;width:54px;height:54px;border-radius:17px;background:var(--p);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(108,60,225,.4);z-index:40;transition:transform .18s}
 .fab:active{transform:scale(.93)}
 .fab svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
 
+/* LOADER */
+.loader{display:inline-block;width:18px;height:18px;border:2.5px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loading-screen{position:absolute;inset:0;background:var(--bg);display:flex;align-items:center;justify-content:center;z-index:500;flex-direction:column;gap:16px}
+.loading-screen.hide{display:none}
+.loading-logo{width:60px;height:60px;background:var(--p);border-radius:18px;display:flex;align-items:center;justify-content:center;font-family:'Sora',sans-serif;font-size:26px;font-weight:800;color:#fff}
+.loading-spinner{width:32px;height:32px;border:3px solid var(--border);border-top-color:var(--p);border-radius:50%;animation:spin .7s linear infinite}
+
+/* TOAST */
+#toast{position:absolute;bottom:calc(var(--navh) + 12px);left:50%;transform:translateX(-50%) translateY(12px);background:var(--txt);color:var(--bg);padding:10px 22px;border-radius:var(--rf);font-size:13px;font-weight:600;z-index:9999;white-space:nowrap;opacity:0;transition:all .22s;pointer-events:none;font-family:'DM Sans',sans-serif}
+#toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* OPT CARDS */
+.opt-card{padding:16px 12px;background:var(--surface);border:2px solid var(--border);border-radius:var(--rs);cursor:pointer;transition:all .18s;text-align:center}
+.opt-card.on{background:var(--plo);border-color:var(--p)}
+.oc-icon{font-size:24px;display:block;margin-bottom:8px}
+.oc-lbl{font-size:14px;color:var(--txt3);font-weight:600}
+.opt-card.on .oc-lbl{color:var(--p)}
+
 @keyframes slideUp{from{transform:translateY(40px);opacity:0}to{transform:translateY(0);opacity:1}}
 @keyframes slideInR{from{transform:translateX(100%)}to{transform:translateX(0)}}
-.modal-sheet{animation:slideUp .22s ease}
-.panel.open{animation:slideInR .22s ease}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
-.pulse{animation:pulse 2s infinite}
+.modal{animation:slideUp .22s ease}
+.panel.on{animation:slideInR .22s ease}
 </style>
 </head>
 <body>
 <div id="app">
 
-<!-- ══════ SPLASH ══════ -->
-<div class="screen active" id="splash">
-  <div class="sp-logo">R</div>
-  <div class="sp-name">Routyn</div>
-  <div class="sp-tag">Execute. Consistently.</div>
-  <div class="sp-stack" style="max-width:320px;width:100%;padding:0 32px;align-self:center">
-    <button class="sp-btn primary" onclick="goOnboard()">Get started free</button>
-    <div class="sp-div">or continue with</div>
-    <button class="sp-btn outline" onclick="goOnboard()">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
-      Google
-    </button>
-    <button class="sp-btn outline" onclick="goOnboard()">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="rgba(255,255,255,.85)"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.56-1.702z"/></svg>
-      Apple
-    </button>
-  </div>
-  <div class="sp-foot">By continuing you agree to our Terms &amp; Privacy Policy</div>
+<!-- LOADING -->
+<div class="loading-screen" id="loader">
+  <div class="loading-logo">R</div>
+  <div class="loading-spinner"></div>
 </div>
 
-<!-- ══════ ONBOARDING ══════ -->
-<div class="screen" id="onboard">
-  <div class="ob-inner">
-    <div style="flex:1;overflow:hidden">
-      <div class="ob-step active" id="ob1">
-        <div class="ob-num">Step 1 of 3</div>
-        <div class="ob-title">What should we call you?</div>
-        <div class="ob-sub">This is your execution identity inside Routyn.</div>
-        <input class="field" id="ob-name" type="text" placeholder="Your full name" autocomplete="off"/>
-        <input class="field" id="ob-username" type="text" placeholder="@username" autocomplete="off"/>
-        <input class="field" id="ob-email" type="email" placeholder="Email address" autocomplete="off"/>
-      </div>
-      <div class="ob-step" id="ob2">
-        <div class="ob-num">Step 2 of 3</div>
-        <div class="ob-title">What are you building discipline around?</div>
-        <div class="ob-sub">Choose your focus area — you can add more later.</div>
-        <div class="opt-grid">
-          <div class="opt-card" onclick="selOpt(this)"><span class="opt-card-icon">📚</span><span class="opt-card-lbl">Study</span></div>
-          <div class="opt-card" onclick="selOpt(this)"><span class="opt-card-icon">💪</span><span class="opt-card-lbl">Fitness</span></div>
-          <div class="opt-card" onclick="selOpt(this)"><span class="opt-card-icon">⚡</span><span class="opt-card-lbl">Productivity</span></div>
-          <div class="opt-card" onclick="selOpt(this)"><span class="opt-card-icon">💼</span><span class="opt-card-lbl">Business</span></div>
-        </div>
-      </div>
-      <div class="ob-step" id="ob3">
-        <div class="ob-num">Step 3 of 3</div>
-        <div class="ob-title">How do you want to start?</div>
-        <div class="ob-sub">You can always switch or combine later.</div>
-        <div style="display:flex;flex-direction:column;gap:10px;margin-top:4px">
-          <div class="opt-card" onclick="selOpt(this)" style="display:flex;align-items:center;gap:14px;text-align:left;padding:18px">
-            <span class="opt-card-icon" style="margin:0;font-size:26px">🎯</span>
-            <div><div style="font-size:15px;font-weight:700;color:var(--txt)">Personal mode</div><div style="font-size:13px;color:var(--txt3);margin-top:2px">Execute alone. Track your own streaks.</div></div>
-          </div>
-          <div class="opt-card" onclick="selOpt(this)" style="display:flex;align-items:center;gap:14px;text-align:left;padding:18px">
-            <span class="opt-card-icon" style="margin:0;font-size:26px">👥</span>
-            <div><div style="font-size:15px;font-weight:700;color:var(--txt)">Join a Circle</div><div style="font-size:13px;color:var(--txt3);margin-top:2px">Accountability with a small group.</div></div>
-          </div>
-        </div>
-      </div>
+<!-- MAINTENANCE -->
+<div class="screen" id="maintenance">
+  <div class="mt-icon">🔧</div>
+  <div class="mt-title">We'll be right back</div>
+  <div class="mt-sub">Routyn is currently undergoing maintenance. We're working hard to improve your experience. Check back soon.</div>
+  <button class="mt-admin-btn" onclick="adminBypass()">Admin access</button>
+</div>
+
+<!-- AUTH -->
+<div class="screen" id="auth">
+  <div class="auth-inner">
+    <div class="auth-logo">R</div>
+    <div class="auth-title">Routyn</div>
+    <div class="auth-sub">Execute. Consistently.</div>
+    <div class="auth-tab-row">
+      <button class="auth-tab on" id="at-login" onclick="switchAuthTab('login')">Sign in</button>
+      <button class="auth-tab" id="at-signup" onclick="switchAuthTab('signup')">Sign up</button>
     </div>
-    <div class="ob-footer">
-      <div class="ob-dots">
-        <div class="ob-dot active" id="od1"></div>
-        <div class="ob-dot" id="od2"></div>
-        <div class="ob-dot" id="od3"></div>
-      </div>
-      <button class="btn-main" id="ob-next" onclick="obNext()">Continue →</button>
+    <div id="auth-err" class="auth-err"></div>
+    <!-- LOGIN -->
+    <div id="login-form">
+      <input class="field" id="login-email" type="email" placeholder="Email address" autocomplete="email"/>
+      <input class="field" id="login-pass" type="password" placeholder="Password" autocomplete="current-password"/>
+      <button class="btn-main" id="login-btn" onclick="doLogin()">Sign in</button>
     </div>
+    <!-- SIGNUP -->
+    <div id="signup-form" style="display:none">
+      <input class="field" id="su-name" type="text" placeholder="Full name" autocomplete="name"/>
+      <input class="field" id="su-username" type="text" placeholder="Username (no spaces)" autocomplete="off"/>
+      <input class="field" id="su-email" type="email" placeholder="Email address" autocomplete="email"/>
+      <input class="field" id="su-pass" type="password" placeholder="Password (min 6 characters)" autocomplete="new-password"/>
+      <button class="btn-main" id="signup-btn" onclick="doSignup()">Create account</button>
+    </div>
+    <div class="auth-foot">By continuing you agree to our Terms &amp; Privacy Policy</div>
   </div>
 </div>
 
-<!-- ══════════════════════════════
-     MAIN APP
-══════════════════════════════ -->
+<!-- JOIN LANDING (for invite links) -->
+<div class="screen" id="join-landing">
+  <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 24px;text-align:center;overflow-y:auto">
+    <div class="jl-badge">You've been invited</div>
+    <div class="jl-name" id="jl-name">Loading circle…</div>
+    <div class="jl-desc" id="jl-desc"></div>
+    <div class="jl-meta" id="jl-meta"></div>
+    <button class="btn-main" id="jl-join-btn" onclick="handleJoinLanding()" style="width:100%;max-width:300px">Join this circle →</button>
+    <button class="btn-sec" style="margin-top:8px;width:100%;max-width:300px" onclick="showScreen('auth')">Sign in instead</button>
+  </div>
+</div>
+
+<!-- MAIN APP -->
 <div id="main">
-
-  <!-- HEADER -->
   <div class="hdr">
-    <div class="hdr-left">
-      <div class="greet" id="hdr-greet">Good morning 👋</div>
-      <div class="name" id="hdr-name">—</div>
+    <div>
+      <div class="hdr-greet" id="hdr-greet">Good morning 👋</div>
+      <div class="hdr-name" id="hdr-name">—</div>
     </div>
     <div class="hdr-right">
       <div class="ico-btn" id="notif-bell" onclick="openPanel('panel-notif')">
         <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-        <div class="notif-dot" id="notif-dot" style="display:none"></div>
+        <div class="ndot" id="ndot" style="display:none"></div>
       </div>
       <div class="ava" id="hdr-ava" onclick="switchTab('profile')">?</div>
     </div>
   </div>
 
-  <!-- TAB CONTAINER — fills remaining height -->
   <div class="tab-wrap">
 
     <!-- HOME -->
-    <div class="tab-page active" id="page-home">
+    <div class="tab-page on" id="page-home">
       <div class="scroller">
-        <!-- Empty state -->
         <div id="home-empty" style="display:none">
           <div class="empty" style="padding-top:60px">
-            <div class="empty-icon">⚡</div>
+            <div class="empty-ico">⚡</div>
             <div class="empty-title">Your space is ready</div>
             <div class="empty-sub">Schedule your first task or create a circle to begin.</div>
-            <button class="btn-empty" onclick="openTaskModal()">+ Create first task</button>
+            <button class="btn-empty" onclick="openModal('modal-task')">+ Create first task</button>
           </div>
         </div>
-        <!-- Content -->
         <div id="home-content">
           <div id="home-streak" style="display:none">
             <div class="streak-banner">
-              <div class="sb-fire">🔥</div>
-              <div class="sb-info"><div class="sb-num" id="sc-num">0</div><div class="sb-lbl">Day streak</div></div>
-              <div class="sb-right"><div class="sb-pct" id="sc-pct">0%</div><div class="sb-pct-lbl">attendance</div></div>
+              <div style="font-size:34px">🔥</div>
+              <div style="flex:1"><div class="sb-num" id="sc-num">0</div><div class="sb-lbl">Day streak</div></div>
+              <div style="text-align:right"><div class="sb-pct" id="sc-pct">0%</div><div class="sb-pct-lbl">attendance</div></div>
             </div>
           </div>
           <div id="home-tasks-sec" style="display:none">
-            <div class="sec"><div class="sec-title">Today's Tasks</div><button class="sec-link" onclick="openTaskModal()">+ Add</button></div>
+            <div class="sec"><div class="sec-title">Today's Tasks</div><button class="sec-link" onclick="openModal('modal-task')">+ Add</button></div>
             <div id="home-task-list"></div>
           </div>
           <div id="home-circles-sec" style="display:none">
@@ -625,7 +458,7 @@ select.field{cursor:pointer;appearance:none;background:var(--surface);background
         <button class="btn-empty" style="margin:0;padding:8px 16px;font-size:13px" onclick="openModal('modal-ctype')">+ New</button>
       </div>
       <div class="tab-bar">
-        <button class="tab active" id="ctab-mine" onclick="switchCTab('mine')">My Circles</button>
+        <button class="tab on" id="ctab-mine" onclick="switchCTab('mine')">My Circles</button>
         <button class="tab" id="ctab-disc" onclick="switchCTab('discover')">Discover</button>
       </div>
       <div class="scroller" style="padding-top:12px">
@@ -633,7 +466,7 @@ select.field{cursor:pointer;appearance:none;background:var(--surface);background
           <div id="my-circles-list"></div>
           <div id="circles-empty" style="display:none">
             <div class="empty">
-              <div class="empty-icon">👥</div>
+              <div class="empty-ico">👥</div>
               <div class="empty-title">No circles yet</div>
               <div class="empty-sub">Create a free or paid circle and invite people to hold each other accountable.</div>
               <button class="btn-empty" onclick="openModal('modal-ctype')">+ Create Circle</button>
@@ -653,21 +486,17 @@ select.field{cursor:pointer;appearance:none;background:var(--surface);background
     <!-- TASKS -->
     <div class="tab-page" id="page-tasks" style="position:relative">
       <div class="tab-bar">
-        <button class="tab active" id="ttab-today" onclick="switchTTab('today')">Today</button>
+        <button class="tab on" id="ttab-today" onclick="switchTTab('today')">Today</button>
         <button class="tab" id="ttab-upcoming" onclick="switchTTab('upcoming')">Upcoming</button>
         <button class="tab" id="ttab-done" onclick="switchTTab('done')">Completed</button>
       </div>
       <div class="scroller" style="padding-top:12px">
         <div id="task-list"></div>
         <div id="task-empty" style="display:none">
-          <div class="empty">
-            <div class="empty-icon">📅</div>
-            <div class="empty-title">Nothing here</div>
-            <div class="empty-sub">Create a task to start tracking your execution.</div>
-          </div>
+          <div class="empty"><div class="empty-ico">📅</div><div class="empty-title">Nothing here</div><div class="empty-sub">Create a task to start tracking your execution.</div></div>
         </div>
       </div>
-      <button class="fab" onclick="openTaskModal()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
+      <button class="fab" onclick="openModal('modal-task')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
     </div>
 
     <!-- PROFILE -->
@@ -702,7 +531,7 @@ select.field{cursor:pointer;appearance:none;background:var(--surface);background
               </select>
             </div>
             <div class="bar-chart" id="prod-chart"></div>
-            <div class="chart-summary" id="chart-summary"></div>
+            <div class="chart-sum" id="chart-summary"></div>
           </div>
           <div class="sec"><div class="sec-title">Achievements</div></div>
           <div id="achievements"></div>
@@ -714,221 +543,215 @@ select.field{cursor:pointer;appearance:none;background:var(--surface);background
     <div class="tab-page" id="page-settings">
       <div style="padding:14px 20px 0;flex-shrink:0"><div style="font-family:'Sora',sans-serif;font-size:18px;font-weight:800;color:var(--txt)">Settings</div></div>
       <div class="scroller" style="padding:0">
-        <div class="settings-section">
-          <div class="settings-group-title">Appearance</div>
+        <div class="settings-wrap">
+          <div class="sg-title">Appearance</div>
           <div class="setting-row"><span class="setting-lbl">Dark mode</span><button class="toggle" id="dark-toggle" onclick="toggleDark()"></button></div>
-        </div>
-        <div class="settings-section">
-          <div class="settings-group-title">Notifications</div>
+          <div class="sg-title">Notifications</div>
           <div class="setting-row"><span class="setting-lbl">Execution reminders</span><button class="toggle on" onclick="this.classList.toggle('on')"></button></div>
           <div class="setting-row"><span class="setting-lbl">Circle activity</span><button class="toggle on" onclick="this.classList.toggle('on')"></button></div>
-          <div class="setting-row"><span class="setting-lbl">Deep Work alerts</span><button class="toggle on" onclick="this.classList.toggle('on')"></button></div>
-          <div class="setting-row"><span class="setting-lbl">Email (admin only)</span><button class="toggle" onclick="this.classList.toggle('on')"></button></div>
-        </div>
-        <div class="settings-section">
-          <div class="settings-group-title">Account</div>
+          <div class="setting-row"><span class="setting-lbl">Email notifications</span><button class="toggle" onclick="this.classList.toggle('on')"></button></div>
+          <div class="sg-title">Account</div>
           <div class="setting-row" style="cursor:pointer" onclick="openModal('modal-edit-profile')"><span class="setting-lbl">Edit profile</span><span class="setting-val">→</span></div>
           <div class="setting-row" style="cursor:pointer" onclick="openModal('modal-email')"><span class="setting-lbl">Change email</span><span class="setting-val" id="settings-email">—</span></div>
-          <div class="setting-row"><span class="setting-lbl">Timezone</span><span class="setting-val" id="settings-tz">Detecting…</span></div>
-          <div class="setting-row"><span class="setting-lbl">Version</span><span class="setting-val">3.0.0</span></div>
-        </div>
-        <div class="settings-section">
+          <div class="setting-row"><span class="setting-lbl">Timezone</span><span class="setting-val" id="settings-tz">—</span></div>
+          <div class="sg-title">App Admin</div>
+          <div class="setting-row">
+            <span class="setting-lbl">🔧 Maintenance mode</span>
+            <button class="toggle" id="maintenance-toggle" onclick="toggleMaintenance()"></button>
+          </div>
+          <div style="font-size:12px;color:var(--txt4);padding:4px 0 12px;line-height:1.5">When on, all users see a maintenance screen. You can still access the app.</div>
+          <div class="sg-title">Version</div>
+          <div class="setting-row"><span class="setting-lbl">App version</span><span class="setting-val">1.0.0</span></div>
           <div class="setting-row" style="cursor:pointer;padding:16px 0" onclick="signOut()"><span class="setting-lbl" style="color:var(--red)">Sign out</span></div>
         </div>
       </div>
     </div>
 
-  </div><!-- end tab-wrap -->
+  </div>
 
-  <!-- BOTTOM NAV — always last child = always at bottom -->
+  <!-- BOTTOM NAV -->
   <nav class="bnav">
-    <button class="bnav-btn active" id="bnav-home" onclick="switchTab('home')">
+    <button class="nb on" id="nb-home" onclick="switchTab('home')">
       <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-      <span class="bnav-lbl">Home</span>
+      <span class="nb-lbl">Home</span>
     </button>
-    <button class="bnav-btn" id="bnav-circles" onclick="switchTab('circles')">
+    <button class="nb" id="nb-circles" onclick="switchTab('circles')">
       <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 1 0-16 0"/></svg>
-      <span class="bnav-lbl">Circles</span>
+      <span class="nb-lbl">Circles</span>
     </button>
-    <button class="bnav-btn" id="bnav-tasks" onclick="switchTab('tasks')">
+    <button class="nb" id="nb-tasks" onclick="switchTab('tasks')">
       <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-      <span class="bnav-lbl">Tasks</span>
+      <span class="nb-lbl">Tasks</span>
     </button>
-    <button class="bnav-btn" id="bnav-profile" onclick="switchTab('profile')">
+    <button class="nb" id="nb-profile" onclick="switchTab('profile')">
       <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-      <span class="bnav-lbl">Profile</span>
+      <span class="nb-lbl">Profile</span>
     </button>
-    <button class="bnav-btn" id="bnav-settings" onclick="switchTab('settings')">
+    <button class="nb" id="nb-settings" onclick="switchTab('settings')">
       <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-      <span class="bnav-lbl">Settings</span>
+      <span class="nb-lbl">Settings</span>
     </button>
   </nav>
-</div><!-- end main -->
+</div>
 
-<!-- ══════════ MODALS ══════════ -->
-
+<!-- MODALS -->
 <!-- CREATE TASK -->
 <div class="overlay" id="modal-task">
-  <div class="modal-sheet">
+  <div class="modal">
     <div class="mhandle"></div>
     <div class="modal-title">Schedule Task</div>
-    <div class="form-group"><label class="form-label">Task title *</label><input class="field" id="t-title" type="text" placeholder="What will you execute?"/></div>
-    <div class="form-group"><label class="form-label">Description</label><textarea class="field" id="t-desc" rows="2" placeholder="Optional details…"></textarea></div>
-    <div class="form-row">
-      <div class="form-group"><label class="form-label">Date *</label><input class="field" id="t-date" type="date"/></div>
-      <div class="form-group"><label class="form-label">Time *</label><input class="field" id="t-time" type="time"/></div>
+    <div class="fgroup"><label class="flabel">Task title *</label><input class="field-m" id="t-title" type="text" placeholder="What will you execute?"/></div>
+    <div class="fgroup"><label class="flabel">Description</label><textarea class="field-m" id="t-desc" rows="2" placeholder="Optional details…"></textarea></div>
+    <div class="frow">
+      <div class="fgroup"><label class="flabel">Date *</label><input class="field-m" id="t-date" type="date"/></div>
+      <div class="fgroup"><label class="flabel">Time *</label><input class="field-m" id="t-time" type="time"/></div>
     </div>
-    <div class="form-group"><label class="form-label">Priority</label>
+    <div class="fgroup"><label class="flabel">Priority</label>
       <div class="chip-row">
-        <div class="chip sel" data-grp="priority" onclick="selChip(this)">Normal</div>
-        <div class="chip" data-grp="priority" onclick="selChip(this)">High</div>
-        <div class="chip" data-grp="priority" onclick="selChip(this)">Critical</div>
+        <div class="chip on" data-g="priority" onclick="selChip(this)">Normal</div>
+        <div class="chip" data-g="priority" onclick="selChip(this)">High</div>
+        <div class="chip" data-g="priority" onclick="selChip(this)">Critical</div>
       </div>
     </div>
-    <button class="btn-main" onclick="saveTask()">Schedule Task ✓</button>
-    <button class="btn-secondary" onclick="closeModal('modal-task')">Cancel</button>
+    <button class="btn-main" id="save-task-btn" onclick="saveTask()">Schedule Task ✓</button>
+    <button class="btn-sec" onclick="closeModal('modal-task')">Cancel</button>
   </div>
 </div>
 
 <!-- CIRCLE TYPE -->
 <div class="overlay" id="modal-ctype">
-  <div class="modal-sheet">
+  <div class="modal">
     <div class="mhandle"></div>
     <div class="modal-title">Create a Circle</div>
     <div class="ctype-grid">
-      <div class="ctype-card sel" id="ct-free" onclick="pickCType('free')"><span class="ctype-icon">🆓</span><h3>Free</h3><p>Up to 10 members. Admin approves all joins.</p></div>
+      <div class="ctype-card on" id="ct-free" onclick="pickCType('free')"><span class="ctype-icon">🆓</span><h3>Free</h3><p>Up to 10 members. Admin approves joins.</p></div>
       <div class="ctype-card" id="ct-paid" onclick="pickCType('paid')"><span class="ctype-icon">💎</span><h3>Paid</h3><p>Up to 1000 members via Paystack payment.</p></div>
     </div>
     <div id="ct-paid-note" style="display:none"><div class="info-box"><p>Paid circles accept members after Paystack payment. You'll provide the payment link in the next step.</p></div></div>
     <button class="btn-main" onclick="startCCreate()">Continue →</button>
-    <button class="btn-secondary" onclick="closeModal('modal-ctype')">Cancel</button>
+    <button class="btn-sec" onclick="closeModal('modal-ctype')">Cancel</button>
   </div>
 </div>
 
 <!-- CREATE CIRCLE -->
 <div class="overlay" id="modal-ccreate">
-  <div class="modal-sheet" id="ccreate-inner">
+  <div class="modal">
     <div class="mhandle"></div>
-    <div class="step-dots"><div class="step-dot active" id="sd1"></div><div class="step-dot" id="sd2"></div><div class="step-dot" id="sd3"></div></div>
+    <div class="step-dots"><div class="step-dot on" id="sd1"></div><div class="step-dot" id="sd2"></div><div class="step-dot" id="sd3"></div></div>
     <div id="cc-s1">
       <div class="modal-title">Circle Details</div>
-      <div class="form-group"><label class="form-label">Name *</label><input class="field" id="c-name" type="text" placeholder="e.g. Morning Builders"/></div>
-      <div class="form-group"><label class="form-label">Description</label><textarea class="field" id="c-desc" rows="2" placeholder="What is this circle for?"></textarea></div>
-      <div class="form-group"><label class="form-label">Tags (comma separated)</label><input class="field" id="c-tags" type="text" placeholder="e.g. productivity, business"/></div>
+      <div class="fgroup"><label class="flabel">Name *</label><input class="field-m" id="c-name" type="text" placeholder="e.g. Morning Builders"/></div>
+      <div class="fgroup"><label class="flabel">Description</label><textarea class="field-m" id="c-desc" rows="2" placeholder="What is this circle for?"></textarea></div>
+      <div class="fgroup"><label class="flabel">Tags (comma separated)</label><input class="field-m" id="c-tags" type="text" placeholder="e.g. productivity, business"/></div>
       <div id="cc-paid-fields" style="display:none">
-        <div class="form-group"><label class="form-label">Member capacity</label>
-          <div class="chip-row"><div class="chip sel" data-grp="cap" onclick="selChip(this)">100</div><div class="chip" data-grp="cap" onclick="selChip(this)">200</div><div class="chip" data-grp="cap" onclick="selChip(this)">500</div><div class="chip" data-grp="cap" onclick="selChip(this)">1000</div></div>
+        <div class="fgroup"><label class="flabel">Member capacity</label>
+          <div class="chip-row"><div class="chip on" data-g="cap" onclick="selChip(this)">100</div><div class="chip" data-g="cap" onclick="selChip(this)">200</div><div class="chip" data-g="cap" onclick="selChip(this)">500</div><div class="chip" data-g="cap" onclick="selChip(this)">1000</div></div>
         </div>
-        <div class="form-group"><label class="form-label">Paystack payment link *</label><input class="field" id="c-paystack" type="url" placeholder="https://paystack.com/pay/…"/></div>
+        <div class="fgroup"><label class="flabel">Paystack payment link *</label><input class="field-m" id="c-paystack" type="url" placeholder="https://paystack.com/pay/…"/></div>
       </div>
       <button class="btn-main" onclick="ccGo(2)">Continue →</button>
-      <button class="btn-secondary" onclick="closeModal('modal-ccreate')">Cancel</button>
+      <button class="btn-sec" onclick="closeModal('modal-ccreate')">Cancel</button>
     </div>
     <div id="cc-s2" style="display:none">
       <div class="modal-title">Visibility</div>
       <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:20px">
-        <div class="opt-card sel" id="vis-priv" onclick="pickVis('private')" style="display:flex;align-items:center;gap:14px;text-align:left;padding:16px"><span style="font-size:24px">🔒</span><div><div style="font-size:15px;font-weight:700;color:var(--txt)">Private</div><div style="font-size:13px;color:var(--txt3);margin-top:2px">Invite-only. Not searchable.</div></div></div>
+        <div class="opt-card on" id="vis-priv" onclick="pickVis('private')" style="display:flex;align-items:center;gap:14px;text-align:left;padding:16px"><span style="font-size:24px">🔒</span><div><div style="font-size:15px;font-weight:700;color:var(--txt)">Private</div><div style="font-size:13px;color:var(--txt3);margin-top:2px">Invite-only. Not searchable.</div></div></div>
         <div class="opt-card" id="vis-pub" onclick="pickVis('public')" style="display:flex;align-items:center;gap:14px;text-align:left;padding:16px"><span style="font-size:24px">🌐</span><div><div style="font-size:15px;font-weight:700;color:var(--txt)">Public</div><div style="font-size:13px;color:var(--txt3);margin-top:2px">Visible on Discover. Anyone can request to join.</div></div></div>
       </div>
-      <button class="btn-main" onclick="ccGo(3)">Continue →</button>
-      <button class="btn-secondary" onclick="ccGo(1)">← Back</button>
+      <button class="btn-main" id="save-circle-btn" onclick="saveCircle()">Create Circle ✓</button>
+      <button class="btn-sec" onclick="ccGo(1)">← Back</button>
     </div>
     <div id="cc-s3" style="display:none">
       <div class="modal-title">Circle Created 🎉</div>
-      <div class="info-box"><p>Share the invite link below to bring members in. You are the admin.</p></div>
-      <div class="invite-box"><div class="invite-url" id="confirm-link">routyn://join/xxx</div><button class="copy-btn" onclick="copyLink('confirm-link')">Copy</button></div>
-      <div style="font-size:13px;color:var(--txt3);line-height:1.7;margin-bottom:16px">Admin: <strong style="color:var(--txt)" id="confirm-admin">You</strong> · Type: <strong style="color:var(--txt)" id="confirm-type">Free</strong> · Visibility: <strong style="color:var(--txt)" id="confirm-vis">Private</strong></div>
-      <button class="btn-main" onclick="finaliseCircle()">Open Circle →</button>
+      <div class="info-box"><p>Share the invite link below. Anyone who taps it can sign up and request to join your circle.</p></div>
+      <div class="invite-box">
+        <div class="invite-url" id="confirm-link">—</div>
+        <button class="copy-btn" onclick="copyText(G('confirm-link').textContent)">Copy</button>
+      </div>
+      <div style="font-size:13px;color:var(--txt3);line-height:1.7;margin-bottom:16px">
+        Admin: <strong style="color:var(--txt)" id="confirm-admin">You</strong> · Type: <strong style="color:var(--txt)" id="confirm-type">Free</strong> · Visibility: <strong style="color:var(--txt)" id="confirm-vis">Private</strong>
+      </div>
+      <button class="btn-main" onclick="openCreatedCircle()">Open Circle →</button>
     </div>
   </div>
 </div>
 
 <!-- EDIT PROFILE -->
 <div class="overlay" id="modal-edit-profile">
-  <div class="modal-sheet">
+  <div class="modal">
     <div class="mhandle"></div>
     <div class="modal-title">Edit Profile</div>
-    <div class="form-group"><label class="form-label">Full name</label><input class="field" id="ep-name" type="text"/></div>
-    <div class="form-group"><label class="form-label">Username</label><input class="field" id="ep-username" type="text"/></div>
-    <div class="form-group"><label class="form-label">Bio</label><textarea class="field" id="ep-bio" rows="3" placeholder="Tell people about you…"></textarea></div>
-    <div class="form-group"><label class="form-label">Profile photo</label>
-      <div style="display:flex;align-items:center;gap:12px">
-        <div style="width:52px;height:52px;border-radius:16px;background:var(--p);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;color:#fff;font-family:'Sora',sans-serif" id="ep-ava-prev">?</div>
-        <button class="btn-secondary" style="width:auto;padding:10px 18px;margin:0" onclick="G('ep-photo').click()">Upload photo</button>
-        <input type="file" id="ep-photo" accept="image/*" style="display:none" onchange="handlePhoto(this)"/>
-      </div>
-    </div>
-    <button class="btn-main" onclick="saveProfile()">Save Changes</button>
-    <button class="btn-secondary" onclick="closeModal('modal-edit-profile')">Cancel</button>
+    <div class="fgroup"><label class="flabel">Full name</label><input class="field-m" id="ep-name" type="text"/></div>
+    <div class="fgroup"><label class="flabel">Username</label><input class="field-m" id="ep-username" type="text"/></div>
+    <div class="fgroup"><label class="flabel">Bio</label><textarea class="field-m" id="ep-bio" rows="3" placeholder="Tell people about you…"></textarea></div>
+    <button class="btn-main" id="save-profile-btn" onclick="saveProfile()">Save Changes</button>
+    <button class="btn-sec" onclick="closeModal('modal-edit-profile')">Cancel</button>
   </div>
 </div>
 
 <!-- CHANGE EMAIL -->
 <div class="overlay" id="modal-email">
-  <div class="modal-sheet">
+  <div class="modal">
     <div class="mhandle"></div>
     <div class="modal-title">Change Email</div>
-    <div class="form-group"><label class="form-label">New email *</label><input class="field" id="new-email1" type="email" placeholder="your@email.com"/></div>
-    <div class="form-group"><label class="form-label">Confirm email *</label><input class="field" id="new-email2" type="email" placeholder="Confirm email"/></div>
+    <div class="fgroup"><label class="flabel">New email *</label><input class="field-m" id="new-email1" type="email" placeholder="your@email.com"/></div>
     <button class="btn-main" onclick="saveEmail()">Update Email</button>
-    <button class="btn-secondary" onclick="closeModal('modal-email')">Cancel</button>
+    <button class="btn-sec" onclick="closeModal('modal-email')">Cancel</button>
   </div>
 </div>
 
-<!-- JOIN CIRCLE -->
+<!-- JOIN CIRCLE MODAL -->
 <div class="overlay" id="modal-join">
-  <div class="modal-sheet">
+  <div class="modal">
     <div class="mhandle"></div>
-    <div class="modal-title" id="join-title">Join Circle</div>
-    <div id="join-free">
-      <div class="qual-note"><p>This circle requires a short application. The admin will review your request.</p></div>
-      <div class="form-group"><label class="form-label">Your name *</label><input class="field" id="j-name" type="text" placeholder="Full name"/></div>
-      <div class="form-group"><label class="form-label">Why do you want to join? *</label><textarea class="field" id="j-reason" rows="4" placeholder="Tell the admin about yourself…"></textarea></div>
-      <button class="btn-main" onclick="submitJoin()">Submit Application</button>
+    <div class="modal-title" id="join-modal-title">Join Circle</div>
+    <div id="join-free-section">
+      <div class="info-box"><p>This circle requires a short application. The admin will review and approve your request.</p></div>
+      <div class="fgroup"><label class="flabel">Why do you want to join? *</label><textarea class="field-m" id="j-reason" rows="4" placeholder="Tell the admin about yourself and why you want to join…"></textarea></div>
+      <button class="btn-main" id="submit-join-btn" onclick="submitJoinRequest()">Submit Application</button>
     </div>
-    <div id="join-paid" style="display:none">
-      <div class="warn-box"><p>This is a paid circle. Complete payment to join automatically.</p></div>
+    <div id="join-paid-section" style="display:none">
+      <div class="warn-box"><p>This is a paid circle. Complete payment via Paystack to join automatically.</p></div>
       <button class="btn-main" onclick="simulatePay()">Pay &amp; Join via Paystack →</button>
     </div>
-    <button class="btn-secondary" onclick="closeModal('modal-join')">Cancel</button>
+    <button class="btn-sec" onclick="closeModal('modal-join')">Cancel</button>
   </div>
 </div>
 
-<!-- RATE -->
+<!-- RATE CIRCLE -->
 <div class="overlay" id="modal-rate">
-  <div class="modal-sheet" style="text-align:center">
+  <div class="modal" style="text-align:center">
     <div class="mhandle"></div>
     <div class="modal-title">Rate this Circle</div>
     <div style="font-size:14px;color:var(--txt3)">How's your experience been?</div>
     <div class="stars" id="star-row">
       <span class="star" onclick="tapStar(1)">★</span><span class="star" onclick="tapStar(2)">★</span><span class="star" onclick="tapStar(3)">★</span><span class="star" onclick="tapStar(4)">★</span><span class="star" onclick="tapStar(5)">★</span>
     </div>
-    <button class="btn-main" onclick="submitRate()">Submit</button>
-    <button class="btn-secondary" onclick="closeModal('modal-rate')">Cancel</button>
+    <button class="btn-main" onclick="submitRate()">Submit Rating</button>
+    <button class="btn-sec" onclick="closeModal('modal-rate')">Cancel</button>
   </div>
 </div>
 
 <!-- ADMIN PANEL -->
 <div class="overlay" id="modal-admin">
-  <div class="modal-sheet">
+  <div class="modal">
     <div class="mhandle"></div>
     <div class="modal-title">⚙️ Admin Settings</div>
-    <div class="form-group"><label class="form-label">Circle name</label><input class="field" id="ap-name" type="text"/></div>
-    <div class="form-group"><label class="form-label">Description</label><textarea class="field" id="ap-desc" rows="2"></textarea></div>
-    <div id="ap-pay-row" style="display:none"><div class="form-group"><label class="form-label">Paystack link</label><input class="field" id="ap-pay" type="url"/></div></div>
-    <div class="form-group" style="display:flex;align-items:center;justify-content:space-between">
-      <label class="form-label" style="margin:0">Lock chat</label>
-      <button class="toggle" id="chat-lock-toggle" onclick="toggleChatLock()"></button>
+    <div class="fgroup"><label class="flabel">Circle name</label><input class="field-m" id="ap-name" type="text"/></div>
+    <div class="fgroup"><label class="flabel">Description</label><textarea class="field-m" id="ap-desc" rows="2"></textarea></div>
+    <div id="ap-pay-row" style="display:none"><div class="fgroup"><label class="flabel">Paystack link</label><input class="field-m" id="ap-pay" type="url"/></div></div>
+    <div class="fgroup" style="display:flex;align-items:center;justify-content:space-between">
+      <label class="flabel" style="margin:0">Lock chat</label>
+      <button class="toggle" id="chat-lock-toggle" onclick="this.classList.toggle('on')"></button>
     </div>
     <button class="btn-main" onclick="saveAdminPanel()">Save Changes</button>
-    <button class="btn-secondary" style="color:var(--orange);border-color:var(--orange)" onclick="pauseCircle()">⏸ Pause Circle</button>
+    <button class="btn-sec" style="color:var(--orange);border-color:var(--orange)" onclick="pauseCircle()">⏸ Pause Circle</button>
     <button class="btn-danger" onclick="deleteCircle()">🗑 Delete Circle</button>
-    <button class="btn-secondary" onclick="closeModal('modal-admin')">Cancel</button>
+    <button class="btn-sec" onclick="closeModal('modal-admin')">Cancel</button>
   </div>
 </div>
 
-<!-- ══════════ PANELS ══════════ -->
-
+<!-- PANELS -->
 <!-- NOTIFICATIONS -->
 <div class="panel" id="panel-notif">
   <div class="panel-hdr">
@@ -936,7 +759,7 @@ select.field{cursor:pointer;appearance:none;background:var(--surface);background
     <div class="panel-title">Notifications</div>
   </div>
   <div class="panel-scroll" id="notif-list" style="padding:0">
-    <div class="empty" id="notif-empty"><div class="empty-icon">🔔</div><div class="empty-title">All caught up</div><div class="empty-sub">Your notifications will appear here.</div></div>
+    <div class="empty" id="notif-empty"><div class="empty-ico">🔔</div><div class="empty-title">All caught up</div><div class="empty-sub">Your notifications will appear here.</div></div>
   </div>
 </div>
 
@@ -953,36 +776,37 @@ select.field{cursor:pointer;appearance:none;background:var(--surface);background
     </div>
   </div>
   <div class="cd-tabs">
-    <button class="cd-tab active" id="cdt-chat" onclick="switchCDTab('chat')">Chat</button>
+    <button class="cd-tab on" id="cdt-chat" onclick="switchCDTab('chat')">Chat</button>
     <button class="cd-tab" id="cdt-members" onclick="switchCDTab('members')">Members</button>
     <button class="cd-tab" id="cdt-info" onclick="switchCDTab('info')">Info</button>
   </div>
-  <!-- Chat tab -->
+  <!-- Chat -->
   <div id="cdtc-chat" style="display:flex;flex-direction:column;flex:1;overflow:hidden">
     <div class="chat-area" id="chat-msgs"></div>
-    <div id="chat-locked-bar" class="chat-locked-bar" style="display:none">🔒 Chat locked by admin</div>
+    <div id="chat-locked-bar" class="chat-locked-bar" style="display:none">🔒 Chat is locked by admin</div>
     <div class="chat-bar" id="chat-bar">
       <label class="chat-action" for="img-input" style="cursor:pointer"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></label>
       <input type="file" id="img-input" accept="image/*" style="display:none" onchange="sendImage(this)"/>
-      <button class="chat-action" id="mic-btn" onclick="toggleMic()"><svg viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg></button>
       <input class="chat-input" id="chat-input" type="text" placeholder="Message the circle…" onkeydown="if(event.key==='Enter')sendMsg()"/>
       <button class="chat-send" onclick="sendMsg()"><svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></button>
     </div>
   </div>
-  <!-- Members tab -->
-  <div id="cdtc-members" style="display:none;flex:1;overflow-y:auto;flex-direction:column">
+  <!-- Members -->
+  <div id="cdtc-members" style="display:none;flex:1;overflow-y:auto">
     <div id="cd-members-list"></div>
-    <div style="padding:14px 16px"><button onclick="openModal('modal-rate')" style="width:100%;padding:12px;background:var(--p-lo);border:1.5px solid var(--p);border-radius:var(--rs);color:var(--p);font-family:'DM Sans',sans-serif;font-size:14px;font-weight:700;cursor:pointer">⭐ Rate this circle</button></div>
+    <div style="padding:14px 16px"><button onclick="openModal('modal-rate')" style="width:100%;padding:12px;background:var(--plo);border:1.5px solid var(--p);border-radius:var(--rs);color:var(--p);font-family:'DM Sans',sans-serif;font-size:14px;font-weight:700;cursor:pointer">⭐ Rate this circle</button></div>
   </div>
-  <!-- Info tab -->
+  <!-- Info -->
   <div id="cdtc-info" style="display:none;padding:16px;overflow-y:auto;flex:1">
     <div id="cd-info-body"></div>
-    <div style="margin-top:14px"><div class="invite-box"><div class="invite-url" id="cd-invite-link">—</div><button class="copy-btn" onclick="copyLink('cd-invite-link')">Copy</button></div></div>
+    <div style="margin-top:14px">
+      <div class="invite-box"><div class="invite-url" id="cd-invite-link">—</div><button class="copy-btn" onclick="copyText(G('cd-invite-link').textContent)">Copy</button></div>
+    </div>
     <button class="btn-danger" style="margin-top:8px" onclick="leaveCircle()">Leave Circle</button>
   </div>
 </div>
 
-<!-- ══════ EXECUTION SCREEN ══════ -->
+<!-- EXEC SCREEN -->
 <div id="exec-screen">
   <button class="exec-close" onclick="closeExec()">✕</button>
   <div class="exec-lbl">⚡ Execution Mode</div>
@@ -1010,394 +834,904 @@ select.field{cursor:pointer;appearance:none;background:var(--surface);background
 <div id="toast"></div>
 
 <script>
-// ═══════════════════════════
-// STATE
-// ═══════════════════════════
-const KEY='routyn_v4';
-let S={user:{name:'',username:'',email:'',bio:'',initials:'?',tz:'',photo:''},tasks:[],circles:[],notifs:[],streak:0,done:0,dark:false,messages:{}};
-let activeC=null,cType='free',cVis='private',starRating=0,execTask=null,execIv=null,recording=false,chatLocked=false,currentTTab='today',pendingCircle={};
+// ═══════════════════════════════════════════
+// SUPABASE INIT
+// ═══════════════════════════════════════════
+const { createClient } = supabase;
+const sb = createClient(
+  'https://cwalpaplznlolkyaaaji.supabase.co',
+  'sb_publishable_5ySBCjDakPDXlmLBynuh7A_LCZBb6R9'
+);
 
-function load(){try{const d=localStorage.getItem(KEY);if(d){const p=JSON.parse(d);S={...S,...p};}}catch(e){}}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
-const G=id=>document.getElementById(id);
-load();
+// ═══════════════════════════════════════════
+// GLOBAL STATE
+// ═══════════════════════════════════════════
+let currentUser = null;
+let currentProfile = null;
+let activeCircle = null;
+let circleType = 'free';
+let circleVis = 'private';
+let createdCircleId = null;
+let starRating = 0;
+let execTask = null;
+let execIv = null;
+let currentTTab = 'today';
+let allTasks = [];
+let allCircles = [];
+let pendingJoinCircleId = null;
+let joinLandingCircle = null;
+let msgSubscription = null;
+let darkMode = localStorage.getItem('routyn_dark') === 'true';
+let maintenanceBypass = false;
 
-// ═══════════════════════════
+const G = id => document.getElementById(id);
+
+// ═══════════════════════════════════════════
 // BOOT
-// ═══════════════════════════
-(function boot(){
-  if(S.dark){document.documentElement.setAttribute('data-theme','dark');G('dark-toggle')?.classList.add('on');}
-  try{const tz=Intl.DateTimeFormat().resolvedOptions().timeZone;S.user.tz=tz;save();}catch(e){}
-  if(S.user.name){showMain();}else{G('splash').classList.add('active');}
-})();
+// ═══════════════════════════════════════════
+async function boot() {
+  if (darkMode) {
+    document.documentElement.setAttribute('data-theme', 'dark');
+    G('dark-toggle')?.classList.add('on');
+  }
 
-// ═══════════════════════════
-// ONBOARDING
-// ═══════════════════════════
-let obStep=1;
-function goOnboard(){G('splash').classList.remove('active');G('onboard').classList.add('active');}
-function selOpt(el){const p=el.closest('.opt-grid,.ob-step>div');if(p)p.querySelectorAll('.opt-card').forEach(c=>c.classList.remove('sel'));el.classList.add('sel');}
-function obNext(){
-  if(obStep===1){
-    const n=G('ob-name').value.trim()||'Friend';
-    S.user={...S.user,name:n,username:G('ob-username').value.trim().replace('@','')||n.toLowerCase().replace(/\s+/g,''),email:G('ob-email').value.trim(),initials:n[0].toUpperCase()};
-    moveDots(2);obStep=2;
-  }else if(obStep===2){moveDots(3);G('ob-next').textContent='Start executing →';obStep=3;}
-  else{save();G('onboard').classList.remove('active');showMain();}
-}
-function moveDots(n){
-  [1,2,3].forEach(i=>{const d=G('od'+i);d.classList.toggle('active',i===n);d.style.width=i===n?'22px':'6px';});
-  ['ob1','ob2','ob3'].forEach((id,i)=>{const el=G(id);if(el){el.classList.toggle('active',i+1===n);}});
-}
+  // Check for invite link param
+  const params = new URLSearchParams(window.location.search);
+  const joinId = params.get('join');
 
-// ═══════════════════════════
-// MAIN
-// ═══════════════════════════
-function showMain(){
-  G('splash')?.classList.remove('active');
-  G('onboard')?.classList.remove('active');
-  G('main').classList.add('active');
-  setGreeting();renderAll();
-}
-function setGreeting(){
-  const h=new Date().getHours();
-  G('hdr-greet').textContent=h<12?'Good morning 👋':h<17?'Good afternoon ☀️':'Good evening 🌙';
-  G('hdr-name').textContent=S.user.name||'Welcome';
-  G('hdr-ava').textContent=S.user.initials||'?';
-}
-function renderAll(){setGreeting();renderHome();renderTasks();renderCircles();renderProfile();updateNotifDot();}
+  // Check maintenance mode
+  try {
+    const { data } = await sb.from('app_config').select('value').eq('key', 'maintenance_mode').single();
+    if (data?.value === 'true' && !maintenanceBypass) {
+      hideLoader();
+      showScreen('maintenance');
+      return;
+    }
+  } catch(e) {}
 
-// ═══════════════════════════
-// TAB SWITCHING
-// ═══════════════════════════
-function switchTab(tab){
-  document.querySelectorAll('.tab-page').forEach(p=>p.classList.remove('active'));
-  document.querySelectorAll('.bnav-btn').forEach(b=>b.classList.remove('active'));
-  G('page-'+tab)?.classList.add('active');
-  G('bnav-'+tab)?.classList.add('active');
-  if(tab==='profile')renderProfile();
-  if(tab==='circles')renderCircles();
+  // Check auth
+  const { data: { session } } = await sb.auth.getSession();
+
+  if (joinId && !session) {
+    // Show join landing for non-users
+    await loadJoinLanding(joinId);
+    hideLoader();
+    return;
+  }
+
+  if (joinId && session) {
+    // Logged in user following invite link
+    pendingJoinCircleId = joinId;
+  }
+
+  if (session) {
+    currentUser = session.user;
+    await loadProfile();
+    hideLoader();
+    showMain();
+    if (pendingJoinCircleId) {
+      await openJoinFromLink(pendingJoinCircleId);
+      pendingJoinCircleId = null;
+      // Clean URL
+      window.history.replaceState({}, '', window.location.pathname);
+    }
+  } else {
+    hideLoader();
+    showScreen('auth');
+  }
 }
 
-// ═══════════════════════════
+function hideLoader() { G('loader').classList.add('hide'); }
+function showScreen(id) {
+  ['splash','auth','maintenance','join-landing'].forEach(s => {
+    const el = G(s);
+    if (el) el.classList.remove('on');
+  });
+  G('main').classList.remove('on');
+  const target = G(id);
+  if (target) target.classList.add('on');
+}
+
+// ═══════════════════════════════════════════
+// AUTH
+// ═══════════════════════════════════════════
+function switchAuthTab(tab) {
+  G('at-login').classList.toggle('on', tab === 'login');
+  G('at-signup').classList.toggle('on', tab === 'signup');
+  G('login-form').style.display = tab === 'login' ? 'block' : 'none';
+  G('signup-form').style.display = tab === 'signup' ? 'block' : 'none';
+  G('auth-err').style.display = 'none';
+}
+
+function showAuthErr(msg) {
+  const el = G('auth-err');
+  el.textContent = msg;
+  el.style.display = 'block';
+}
+
+async function doLogin() {
+  const email = G('login-email').value.trim();
+  const pass = G('login-pass').value;
+  if (!email || !pass) { showAuthErr('Please enter your email and password.'); return; }
+  const btn = G('login-btn');
+  btn.innerHTML = '<div class="loader"></div>';
+  btn.disabled = true;
+  const { data, error } = await sb.auth.signInWithPassword({ email, password: pass });
+  if (error) { showAuthErr(error.message); btn.innerHTML = 'Sign in'; btn.disabled = false; return; }
+  currentUser = data.user;
+  await loadProfile();
+  showMain();
+}
+
+async function doSignup() {
+  const name = G('su-name').value.trim();
+  const username = G('su-username').value.trim().replace(/\s/g, '');
+  const email = G('su-email').value.trim();
+  const pass = G('su-pass').value;
+  if (!name || !email || !pass) { showAuthErr('Please fill in all required fields.'); return; }
+  if (pass.length < 6) { showAuthErr('Password must be at least 6 characters.'); return; }
+  const btn = G('su-signup-btn') || G('signup-btn');
+  btn.innerHTML = '<div class="loader"></div>';
+  btn.disabled = true;
+  const { data, error } = await sb.auth.signUp({
+    email, password: pass,
+    options: { data: { full_name: name, username: username || name.toLowerCase().replace(/\s/g, '') } }
+  });
+  if (error) { showAuthErr(error.message); btn.innerHTML = 'Create account'; btn.disabled = false; return; }
+  currentUser = data.user;
+  // Profile created by trigger; load it
+  await new Promise(r => setTimeout(r, 1000));
+  await loadProfile();
+  // If followed invite link before signing up
+  if (pendingJoinCircleId) {
+    await openJoinFromLink(pendingJoinCircleId);
+    pendingJoinCircleId = null;
+    window.history.replaceState({}, '', window.location.pathname);
+  }
+  showMain();
+}
+
+async function signOut() {
+  if (!confirm('Sign out of Routyn?')) return;
+  await sb.auth.signOut();
+  currentUser = null; currentProfile = null;
+  showScreen('auth');
+}
+
+// ═══════════════════════════════════════════
+// PROFILE
+// ═══════════════════════════════════════════
+async function loadProfile() {
+  if (!currentUser) return;
+  const { data } = await sb.from('profiles').select('*').eq('id', currentUser.id).single();
+  if (data) {
+    currentProfile = data;
+  } else {
+    // Create profile if trigger didn't fire
+    const meta = currentUser.user_metadata || {};
+    const { data: np } = await sb.from('profiles').insert({
+      id: currentUser.id,
+      full_name: meta.full_name || 'User',
+      username: meta.username || 'user'
+    }).select().single();
+    currentProfile = np;
+  }
+  detectTZ();
+}
+
+function detectTZ() {
+  try {
+    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    if (currentProfile && !currentProfile.timezone) {
+      sb.from('profiles').update({ timezone: tz }).eq('id', currentUser.id);
+      currentProfile.timezone = tz;
+    }
+    G('pf-tz').textContent = '📍 ' + (currentProfile?.timezone || tz);
+    G('settings-tz').textContent = currentProfile?.timezone || tz;
+  } catch(e) {}
+}
+
+function renderProfile() {
+  if (!currentProfile) return;
+  const p = currentProfile;
+  const pf = G('pf-ava');
+  pf.childNodes[0].textContent = (p.full_name || 'U')[0].toUpperCase();
+  G('pf-name').textContent = p.full_name || '—';
+  G('pf-uname').textContent = '@' + (p.username || '—');
+  G('pf-bio').textContent = p.bio || 'Tap edit to add your bio.';
+  G('pf-tz').textContent = '📍 ' + (p.timezone || 'Unknown');
+  G('pf-streak').textContent = p.streak_count || 0;
+  G('pf-done').textContent = p.sessions_completed || 0;
+  const rate = allTasks.length ? Math.round(((p.sessions_completed || 0) / allTasks.length) * 100) : 0;
+  G('pf-rate').textContent = rate + '%';
+  G('settings-email').textContent = currentUser?.email || '—';
+  G('hdr-ava').textContent = (p.full_name || 'U')[0].toUpperCase();
+  renderChart();
+  renderAchievements();
+}
+
+async function saveProfile() {
+  const name = G('ep-name').value.trim();
+  const username = G('ep-username').value.trim().replace('@', '');
+  const bio = G('ep-bio').value.trim();
+  const btn = G('save-profile-btn');
+  btn.innerHTML = '<div class="loader"></div>'; btn.disabled = true;
+  const { error } = await sb.from('profiles').update({ full_name: name, username, bio }).eq('id', currentUser.id);
+  btn.innerHTML = 'Save Changes'; btn.disabled = false;
+  if (error) { toast('Error: ' + error.message); return; }
+  currentProfile = { ...currentProfile, full_name: name, username, bio };
+  closeModal('modal-edit-profile');
+  renderProfile();
+  setGreeting();
+  toast('Profile updated!');
+}
+
+async function saveEmail() {
+  const email = G('new-email1').value.trim();
+  if (!email) { toast('Please enter an email.'); return; }
+  const { error } = await sb.auth.updateUser({ email });
+  if (error) { toast('Error: ' + error.message); return; }
+  closeModal('modal-email');
+  toast('Email updated! Check your inbox to confirm.');
+}
+
+// ═══════════════════════════════════════════
+// MAIN APP
+// ═══════════════════════════════════════════
+async function showMain() {
+  G('main').classList.add('on');
+  ['auth','maintenance','join-landing'].forEach(s => G(s)?.classList.remove('on'));
+  setGreeting();
+  await Promise.all([loadTasks(), loadCircles()]);
+  renderHome();
+  renderProfile();
+}
+
+function setGreeting() {
+  const h = new Date().getHours();
+  G('hdr-greet').textContent = h < 12 ? 'Good morning 👋' : h < 17 ? 'Good afternoon ☀️' : 'Good evening 🌙';
+  G('hdr-name').textContent = currentProfile?.full_name || 'Welcome';
+}
+
+function switchTab(tab) {
+  document.querySelectorAll('.tab-page').forEach(p => p.classList.remove('on'));
+  document.querySelectorAll('.nb').forEach(b => b.classList.remove('on'));
+  G('page-' + tab)?.classList.add('on');
+  G('nb-' + tab)?.classList.add('on');
+  if (tab === 'profile') renderProfile();
+  if (tab === 'circles') renderCircles();
+}
+
+// ═══════════════════════════════════════════
 // HOME
-// ═══════════════════════════
-function renderHome(){
-  const today=todayStr();
-  const hasData=S.tasks.length>0||S.circles.length>0;
-  G('home-empty').style.display=hasData?'none':'block';
-  G('home-content').style.display=hasData?'block':'none';
-  if(!hasData)return;
-  G('home-streak').style.display=S.tasks.length?'block':'none';
-  G('sc-num').textContent=S.streak;
-  const rate=S.tasks.length?Math.round((S.done/S.tasks.length)*100):0;
-  G('sc-pct').textContent=rate+'%';
-  const todayT=S.tasks.filter(t=>t.date===today);
-  G('home-tasks-sec').style.display=todayT.length?'block':'none';
-  const colors=['tc-p','tc-b','tc-g','tc-o'];
-  G('home-task-list').innerHTML=todayT.map((t,i)=>taskHTML(t,colors[i%4])).join('');
-  G('home-circles-sec').style.display=S.circles.length?'block':'none';
-  const ca=['ca1','ca2','ca3','ca4'];
-  G('home-circles-list').innerHTML=S.circles.slice(0,3).map((c,i)=>`<div class="circle-card" onclick="openCircleDetail('${c.id}')"><div class="cir-ava ${ca[i%4]}">${c.name.substring(0,2).toUpperCase()}</div><div class="cir-info"><div class="cir-name">${c.name}</div><div class="cir-meta"><span>${c.members} member${c.members>1?'s':''}</span><span class="tag ${c.type==='paid'?'tag-o':'tag-p'}">${c.type}</span></div></div></div>`).join('');
+// ═══════════════════════════════════════════
+function renderHome() {
+  const today = todayStr();
+  const todayTasks = allTasks.filter(t => t.scheduled_date === today);
+  const hasData = allTasks.length > 0 || allCircles.length > 0;
+  G('home-empty').style.display = hasData ? 'none' : 'block';
+  G('home-content').style.display = hasData ? 'block' : 'none';
+  if (!hasData) return;
+  const done = currentProfile?.sessions_completed || 0;
+  const streak = currentProfile?.streak_count || 0;
+  G('home-streak').style.display = allTasks.length ? 'block' : 'none';
+  G('sc-num').textContent = streak;
+  const rate = allTasks.length ? Math.round((done / allTasks.length) * 100) : 0;
+  G('sc-pct').textContent = rate + '%';
+  G('home-tasks-sec').style.display = todayTasks.length ? 'block' : 'none';
+  const colors = ['tc-p', 'tc-b', 'tc-g', 'tc-o'];
+  G('home-task-list').innerHTML = todayTasks.map((t, i) => taskHTML(t, colors[i % 4])).join('');
+  G('home-circles-sec').style.display = allCircles.length ? 'block' : 'none';
+  const ca = ['ca1', 'ca2', 'ca3', 'ca4'];
+  G('home-circles-list').innerHTML = allCircles.slice(0, 3).map((c, i) => `
+    <div class="circle-card" onclick="openCircleDetail('${c.id}')">
+      <div class="cir-ava ${ca[i % 4]}">${c.name.substring(0, 2).toUpperCase()}</div>
+      <div style="flex:1">
+        <div class="cir-name">${c.name}</div>
+        <div class="cir-meta">
+          <span class="tag ${c.type === 'paid' ? 'tag-o' : 'tag-p'}">${c.type}</span>
+          <span class="tag ${c.visibility === 'public' ? 'tag-g' : 'tag-b'}">${c.visibility}</span>
+        </div>
+      </div>
+    </div>`).join('');
 }
 
-// ═══════════════════════════
+// ═══════════════════════════════════════════
 // TASKS
-// ═══════════════════════════
-function switchTTab(t){
-  currentTTab=t;
-  ['today','upcoming','done'].forEach(x=>{G('ttab-'+x).classList.toggle('active',x===t);});
+// ═══════════════════════════════════════════
+async function loadTasks() {
+  if (!currentUser) return;
+  const { data } = await sb.from('tasks').select('*').eq('user_id', currentUser.id).order('scheduled_date').order('scheduled_time');
+  allTasks = data || [];
   renderTasks();
 }
-function renderTasks(){
-  const today=todayStr();
-  let tasks=currentTTab==='today'?S.tasks.filter(t=>t.date===today):currentTTab==='upcoming'?S.tasks.filter(t=>t.date>today):S.tasks.filter(t=>t.status==='completed');
-  G('task-empty').style.display=!tasks.length?'block':'none';
-  const colors=['tc-p','tc-b','tc-g','tc-o'];
-  G('task-list').innerHTML=tasks.map((t,i)=>taskHTML(t,colors[i%colors.length])).join('');
-}
-function taskHTML(t,col){
-  const done=t.status==='completed';
-  return`<div class="task-card ${done?'tc-done':col}" onclick="openExec('${t.id}')">
-    <div class="tc-row"><div class="tc-title" style="${done?'text-decoration:line-through;opacity:.5':''}">${t.title}</div>
-    <div style="display:flex;gap:6px">${!done?`<button class="tc-check" onclick="event.stopPropagation();completeTask('${t.id}')">✓</button>`:''}
-    <span class="tc-pill ${done?'tp-done':'tp-white'}">${done?'Done ✓':'Pending'}</span></div></div>
-    <div class="tc-meta"><span>🕐 ${fmtT(t.time)}</span>${t.priority!=='Normal'?`<span>· ${t.priority}</span>`:''}</div>
-  </div>`;
-}
-function openTaskModal(){
-  const now=new Date();
-  G('t-date').value=todayStr();
-  G('t-time').value=`${pad(now.getHours())}:${pad(Math.round(now.getMinutes()/15)*15%60||0)}`;
-  G('t-title').value='';G('t-desc').value='';
-  document.querySelectorAll('[data-grp="priority"]').forEach((c,i)=>c.classList.toggle('sel',i===0));
-  openModal('modal-task');
-}
-function saveTask(){
-  const title=G('t-title').value.trim();if(!title){toast('Please enter a task title.');return;}
-  const task={id:'t'+Date.now(),title,desc:G('t-desc').value.trim(),date:G('t-date').value||todayStr(),time:G('t-time').value||'09:00',priority:document.querySelector('[data-grp="priority"].sel')?.textContent||'Normal',status:'pending',createdAt:Date.now()};
-  S.tasks.push(task);addNotif('📅','Task scheduled',`"${title}" set for ${fmtT(task.time)}`);save();closeModal('modal-task');renderAll();toast('Task scheduled!');
-}
-function completeTask(id){
-  const t=S.tasks.find(x=>x.id===id);if(!t||t.status==='completed')return;
-  t.status='completed';S.done++;S.streak++;save();renderAll();toast('Done! 🔥 Streak: '+S.streak);
+
+function switchTTab(t) {
+  currentTTab = t;
+  ['today', 'upcoming', 'done'].forEach(x => G('ttab-' + x).classList.toggle('on', x === t));
+  renderTasks();
 }
 
-// ═══════════════════════════
+function renderTasks() {
+  const today = todayStr();
+  let tasks = currentTTab === 'today' ? allTasks.filter(t => t.scheduled_date === today)
+    : currentTTab === 'upcoming' ? allTasks.filter(t => t.scheduled_date > today)
+    : allTasks.filter(t => t.status === 'completed');
+  G('task-empty').style.display = !tasks.length ? 'block' : 'none';
+  const colors = ['tc-p', 'tc-b', 'tc-g', 'tc-o'];
+  G('task-list').innerHTML = tasks.map((t, i) => taskHTML(t, colors[i % colors.length])).join('');
+}
+
+function taskHTML(t, col) {
+  const done = t.status === 'completed';
+  return `<div class="task-card ${done ? 'tc-done' : col}" onclick="openExec('${t.id}')">
+    <div class="tc-row">
+      <div class="tc-title" style="${done ? 'text-decoration:line-through;opacity:.5' : ''}">${esc(t.title)}</div>
+      <div style="display:flex;gap:6px;align-items:center">
+        ${!done ? `<button class="tc-check" onclick="event.stopPropagation();completeTask('${t.id}')">✓</button>` : ''}
+        <span class="tc-pill ${done ? 'tp-done' : 'tp-w'}">${done ? 'Done ✓' : 'Pending'}</span>
+      </div>
+    </div>
+    <div class="tc-meta"><span>🕐 ${fmtT(t.scheduled_time)}</span>${t.priority !== 'Normal' ? `<span>· ${t.priority}</span>` : ''}</div>
+  </div>`;
+}
+
+function openTaskModal() {
+  const now = new Date();
+  G('t-date').value = todayStr();
+  G('t-time').value = `${pad(now.getHours())}:${pad(Math.round(now.getMinutes() / 15) * 15 % 60 || 0)}`;
+  G('t-title').value = ''; G('t-desc').value = '';
+  document.querySelectorAll('[data-g="priority"]').forEach((c, i) => c.classList.toggle('on', i === 0));
+  openModal('modal-task');
+}
+
+async function saveTask() {
+  const title = G('t-title').value.trim();
+  if (!title) { toast('Please enter a task title.'); return; }
+  const btn = G('save-task-btn');
+  btn.innerHTML = '<div class="loader"></div>'; btn.disabled = true;
+  const { data, error } = await sb.from('tasks').insert({
+    user_id: currentUser.id,
+    title,
+    description: G('t-desc').value.trim(),
+    scheduled_date: G('t-date').value || todayStr(),
+    scheduled_time: G('t-time').value || '09:00',
+    priority: document.querySelector('[data-g="priority"].on')?.textContent || 'Normal',
+    status: 'pending'
+  }).select().single();
+  btn.innerHTML = 'Schedule Task ✓'; btn.disabled = false;
+  if (error) { toast('Error: ' + error.message); return; }
+  allTasks.push(data);
+  closeModal('modal-task');
+  renderTasks();
+  renderHome();
+  toast('Task scheduled!');
+}
+
+async function completeTask(id) {
+  const t = allTasks.find(x => x.id === id);
+  if (!t || t.status === 'completed') return;
+  await sb.from('tasks').update({ status: 'completed' }).eq('id', id);
+  t.status = 'completed';
+  // Update profile stats
+  const newDone = (currentProfile.sessions_completed || 0) + 1;
+  const newStreak = (currentProfile.streak_count || 0) + 1;
+  await sb.from('profiles').update({ sessions_completed: newDone, streak_count: newStreak }).eq('id', currentUser.id);
+  currentProfile.sessions_completed = newDone;
+  currentProfile.streak_count = newStreak;
+  renderTasks(); renderHome(); renderProfile();
+  toast('Done! 🔥 Streak: ' + newStreak);
+}
+
+// ═══════════════════════════════════════════
 // CIRCLES
-// ═══════════════════════════
-function switchCTab(t){
-  G('cir-mine').style.display=t==='mine'?'block':'none';
-  G('cir-disc').style.display=t==='discover'?'block':'none';
-  G('ctab-mine').classList.toggle('active',t==='mine');
-  G('ctab-disc').classList.toggle('active',t==='discover');
-  if(t==='discover')renderDiscover();
+// ═══════════════════════════════════════════
+async function loadCircles() {
+  if (!currentUser) return;
+  const { data } = await sb.from('circle_members')
+    .select('circle_id, status, role, circles(*)')
+    .eq('user_id', currentUser.id)
+    .eq('status', 'approved');
+  allCircles = (data || []).map(d => ({ ...d.circles, myRole: d.role }));
+  renderCircles();
 }
-function renderCircles(){
-  const ca=['ca1','ca2','ca3','ca4'];
-  G('circles-empty').style.display=!S.circles.length?'block':'none';
-  G('my-circles-list').innerHTML=S.circles.map((c,i)=>`<div class="circle-card" onclick="openCircleDetail('${c.id}')">
-    <div class="cir-ava ${ca[i%4]}">${c.name.substring(0,2).toUpperCase()}</div>
-    <div class="cir-info"><div class="cir-name">${c.name}</div>
-    <div class="cir-meta"><span>${c.members} member${c.members>1?'s':''}</span>
-    <span class="tag ${c.type==='paid'?'tag-o':'tag-p'}">${c.type}</span>
-    <span class="tag ${c.visibility==='public'?'tag-g':'tag-b'}">${c.visibility}</span>
-    ${c.isAdmin?'<span class="tag tag-p">Admin</span>':''}</div></div>
-  </div>`).join('');
+
+function switchCTab(t) {
+  G('cir-mine').style.display = t === 'mine' ? 'block' : 'none';
+  G('cir-disc').style.display = t === 'discover' ? 'block' : 'none';
+  G('ctab-mine').classList.toggle('on', t === 'mine');
+  G('ctab-disc').classList.toggle('on', t === 'discover');
+  if (t === 'discover') renderDiscover();
 }
-function renderDiscover(){
-  const q=(G('disc-search')?.value||'').toLowerCase();
-  const pub=S.circles.filter(c=>c.visibility==='public'&&(q?c.name.toLowerCase().includes(q):true));
-  G('discover-list').innerHTML=pub.length?pub.map(c=>`<div class="disc-card">
-    <div class="disc-name">${c.name} ${c.type==='paid'?'<span class="tag tag-o">Paid</span>':''}</div>
-    <div class="disc-desc">${c.desc||'No description.'}</div>
-    <div class="disc-tags">${(c.tags||[]).map(t=>`<span class="disc-tag">${t}</span>`).join('')}</div>
-    <div class="disc-footer"><div class="disc-stats">👥 ${c.members} members · ⭐ ${c.rating||'New'}</div>
-    <button class="btn-req" onclick="openJoinModal('${c.id}','${c.name}','${c.type}')">Request →</button></div>
-  </div>`).join(''):`<div class="empty"><div class="empty-icon">🔍</div><div class="empty-title">${q?'No results':'No public circles yet'}</div><div class="empty-sub">${q?'Try a different name.':'Public circles will appear here.'}</div></div>`;
+
+function renderCircles() {
+  G('circles-empty').style.display = !allCircles.length ? 'block' : 'none';
+  const ca = ['ca1', 'ca2', 'ca3', 'ca4'];
+  G('my-circles-list').innerHTML = allCircles.map((c, i) => `
+    <div class="circle-card" onclick="openCircleDetail('${c.id}')">
+      <div class="cir-ava ${ca[i % 4]}">${c.name.substring(0, 2).toUpperCase()}</div>
+      <div style="flex:1">
+        <div class="cir-name">${esc(c.name)}</div>
+        <div class="cir-meta">
+          <span class="tag ${c.type === 'paid' ? 'tag-o' : 'tag-p'}">${c.type}</span>
+          <span class="tag ${c.visibility === 'public' ? 'tag-g' : 'tag-b'}">${c.visibility}</span>
+          ${c.myRole === 'admin' ? '<span class="tag tag-p">Admin</span>' : ''}
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+async function renderDiscover() {
+  const q = (G('disc-search')?.value || '').toLowerCase();
+  const { data } = await sb.from('circles').select('*').eq('visibility', 'public');
+  const filtered = (data || []).filter(c => q ? c.name.toLowerCase().includes(q) : true);
+  G('discover-list').innerHTML = filtered.length ? filtered.map(c => `
+    <div class="disc-card">
+      <div class="disc-name">${esc(c.name)} ${c.type === 'paid' ? '<span class="tag tag-o">Paid</span>' : ''}</div>
+      <div class="disc-desc">${esc(c.description || 'No description.')}</div>
+      <div class="disc-tags">${(c.tags || []).map(t => `<span class="disc-tag">${t}</span>`).join('')}</div>
+      <div class="disc-footer">
+        <div class="disc-stats">⭐ ${c.rating || 'New'} ${c.rating_count ? `(${c.rating_count})` : ''}</div>
+        <button class="btn-req" onclick="openJoinModal('${c.id}','${esc(c.name)}','${c.type}')">Request →</button>
+      </div>
+    </div>`).join('')
+    : `<div class="empty"><div class="empty-ico">🔍</div><div class="empty-title">${q ? 'No results' : 'No public circles yet'}</div><div class="empty-sub">${q ? 'Try a different name.' : 'Public circles will appear here.'}</div></div>`;
 }
 
 // CIRCLE CREATION
-function pickCType(t){cType=t;G('ct-free').classList.toggle('sel',t==='free');G('ct-paid').classList.toggle('sel',t==='paid');G('ct-paid-note').style.display=t==='paid'?'block':'none';}
-function pickVis(v){cVis=v;G('vis-priv').classList.toggle('sel',v==='private');G('vis-pub').classList.toggle('sel',v==='public');}
-function startCCreate(){closeModal('modal-ctype');G('cc-paid-fields').style.display=cType==='paid'?'block':'none';ccGo(1);openModal('modal-ccreate');}
-function ccGo(n){
-  [1,2,3].forEach(i=>{G('cc-s'+i).style.display=i===n?'block':'none';const d=G('sd'+i);d.classList.toggle('active',i===n);d.style.width=i===n?'20px':'6px';});
-  if(n===2)return;
-  if(n===3){
-    const name=G('c-name').value.trim();if(!name){toast('Circle name required.');ccGo(1);return;}
-    const tags=G('c-tags').value.split(',').map(t=>t.trim()).filter(Boolean);
-    const cid='c'+Date.now();
-    pendingCircle={id:cid,name,desc:G('c-desc').value.trim(),tags,type:cType,visibility:cVis,paystack:G('c-paystack')?.value||'',capacity:document.querySelector('[data-grp="cap"].sel')?.textContent||'10',members:1,memberList:[{name:S.user.name,initials:S.user.initials,isAdmin:true,attendance:100,streak:S.streak}],isAdmin:true,adminName:S.user.name,chatLocked:false,rating:0,ratingCount:0,createdAt:Date.now()};
-    G('confirm-link').textContent=`routyn://join/${cid}`;
-    G('confirm-admin').textContent=S.user.name;
-    G('confirm-type').textContent=cType==='paid'?'Paid 💎':'Free';
-    G('confirm-vis').textContent=cVis==='public'?'Public 🌐':'Private 🔒';
-    addNotif('👥','Circle created',`"${name}" is live!`);
-  }
+function pickCType(t) {
+  circleType = t;
+  G('ct-free').classList.toggle('on', t === 'free');
+  G('ct-paid').classList.toggle('on', t === 'paid');
+  G('ct-paid-note').style.display = t === 'paid' ? 'block' : 'none';
 }
-function finaliseCircle(){
-  if(!S.circles.find(c=>c.id===pendingCircle.id)){S.circles.push(pendingCircle);}
-  if(!S.messages[pendingCircle.id])S.messages[pendingCircle.id]=[];
-  save();closeModal('modal-ccreate');renderAll();openCircleDetail(pendingCircle.id);
+function pickVis(v) {
+  circleVis = v;
+  G('vis-priv').classList.toggle('on', v === 'private');
+  G('vis-pub').classList.toggle('on', v === 'public');
+}
+function startCCreate() {
+  closeModal('modal-ctype');
+  G('cc-paid-fields').style.display = circleType === 'paid' ? 'block' : 'none';
+  ccGo(1);
+  openModal('modal-ccreate');
+}
+function ccGo(n) {
+  [1, 2, 3].forEach(i => {
+    G('cc-s' + i).style.display = i === n ? 'block' : 'none';
+    const d = G('sd' + i);
+    d.classList.toggle('on', i === n);
+    d.style.width = i === n ? '20px' : '6px';
+  });
+}
+
+async function saveCircle() {
+  const name = G('c-name').value.trim();
+  if (!name) { toast('Circle name is required.'); return; }
+  const tags = G('c-tags').value.split(',').map(t => t.trim()).filter(Boolean);
+  const btn = G('save-circle-btn');
+  btn.innerHTML = '<div class="loader"></div>'; btn.disabled = true;
+  const { data: circle, error } = await sb.from('circles').insert({
+    name,
+    description: G('c-desc').value.trim(),
+    tags,
+    type: circleType,
+    visibility: circleVis,
+    paystack_link: G('c-paystack')?.value || null,
+    capacity: parseInt(document.querySelector('[data-g="cap"].on')?.textContent || '10'),
+    admin_id: currentUser.id
+  }).select().single();
+  if (error) { toast('Error: ' + error.message); btn.innerHTML = 'Create Circle ✓'; btn.disabled = false; return; }
+  // Add admin as approved member
+  await sb.from('circle_members').insert({
+    circle_id: circle.id,
+    user_id: currentUser.id,
+    status: 'approved',
+    role: 'admin'
+  });
+  createdCircleId = circle.id;
+  const inviteUrl = `${window.location.origin}${window.location.pathname}?join=${circle.id}`;
+  G('confirm-link').textContent = inviteUrl;
+  G('confirm-admin').textContent = currentProfile?.full_name || 'You';
+  G('confirm-type').textContent = circleType === 'paid' ? 'Paid 💎' : 'Free';
+  G('confirm-vis').textContent = circleVis === 'public' ? 'Public 🌐' : 'Private 🔒';
+  btn.innerHTML = 'Create Circle ✓'; btn.disabled = false;
+  await loadCircles();
+  ccGo(3);
+}
+
+async function openCreatedCircle() {
+  closeModal('modal-ccreate');
+  if (createdCircleId) await openCircleDetail(createdCircleId);
+}
+
+// CIRCLE INVITE LINK LANDING
+async function loadJoinLanding(circleId) {
+  pendingJoinCircleId = circleId;
+  showScreen('join-landing');
+  G('jl-name').textContent = 'Loading…';
+  const { data: circle } = await sb.from('circles').select('*').eq('id', circleId).single();
+  if (!circle) { G('jl-name').textContent = 'Circle not found'; return; }
+  joinLandingCircle = circle;
+  G('jl-name').textContent = circle.name;
+  G('jl-desc').textContent = circle.description || '';
+  G('jl-meta').innerHTML = `
+    <span class="jl-meta-item">${circle.type === 'paid' ? '💎 Paid circle' : '🆓 Free circle'}</span>
+    <span class="jl-meta-item">${circle.visibility === 'public' ? '🌐 Public' : '🔒 Private'}</span>
+    ${circle.rating ? `<span class="jl-meta-item">⭐ ${circle.rating}</span>` : ''}
+  `;
+  G('jl-join-btn').textContent = 'Sign up to join →';
+}
+
+function handleJoinLanding() {
+  // Take them to signup, then join after
+  showScreen('auth');
+  switchAuthTab('signup');
+}
+
+async function openJoinFromLink(circleId) {
+  const { data: circle } = await sb.from('circles').select('*').eq('id', circleId).single();
+  if (!circle) { toast('Circle not found.'); return; }
+  activeCircle = circle;
+  openJoinModal(circle.id, circle.name, circle.type);
+}
+
+// JOIN CIRCLE
+let joiningCircleId = '', joiningCircleType = '';
+function openJoinModal(id, name, type) {
+  joiningCircleId = id; joiningCircleType = type;
+  G('join-modal-title').textContent = 'Join ' + name;
+  G('join-free-section').style.display = type === 'free' ? 'block' : 'none';
+  G('join-paid-section').style.display = type === 'paid' ? 'block' : 'none';
+  openModal('modal-join');
+}
+
+async function submitJoinRequest() {
+  const reason = G('j-reason').value.trim();
+  if (!reason) { toast('Please explain why you want to join.'); return; }
+  const btn = G('submit-join-btn');
+  btn.innerHTML = '<div class="loader"></div>'; btn.disabled = true;
+  const { error } = await sb.from('circle_members').insert({
+    circle_id: joiningCircleId,
+    user_id: currentUser.id,
+    status: 'pending',
+    role: 'member'
+  });
+  btn.innerHTML = 'Submit Application'; btn.disabled = false;
+  if (error && error.code !== '23505') { toast('Error: ' + error.message); return; }
+  closeModal('modal-join');
+  toast('Application submitted! Waiting for admin approval.');
+}
+
+async function simulatePay() {
+  const { error } = await sb.from('circle_members').insert({
+    circle_id: joiningCircleId, user_id: currentUser.id, status: 'approved', role: 'member'
+  });
+  if (error && error.code !== '23505') { toast('Error: ' + error.message); return; }
+  closeModal('modal-join');
+  await loadCircles();
+  toast('Payment confirmed! You joined the circle.');
 }
 
 // CIRCLE DETAIL
-function openCircleDetail(id){
-  activeC=S.circles.find(c=>c.id===id);if(!activeC)return;
-  chatLocked=activeC.chatLocked||false;
-  G('cd-name').textContent=activeC.name;
-  G('cd-sub').textContent=`${activeC.members} member${activeC.members>1?'s':''} · ${activeC.type} · ${activeC.visibility}`;
-  G('cd-admin-btn').style.display=activeC.isAdmin?'flex':'none';
-  G('cd-invite-link').textContent=`routyn://join/${activeC.id}`;
-  switchCDTab('chat');renderChatMsgs();renderCDMembers();renderCDInfo();
+async function openCircleDetail(id) {
+  const { data: circle } = await sb.from('circles').select('*').eq('id', id).single();
+  if (!circle) { toast('Circle not found.'); return; }
+  activeCircle = circle;
+  const isAdmin = circle.admin_id === currentUser?.id;
+  G('cd-name').textContent = circle.name;
+  G('cd-sub').textContent = `${circle.type} · ${circle.visibility}`;
+  G('cd-admin-btn').style.display = isAdmin ? 'flex' : 'none';
+  G('cd-invite-link').textContent = `${window.location.origin}${window.location.pathname}?join=${circle.id}`;
+  switchCDTab('chat');
+  await loadMessages();
+  await loadMembers();
+  renderCircleInfo();
   openPanel('panel-circle');
+  // Real-time chat subscription
+  if (msgSubscription) msgSubscription.unsubscribe();
+  msgSubscription = sb.channel('msgs-' + id)
+    .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'messages', filter: `circle_id=eq.${id}` },
+      payload => appendMessage(payload.new))
+    .subscribe();
 }
-function switchCDTab(t){
-  ['chat','members','info'].forEach(x=>{
-    G('cdt-'+x).classList.toggle('active',x===t);
-    G('cdtc-'+x).style.display=x===t?(x==='chat'?'flex':'block'):'none';
+
+function switchCDTab(t) {
+  ['chat', 'members', 'info'].forEach(x => {
+    G('cdt-' + x).classList.toggle('on', x === t);
+    G('cdtc-' + x).style.display = x === t ? (x === 'chat' ? 'flex' : 'block') : 'none';
   });
   updateChatUI();
 }
-function renderCDMembers(){
-  if(!activeC)return;
-  G('cd-members-list').innerHTML=(activeC.memberList||[]).map(m=>`<div class="member-row">
-    <div class="m-ava">${m.initials||m.name[0]}</div>
-    <div style="flex:1"><div class="m-name">${m.name}${m.isAdmin?'<span class="m-admin">ADMIN</span>':''}</div><div class="m-sub">${m.attendance||100}% · 🔥 ${m.streak||0}</div></div>
-    ${activeC.isAdmin&&!m.isAdmin?`<button class="m-remove" onclick="removeMember('${m.name}')">Remove</button>`:`<div class="m-streak">🔥 ${m.streak||0}</div>`}
-  </div>`).join('');
+
+async function loadMessages() {
+  if (!activeCircle) return;
+  const { data } = await sb.from('messages')
+    .select('*, profiles(full_name)')
+    .eq('circle_id', activeCircle.id)
+    .order('created_at');
+  const area = G('chat-msgs');
+  if (!data?.length) { area.innerHTML = `<div style="text-align:center;padding:48px 20px;color:var(--txt4);font-size:14px">No messages yet. Say hello 👋</div>`; return; }
+  area.innerHTML = data.map(m => msgHTML(m)).join('');
+  area.scrollTop = area.scrollHeight;
 }
-function removeMember(name){if(!activeC||!confirm(`Remove ${name}?`))return;activeC.memberList=activeC.memberList.filter(m=>m.name!==name);activeC.members=(activeC.memberList||[]).length;save();renderCDMembers();toast(`${name} removed.`);}
-function renderCDInfo(){
-  if(!activeC)return;
-  G('cd-info-body').innerHTML=`
-    <div class="form-group"><label class="form-label">Description</label><div style="font-size:14px;color:var(--txt3);line-height:1.6">${activeC.desc||'No description.'}</div></div>
-    <div class="form-group"><label class="form-label">Admin</label><div style="font-size:14px;font-weight:600;color:var(--txt)">${activeC.adminName||S.user.name}</div></div>
-    <div class="form-group"><label class="form-label">Tags</label><div style="display:flex;gap:6px;flex-wrap:wrap">${(activeC.tags||[]).map(t=>`<span class="disc-tag">${t}</span>`).join('')||'—'}</div></div>
-    <div class="form-group"><label class="form-label">Rating</label><div style="font-size:14px;color:#F59E0B">⭐ ${activeC.rating||(activeC.ratingCount?activeC.rating:'No ratings yet')}${activeC.ratingCount?` (${activeC.ratingCount})`:''}</div></div>
-    ${activeC.paystack?`<div class="form-group"><label class="form-label">Payment link</label><div style="font-size:12px;color:var(--p);word-break:break-all">${activeC.paystack}</div></div>`:''}
+
+function msgHTML(m) {
+  const mine = m.user_id === currentUser?.id;
+  const senderName = m.profiles?.full_name || 'Member';
+  if (m.type === 'image') return `<div class="msg ${mine ? 'mine' : 'theirs'}">${!mine ? `<div class="msg-sender">${senderName}</div>` : ''}<img class="msg-img" src="${m.content}" style="max-width:180px"/><div class="msg-time">${fmtDate(m.created_at)}</div></div>`;
+  return `<div class="msg ${mine ? 'mine' : 'theirs'}">${!mine ? `<div class="msg-sender">${senderName}</div>` : ''}<div class="bubble">${esc(m.content)}</div><div class="msg-time">${fmtDate(m.created_at)}</div></div>`;
+}
+
+function appendMessage(m) {
+  const area = G('chat-msgs');
+  if (area.querySelector('div[style*="padding"]')) area.innerHTML = '';
+  const div = document.createElement('div');
+  div.innerHTML = msgHTML(m);
+  area.appendChild(div.firstChild);
+  area.scrollTop = area.scrollHeight;
+}
+
+async function sendMsg() {
+  if (!activeCircle || activeCircle.chat_locked) return;
+  const inp = G('chat-input');
+  const text = inp.value.trim();
+  if (!text) return;
+  inp.value = '';
+  await sb.from('messages').insert({ circle_id: activeCircle.id, user_id: currentUser.id, content: text, type: 'text' });
+}
+
+async function sendImage(input) {
+  if (!activeCircle || !input.files[0]) return;
+  const reader = new FileReader();
+  reader.onload = async e => {
+    await sb.from('messages').insert({ circle_id: activeCircle.id, user_id: currentUser.id, content: e.target.result, type: 'image' });
+  };
+  reader.readAsDataURL(input.files[0]);
+  input.value = '';
+}
+
+function updateChatUI() {
+  const locked = activeCircle?.chat_locked;
+  G('chat-locked-bar').style.display = locked ? 'block' : 'none';
+  G('chat-bar').style.display = locked && activeCircle?.admin_id !== currentUser?.id ? 'none' : 'flex';
+}
+
+async function loadMembers() {
+  if (!activeCircle) return;
+  const { data } = await sb.from('circle_members')
+    .select('*, profiles(full_name, username)')
+    .eq('circle_id', activeCircle.id)
+    .eq('status', 'approved');
+  const isAdmin = activeCircle.admin_id === currentUser?.id;
+  G('cd-members-list').innerHTML = (data || []).map(m => {
+    const isThisAdmin = activeCircle.admin_id === m.user_id;
+    return `<div class="member-row">
+      <div class="m-ava">${(m.profiles?.full_name || 'U')[0].toUpperCase()}</div>
+      <div style="flex:1">
+        <div class="m-name">${esc(m.profiles?.full_name || 'Member')}${isThisAdmin ? '<span class="m-admin">ADMIN</span>' : ''}</div>
+        <div class="m-sub">@${m.profiles?.username || '—'}</div>
+      </div>
+      ${isAdmin && !isThisAdmin ? `<button class="m-remove" onclick="removeMember('${m.user_id}')">Remove</button>` : ''}
+    </div>`;
+  }).join('');
+}
+
+async function removeMember(userId) {
+  if (!confirm('Remove this member?')) return;
+  await sb.from('circle_members').delete().eq('circle_id', activeCircle.id).eq('user_id', userId);
+  await loadMembers();
+  toast('Member removed.');
+}
+
+function renderCircleInfo() {
+  if (!activeCircle) return;
+  G('cd-info-body').innerHTML = `
+    <div class="fgroup"><label class="flabel">Description</label><div style="font-size:14px;color:var(--txt3);line-height:1.6">${esc(activeCircle.description || 'No description.')}</div></div>
+    <div class="fgroup"><label class="flabel">Type</label><div style="font-size:14px;color:var(--txt);font-weight:600">${activeCircle.type === 'paid' ? '💎 Paid' : '🆓 Free'}</div></div>
+    <div class="fgroup"><label class="flabel">Rating</label><div style="font-size:14px;color:#F59E0B">⭐ ${activeCircle.rating || 'No ratings yet'}${activeCircle.rating_count ? ` (${activeCircle.rating_count})` : ''}</div></div>
+    ${activeCircle.paystack_link ? `<div class="fgroup"><label class="flabel">Payment link</label><a href="${activeCircle.paystack_link}" target="_blank" style="font-size:13px;color:var(--p);word-break:break-all">${activeCircle.paystack_link}</a></div>` : ''}
   `;
 }
-function leaveCircle(){if(!activeC||!confirm('Leave this circle?'))return;S.circles=S.circles.filter(c=>c.id!==activeC.id);save();closePanel('panel-circle');renderAll();toast('Left circle.');}
-function openAdminPanel(){
-  if(!activeC)return;G('ap-name').value=activeC.name;G('ap-desc').value=activeC.desc||'';
-  G('ap-pay-row').style.display=activeC.type==='paid'?'block':'none';G('ap-pay').value=activeC.paystack||'';
-  G('chat-lock-toggle').classList.toggle('on',!!activeC.chatLocked);
+
+async function leaveCircle() {
+  if (!confirm('Leave this circle?')) return;
+  await sb.from('circle_members').delete().eq('circle_id', activeCircle.id).eq('user_id', currentUser.id);
+  closePanel('panel-circle');
+  await loadCircles();
+  renderHome();
+  toast('You left the circle.');
+}
+
+// ADMIN
+function openAdminPanel() {
+  if (!activeCircle) return;
+  G('ap-name').value = activeCircle.name;
+  G('ap-desc').value = activeCircle.description || '';
+  G('ap-pay-row').style.display = activeCircle.type === 'paid' ? 'block' : 'none';
+  G('ap-pay').value = activeCircle.paystack_link || '';
+  G('chat-lock-toggle').classList.toggle('on', !!activeCircle.chat_locked);
   openModal('modal-admin');
 }
-function toggleChatLock(){G('chat-lock-toggle').classList.toggle('on');}
-function saveAdminPanel(){
-  if(!activeC)return;
-  activeC.name=G('ap-name').value.trim()||activeC.name;
-  activeC.desc=G('ap-desc').value.trim();
-  activeC.paystack=G('ap-pay').value.trim();
-  activeC.chatLocked=G('chat-lock-toggle').classList.contains('on');
-  chatLocked=activeC.chatLocked;
-  save();closeModal('modal-admin');renderCDInfo();G('cd-name').textContent=activeC.name;updateChatUI();toast('Saved!');
-}
-function pauseCircle(){if(!activeC)return;closeModal('modal-admin');toast('Circle paused.');}
-function deleteCircle(){if(!activeC||!confirm('Delete this circle permanently?'))return;S.circles=S.circles.filter(c=>c.id!==activeC.id);save();closeModal('modal-admin');closePanel('panel-circle');renderAll();toast('Circle deleted.');}
-function updateChatUI(){const locked=activeC?.chatLocked;G('chat-locked-bar').style.display=locked?'block':'none';G('chat-bar').style.display=locked&&!activeC?.isAdmin?'none':'flex';}
 
-// CHAT
-function renderChatMsgs(){
-  if(!activeC)return;
-  const msgs=S.messages[activeC.id]||[];
-  const area=G('chat-msgs');
-  if(!msgs.length){area.innerHTML=`<div style="text-align:center;padding:48px 20px;color:var(--txt4);font-size:14px">No messages yet. Say hello 👋</div>`;return;}
-  area.innerHTML=msgs.map(m=>{
-    const mine=m.sender===S.user.name;
-    if(m.type==='image')return`<div class="msg ${mine?'mine':'theirs'}">${!mine?`<div class="msg-sender">${m.sender}</div>`:''}<img class="msg-img" src="${m.src}"/><div class="msg-time">${m.time}</div></div>`;
-    if(m.type==='voice'){const bars=Array.from({length:16},()=>`<div class="vbar" style="height:${4+Math.random()*14}px"></div>`).join('');return`<div class="msg ${mine?'mine':'theirs'}">${!mine?`<div class="msg-sender">${m.sender}</div>`:''}<div class="voice-bubble"><button class="vplay">▶</button><div class="vwaves">${bars}</div><span class="vdur">${m.dur}</span></div><div class="msg-time">${m.time}</div></div>`;}
-    return`<div class="msg ${mine?'mine':'theirs'}">${!mine?`<div class="msg-sender">${m.sender}</div>`:''}<div class="bubble">${esc(m.text)}</div><div class="msg-time">${m.time}</div></div>`;
-  }).join('');
-  area.scrollTop=area.scrollHeight;
+async function saveAdminPanel() {
+  if (!activeCircle) return;
+  const chatLocked = G('chat-lock-toggle').classList.contains('on');
+  const { data, error } = await sb.from('circles').update({
+    name: G('ap-name').value.trim() || activeCircle.name,
+    description: G('ap-desc').value.trim(),
+    paystack_link: G('ap-pay').value.trim() || null,
+    chat_locked: chatLocked
+  }).eq('id', activeCircle.id).select().single();
+  if (error) { toast('Error: ' + error.message); return; }
+  activeCircle = data;
+  closeModal('modal-admin');
+  G('cd-name').textContent = activeCircle.name;
+  renderCircleInfo();
+  updateChatUI();
+  toast('Settings saved!');
 }
-function sendMsg(){
-  if(!activeC||(activeC.chatLocked&&!activeC.isAdmin))return;
-  const inp=G('chat-input');const text=inp.value.trim();if(!text)return;
-  S.messages[activeC.id].push({id:'m'+Date.now(),sender:S.user.name,text,type:'text',time:timeNow()});
-  save();inp.value='';renderChatMsgs();
-}
-function sendImage(input){
-  if(!activeC||!input.files[0])return;
-  const r=new FileReader();r.onload=e=>{S.messages[activeC.id].push({id:'m'+Date.now(),sender:S.user.name,src:e.target.result,type:'image',time:timeNow()});save();renderChatMsgs();};r.readAsDataURL(input.files[0]);input.value='';
-}
-let voiceTO=null;
-function toggleMic(){
-  const btn=G('mic-btn');
-  if(!recording){recording=true;btn.classList.add('rec');toast('Recording… tap to stop');voiceTO=setTimeout(()=>stopMic(),12000);}
-  else stopMic();
-}
-function stopMic(){clearTimeout(voiceTO);recording=false;G('mic-btn').classList.remove('rec');if(!activeC)return;const dur=`0:${pad(3+Math.floor(Math.random()*9))}`;S.messages[activeC.id].push({id:'m'+Date.now(),sender:S.user.name,type:'voice',dur,time:timeNow()});save();renderChatMsgs();}
 
-// JOIN
-let joiningId='',joiningType='';
-function openJoinModal(id,name,type){joiningId=id;joiningType=type;G('join-title').textContent='Join '+name;G('join-free').style.display=type==='free'?'block':'none';G('join-paid').style.display=type==='paid'?'block':'none';openModal('modal-join');}
-function submitJoin(){if(!G('j-reason').value.trim()){toast('Please explain why you want to join.');return;}addNotif('📨','Request sent','Waiting for admin approval.');closeModal('modal-join');toast('Application submitted!');}
-function simulatePay(){addNotif('💎','Payment confirmed','You joined the circle!');closeModal('modal-join');toast('Paid! You are now a member.');}
+async function pauseCircle() {
+  if (!activeCircle || !confirm('Pause this circle?')) return;
+  await sb.from('circles').update({ is_active: false }).eq('id', activeCircle.id);
+  closeModal('modal-admin');
+  toast('Circle paused.');
+}
+
+async function deleteCircle() {
+  if (!activeCircle || !confirm('Delete this circle permanently?')) return;
+  await sb.from('circles').delete().eq('id', activeCircle.id);
+  closeModal('modal-admin');
+  closePanel('panel-circle');
+  await loadCircles();
+  renderHome();
+  toast('Circle deleted.');
+}
 
 // RATE
-function tapStar(n){starRating=n;document.querySelectorAll('#star-row .star').forEach((s,i)=>s.classList.toggle('on',i<n));}
-function submitRate(){if(!starRating){toast('Please pick a rating.');return;}if(activeC){activeC.ratingCount=(activeC.ratingCount||0)+1;activeC.rating=Math.round(((activeC.rating||0)*(activeC.ratingCount-1)+starRating)/activeC.ratingCount*10)/10;save();renderCDInfo();}closeModal('modal-rate');toast(`Rated ${starRating}★ — thanks!`);}
+function tapStar(n) { starRating = n; document.querySelectorAll('#star-row .star').forEach((s, i) => s.classList.toggle('on', i < n)); }
+async function submitRate() {
+  if (!starRating) { toast('Please pick a rating.'); return; }
+  if (activeCircle) {
+    const newCount = (activeCircle.rating_count || 0) + 1;
+    const newRating = Math.round(((activeCircle.rating || 0) * (newCount - 1) + starRating) / newCount * 10) / 10;
+    await sb.from('circles').update({ rating: newRating, rating_count: newCount }).eq('id', activeCircle.id);
+    activeCircle.rating = newRating; activeCircle.rating_count = newCount;
+    renderCircleInfo();
+  }
+  closeModal('modal-rate');
+  toast(`Rated ${starRating}★ — thanks!`);
+}
 
+// ═══════════════════════════════════════════
 // EXECUTION
-function openExec(id){
-  execTask=S.tasks.find(t=>t.id===id);if(!execTask)return;
-  G('exec-title').textContent=execTask.title;G('exec-sub').textContent='Scheduled: '+fmtT(execTask.time)+' · '+execTask.date;
-  let secs=1500;clearInterval(execIv);G('exec-timer').textContent=fmtSecs(secs);
-  execIv=setInterval(()=>{if(secs<=0){clearInterval(execIv);return;}secs--;G('exec-timer').textContent=fmtSecs(secs);G('exec-ring-c').style.strokeDashoffset=521*(1-(secs/1500)*.75);},1000);
-  G('exec-screen').classList.add('open');
+// ═══════════════════════════════════════════
+function openExec(id) {
+  execTask = allTasks.find(t => t.id === id); if (!execTask) return;
+  G('exec-title').textContent = execTask.title;
+  G('exec-sub').textContent = 'Scheduled: ' + fmtT(execTask.scheduled_time) + ' · ' + execTask.scheduled_date;
+  let secs = 1500; clearInterval(execIv);
+  G('exec-timer').textContent = fmtSecs(secs);
+  execIv = setInterval(() => {
+    if (secs <= 0) { clearInterval(execIv); return; }
+    secs--;
+    G('exec-timer').textContent = fmtSecs(secs);
+    G('exec-ring-c').style.strokeDashoffset = 521 * (1 - (secs / 1500) * 0.75);
+  }, 1000);
+  G('exec-screen').classList.add('on');
 }
-function closeExec(){clearInterval(execIv);G('exec-screen').classList.remove('open');}
-function showedUp(){
+
+function closeExec() { clearInterval(execIv); G('exec-screen').classList.remove('on'); }
+
+async function showedUp() {
   closeExec();
-  if(execTask){const t=S.tasks.find(x=>x.id===execTask.id);if(t&&t.status!=='completed'){t.status='completed';S.done++;S.streak++;}}
-  save();G('suc-sub').textContent=`Streak: ${S.streak} days · Keep going!`;
-  G('success').classList.add('open');setTimeout(()=>{G('success').classList.remove('open');renderAll();},2200);
+  if (execTask) await completeTask(execTask.id);
+  G('suc-sub').textContent = `Streak: ${currentProfile?.streak_count || 0} days · Keep going!`;
+  G('success').classList.add('on');
+  setTimeout(() => G('success').classList.remove('on'), 2200);
 }
 
-// PROFILE
-function renderProfile(){
-  const u=S.user;
-  const pf=G('pf-ava');
-  if(u.photo){pf.style.backgroundImage=`url(${u.photo})`;pf.childNodes[0].textContent='';}
-  else{pf.style.backgroundImage='';pf.childNodes[0].textContent=u.initials||'?';}
-  G('pf-name').textContent=u.name||'—';G('pf-uname').textContent='@'+(u.username||'—');
-  G('pf-bio').textContent=u.bio||'Tap edit to add your bio.';
-  G('pf-tz').textContent='📍 '+(u.tz||'Unknown');
-  G('pf-streak').textContent=S.streak;G('pf-done').textContent=S.done;
-  G('pf-rate').textContent=(S.tasks.length?Math.round((S.done/S.tasks.length)*100):0)+'%';
-  G('settings-email').textContent=u.email||'Not set';
-  G('settings-tz').textContent=u.tz||'—';
-  renderChart();renderAchievements();
-}
-function handlePhoto(input){if(!input.files[0])return;const r=new FileReader();r.onload=e=>{S.user.photo=e.target.result;save();};r.readAsDataURL(input.files[0]);}
-function saveProfile(){
-  const name=G('ep-name').value.trim()||S.user.name;
-  S.user={...S.user,name,username:G('ep-username').value.trim().replace('@','')||S.user.username,bio:G('ep-bio').value.trim(),initials:name[0].toUpperCase()};
-  save();closeModal('modal-edit-profile');renderAll();toast('Profile updated!');
-}
-function saveEmail(){
-  const e1=G('new-email1').value.trim(),e2=G('new-email2').value.trim();
-  if(!e1){toast('Enter an email.');return;}if(e1!==e2){toast('Emails do not match.');return;}
-  S.user.email=e1;save();closeModal('modal-email');renderProfile();toast('Email updated!');
+// ═══════════════════════════════════════════
+// CHART & ACHIEVEMENTS
+// ═══════════════════════════════════════════
+function renderChart() {
+  const days = parseInt(G('chart-period')?.value || '7');
+  const today = new Date();
+  const maxC = days <= 7 ? days : days <= 30 ? 10 : 12;
+  const step = Math.ceil(days / maxC);
+  let total = 0;
+  const cols = [];
+  for (let i = maxC - 1; i >= 0; i--) {
+    const d = new Date(today); d.setDate(d.getDate() - i * step);
+    const ds = dtStr(d);
+    const done = allTasks.filter(t => t.scheduled_date === ds && t.status === 'completed').length;
+    total += done;
+    cols.push({ l: d.toLocaleDateString('en', { weekday: 'short' }).slice(0, 1), done, today: ds === todayStr() });
+  }
+  const max = Math.max(...cols.map(c => c.done), 1);
+  G('prod-chart').innerHTML = cols.map(c => `<div class="bar-col"><div class="bar${c.today ? ' today' : ''}" style="height:${Math.max(4, Math.round((c.done / max) * 72))}px"></div><div class="bar-lbl">${c.l}</div></div>`).join('');
+  G('chart-summary').innerHTML = `<span class="chart-hi">${total} session${total !== 1 ? 's' : ''}</span> completed in the last ${days} days.`;
 }
 
-// CHART
-function renderChart(){
-  const days=parseInt(G('chart-period')?.value||'7');
-  const today=new Date();const cols=[];
-  const maxC=days<=7?days:days<=30?10:12;const step=Math.ceil(days/maxC);let total=0;
-  for(let i=maxC-1;i>=0;i--){const d=new Date(today);d.setDate(d.getDate()-i*step);const ds=dtStr(d);const done=S.tasks.filter(t=>t.date===ds&&t.status==='completed').length;total+=done;cols.push({l:d.toLocaleDateString('en',{weekday:'short'}).slice(0,1),done,today:ds===todayStr()});}
-  const max=Math.max(...cols.map(c=>c.done),1);
-  G('prod-chart').innerHTML=cols.map(c=>`<div class="bar-col"><div class="bar${c.today?' today':''}" style="height:${Math.max(4,Math.round((c.done/max)*72))}px"></div><div class="bar-lbl">${c.l}</div></div>`).join('');
-  G('chart-summary').innerHTML=`<span class="chart-hi">${total} session${total!==1?'s':''}</span> completed in the last ${days} days.`;
-}
-function renderAchievements(){
-  const list=[];
-  if(S.done>=1)list.push({i:'⚡',t:'First execution',s:'Completed your first session'});
-  if(S.streak>=7)list.push({i:'🔥',t:'7-day streak',s:'7 consecutive days of showing up'});
-  if(S.circles.length)list.push({i:'👥',t:'Circle founder',s:'Created your first circle'});
-  if(S.done>=10)list.push({i:'💪',t:'10 sessions done',s:'Building real momentum'});
-  const locked=[{i:'🏆',t:'30-day streak',s:`${Math.max(0,30-S.streak)} days to go`,locked:true}];
-  G('achievements').innerHTML=[...list,...locked].map(a=>`<div style="display:flex;gap:14px;align-items:center;padding:13px 0;border-bottom:1px solid var(--border);${a.locked?'opacity:.35':''}"><div style="width:44px;height:44px;border-radius:13px;background:var(--p-lo);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0">${a.i}</div><div><div style="font-size:14px;font-weight:600;color:var(--txt)">${a.t}</div><div style="font-size:12px;color:var(--txt3);margin-top:1px">${a.s}</div></div></div>`).join('')||`<div class="empty" style="padding:20px 0"><div class="empty-sub">Complete sessions to unlock achievements.</div></div>`;
+function renderAchievements() {
+  const done = currentProfile?.sessions_completed || 0;
+  const streak = currentProfile?.streak_count || 0;
+  const list = [];
+  if (done >= 1) list.push({ i: '⚡', t: 'First execution', s: 'Completed your first session' });
+  if (streak >= 7) list.push({ i: '🔥', t: '7-day streak', s: '7 consecutive days' });
+  if (allCircles.length) list.push({ i: '👥', t: 'Circle founder', s: 'Created your first circle' });
+  if (done >= 10) list.push({ i: '💪', t: '10 sessions done', s: 'Building real momentum' });
+  const locked = [{ i: '🏆', t: '30-day streak', s: `${Math.max(0, 30 - streak)} days to go`, locked: true }];
+  G('achievements').innerHTML = [...list, ...locked].map(a => `
+    <div style="display:flex;gap:14px;align-items:center;padding:13px 0;border-bottom:1px solid var(--border);${a.locked ? 'opacity:.35' : ''}">
+      <div style="width:44px;height:44px;border-radius:13px;background:var(--plo);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0">${a.i}</div>
+      <div><div style="font-size:14px;font-weight:600;color:var(--txt)">${a.t}</div><div style="font-size:12px;color:var(--txt3);margin-top:1px">${a.s}</div></div>
+    </div>`).join('') || `<div class="empty" style="padding:20px 0"><div class="empty-sub">Complete sessions to unlock achievements.</div></div>`;
 }
 
-// NOTIFICATIONS
-function addNotif(icon,title,body){S.notifs.unshift({id:'n'+Date.now(),icon,title,body,time:timeNow(),read:false});updateNotifDot();save();}
-function updateNotifDot(){G('notif-dot').style.display=S.notifs.filter(n=>!n.read).length?'block':'none';}
-function openNotifPanel(){
-  S.notifs.forEach(n=>n.read=true);updateNotifDot();save();
-  const list=G('notif-list');
-  if(!S.notifs.length){list.innerHTML='';list.appendChild(G('notif-empty'));G('notif-empty').style.display='flex';return;}
-  G('notif-empty').style.display='none';
-  list.innerHTML=S.notifs.map(n=>`<div style="display:flex;gap:12px;padding:14px 20px;border-bottom:1px solid var(--border)"><div style="width:40px;height:40px;border-radius:12px;background:var(--p-lo);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0">${n.icon}</div><div><div style="font-size:14px;font-weight:500;color:var(--txt);line-height:1.4">${n.title} — ${n.body}</div><div style="font-size:11px;color:var(--txt4);margin-top:2px">${n.time}</div></div></div>`).join('');
-  openPanel('panel-notif');
+// ═══════════════════════════════════════════
+// MAINTENANCE MODE
+// ═══════════════════════════════════════════
+async function toggleMaintenance() {
+  const toggle = G('maintenance-toggle');
+  const isOn = toggle.classList.contains('on');
+  const newVal = !isOn;
+  toggle.classList.toggle('on', newVal);
+  await sb.from('app_config').upsert({ key: 'maintenance_mode', value: String(newVal), updated_by: currentUser.id });
+  toast(newVal ? '🔧 Maintenance mode ON — users will see maintenance screen.' : '✅ Maintenance mode OFF — app is live.');
 }
-G('notif-bell').addEventListener('click',openNotifPanel);
 
+async function loadMaintenanceSetting() {
+  const { data } = await sb.from('app_config').select('value').eq('key', 'maintenance_mode').single();
+  G('maintenance-toggle')?.classList.toggle('on', data?.value === 'true');
+}
+
+function adminBypass() {
+  maintenanceBypass = true;
+  G('maintenance').classList.remove('on');
+  showScreen('auth');
+}
+
+// ═══════════════════════════════════════════
 // DARK MODE
-function toggleDark(){const dark=document.documentElement.getAttribute('data-theme')==='dark';document.documentElement.setAttribute('data-theme',dark?'light':'dark');G('dark-toggle').classList.toggle('on',!dark);S.dark=!dark;save();}
+// ═══════════════════════════════════════════
+function toggleDark() {
+  darkMode = !darkMode;
+  document.documentElement.setAttribute('data-theme', darkMode ? 'dark' : 'light');
+  G('dark-toggle').classList.toggle('on', darkMode);
+  localStorage.setItem('routyn_dark', darkMode);
+}
 
+// ═══════════════════════════════════════════
 // UTILS
-function openModal(id){G(id).classList.add('open');}
-function closeModal(id){G(id).classList.remove('open');}
-function openPanel(id){G(id).classList.add('open');}
-function closePanel(id){G(id).classList.remove('open');}
-document.querySelectorAll('.overlay').forEach(o=>o.addEventListener('click',e=>{if(e.target===o)o.classList.remove('open');}));
-function selChip(el){el.closest('.chip-row').querySelectorAll('.chip').forEach(c=>c.classList.remove('sel'));el.classList.add('sel');}
-function copyLink(id){const t=G(id)?.textContent||'';navigator.clipboard?.writeText(t).catch(()=>{});toast('Link copied!');}
-function signOut(){if(confirm('Sign out?')){localStorage.removeItem(KEY);location.reload();}}
-function todayStr(){return dtStr(new Date());}
-function dtStr(d){return d.toISOString().slice(0,10);}
-function pad(n){return String(n).padStart(2,'0');}
-function fmtT(t){if(!t)return'—';const[h,m]=t.split(':');const hr=parseInt(h);return`${hr%12||12}:${m} ${hr<12?'AM':'PM'}`;}
-function fmtSecs(s){return`${pad(Math.floor(s/60))}:${pad(s%60)}`;}
-function timeNow(){return new Date().toLocaleTimeString('en',{hour:'2-digit',minute:'2-digit'});}
-function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
-function toast(msg){const t=G('toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),2500);}
+// ═══════════════════════════════════════════
+function openModal(id) { G(id).classList.add('on'); }
+function closeModal(id) { G(id).classList.remove('on'); }
+function openPanel(id) { G(id).classList.add('on'); }
+function closePanel(id) {
+  G(id).classList.remove('on');
+  if (id === 'panel-circle' && msgSubscription) { msgSubscription.unsubscribe(); msgSubscription = null; }
+}
+document.querySelectorAll('.overlay').forEach(o => o.addEventListener('click', e => { if (e.target === o) o.classList.remove('on'); }));
+function selChip(el) { el.closest('.chip-row').querySelectorAll('.chip').forEach(c => c.classList.remove('on')); el.classList.add('on'); }
+function copyText(text) { navigator.clipboard?.writeText(text).catch(() => {}); toast('Link copied! 📋'); }
+function todayStr() { return dtStr(new Date()); }
+function dtStr(d) { return d.toISOString().slice(0, 10); }
+function pad(n) { return String(n).padStart(2, '0'); }
+function fmtT(t) { if (!t) return '—'; const [h, m] = t.split(':'); const hr = parseInt(h); return `${hr % 12 || 12}:${m} ${hr < 12 ? 'AM' : 'PM'}`; }
+function fmtDate(iso) { return new Date(iso).toLocaleTimeString('en', { hour: '2-digit', minute: '2-digit' }); }
+function fmtSecs(s) { return `${pad(Math.floor(s / 60))}:${pad(s % 60)}`; }
+function esc(s) { return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+function toast(msg) {
+  const t = G('toast'); t.textContent = msg; t.classList.add('on');
+  clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('on'), 2600);
+}
+
+// ═══════════════════════════════════════════
+// START
+// ═══════════════════════════════════════════
+boot();
 </script>
 </body>
 </html>
