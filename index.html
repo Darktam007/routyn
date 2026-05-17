@@ -1,3 +1,4 @@
+cat > /mnt/user-data/outputs/routyn.html << 'HTMLEOF'
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
@@ -29,45 +30,45 @@
 }
 html,body{width:100vw;height:100dvh;overflow:hidden;background:#0B0718;font-family:'DM Sans',sans-serif;color:var(--txt)}
 #app{width:100%;height:100dvh;display:flex;flex-direction:column;background:var(--bg);position:relative;overflow:hidden}
-
-/* SCREENS */
 .screen{display:none;flex-direction:column;width:100%;height:100dvh;overflow:hidden;background:var(--bg)}
 .screen.on{display:flex}
-
+/* LOADER */
+#loader{position:absolute;inset:0;background:linear-gradient(160deg,#3B1596,#6C3CE1);z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px}
+#loader.hide{display:none}
+.loader-logo{width:72px;height:72px;background:rgba(255,255,255,.15);border-radius:22px;border:2px solid rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center;font-family:'Sora',sans-serif;font-size:32px;font-weight:800;color:#fff}
+.loader-spin{width:32px;height:32px;border:3px solid rgba(255,255,255,.2);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
 /* MAINTENANCE */
-#maintenance{background:linear-gradient(160deg,#3B1596,#6C3CE1);align-items:center;justify-content:center;text-align:center;padding:40px 32px;gap:0}
+#maintenance{background:linear-gradient(160deg,#3B1596,#6C3CE1);align-items:center;justify-content:center;text-align:center;padding:40px 32px}
 .mt-icon{font-size:64px;margin-bottom:24px}
 .mt-title{font-family:'Sora',sans-serif;font-size:28px;font-weight:800;color:#fff;margin-bottom:12px}
 .mt-sub{font-size:15px;color:rgba(255,255,255,.65);line-height:1.7;max-width:280px}
 .mt-admin-btn{margin-top:40px;padding:12px 24px;background:rgba(255,255,255,.15);border:1.5px solid rgba(255,255,255,.3);border-radius:var(--rf);color:#fff;font-size:13px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif}
-
 /* AUTH */
-#auth{background:var(--bg);align-items:center;justify-content:flex-start;padding:0}
-.auth-inner{width:100%;flex:1;display:flex;flex-direction:column;padding:60px 28px 40px;overflow-y:auto}
+#auth{background:var(--bg)}
+.auth-inner{flex:1;display:flex;flex-direction:column;padding:56px 28px 40px;overflow-y:auto}
 .auth-inner::-webkit-scrollbar{display:none}
-.auth-logo{width:60px;height:60px;background:var(--p);border-radius:18px;display:flex;align-items:center;justify-content:center;font-family:'Sora',sans-serif;font-size:28px;font-weight:800;color:#fff;margin:0 auto 20px}
+.auth-logo{width:62px;height:62px;background:var(--p);border-radius:18px;display:flex;align-items:center;justify-content:center;font-family:'Sora',sans-serif;font-size:28px;font-weight:800;color:#fff;margin:0 auto 18px}
 .auth-title{font-family:'Sora',sans-serif;font-size:30px;font-weight:800;color:var(--txt);text-align:center;letter-spacing:-.5px;margin-bottom:6px}
-.auth-sub{font-size:14px;color:var(--txt3);text-align:center;margin-bottom:32px}
-.auth-tab-row{display:flex;background:var(--s2);border-radius:var(--rxs);padding:4px;margin-bottom:24px}
+.auth-sub{font-size:14px;color:var(--txt3);text-align:center;margin-bottom:28px}
+.auth-tabs{display:flex;background:var(--s2);border-radius:var(--rxs);padding:4px;margin-bottom:22px}
 .auth-tab{flex:1;padding:10px;border-radius:6px;border:none;background:transparent;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:600;color:var(--txt3);cursor:pointer;transition:all .18s}
 .auth-tab.on{background:var(--surface);color:var(--p);box-shadow:0 1px 4px rgba(0,0,0,.08)}
-.field{width:100%;padding:14px 16px;background:var(--surface);border:2px solid var(--border);border-radius:var(--rs);color:var(--txt);font-family:'DM Sans',sans-serif;font-size:15px;outline:none;transition:border .18s;margin-bottom:12px}
+.field{width:100%;padding:14px 16px;background:var(--surface);border:2px solid var(--border);border-radius:var(--rs);color:var(--txt);font-family:'DM Sans',sans-serif;font-size:15px;outline:none;transition:border .18s;margin-bottom:12px;display:block}
 .field:focus{border-color:var(--p)}
 .field::placeholder{color:var(--txt4)}
-.btn-main{width:100%;padding:16px;background:var(--p);color:#fff;border:none;border-radius:var(--rs);font-family:'Sora',sans-serif;font-size:16px;font-weight:700;cursor:pointer;transition:opacity .18s;letter-spacing:-.2px;display:flex;align-items:center;justify-content:center;gap:8px}
+.btn-main{width:100%;padding:16px;background:var(--p);color:#fff;border:none;border-radius:var(--rs);font-family:'Sora',sans-serif;font-size:16px;font-weight:700;cursor:pointer;transition:opacity .18s;display:flex;align-items:center;justify-content:center;gap:8px}
 .btn-main:hover{opacity:.9}
 .btn-main:disabled{opacity:.5;cursor:not-allowed}
-.auth-err{background:var(--redlo);border:1px solid var(--red);border-radius:var(--rxs);padding:10px 14px;font-size:13px;color:var(--red);margin-bottom:12px;display:none}
+.auth-err{background:var(--redlo);border:1.5px solid var(--red);border-radius:var(--rxs);padding:10px 14px;font-size:13px;color:var(--red);margin-bottom:12px;display:none;line-height:1.5}
 .auth-foot{font-size:12px;color:var(--txt4);text-align:center;margin-top:20px;line-height:1.7}
-
 /* JOIN LANDING */
-#join-landing{background:var(--bg);align-items:center;justify-content:center;padding:32px 24px;text-align:center}
+#join-landing{align-items:center;justify-content:center;padding:32px 24px}
 .jl-badge{display:inline-block;padding:6px 16px;background:var(--plo);color:var(--p);border-radius:var(--rf);font-size:12px;font-weight:700;margin-bottom:16px}
-.jl-name{font-family:'Sora',sans-serif;font-size:26px;font-weight:800;color:var(--txt);margin-bottom:8px}
-.jl-desc{font-size:14px;color:var(--txt3);margin-bottom:24px;line-height:1.6}
-.jl-meta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:32px}
-.jl-meta-item{font-size:13px;color:var(--txt3);background:var(--s2);padding:6px 14px;border-radius:var(--rf)}
-
+.jl-name{font-family:'Sora',sans-serif;font-size:26px;font-weight:800;color:var(--txt);margin-bottom:8px;text-align:center}
+.jl-desc{font-size:14px;color:var(--txt3);margin-bottom:20px;line-height:1.6;text-align:center;max-width:280px}
+.jl-meta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:28px}
+.jl-pill{font-size:13px;color:var(--txt3);background:var(--s2);padding:6px 14px;border-radius:var(--rf)}
 /* MAIN */
 #main{display:none;flex-direction:column;height:100dvh;overflow:hidden}
 #main.on{display:flex}
@@ -85,14 +86,12 @@ html,body{width:100vw;height:100dvh;overflow:hidden;background:#0B0718;font-fami
 .tab-page.on{display:flex}
 .scroller{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:16px 20px 24px}
 .scroller::-webkit-scrollbar{display:none}
-
 /* BOTTOM NAV */
 .bnav{flex-shrink:0;height:var(--navh);background:var(--surface);border-top:1.5px solid var(--border);display:flex;padding-bottom:env(safe-area-inset-bottom)}
 .nb{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:none;background:none;cursor:pointer;color:var(--txt4);font-family:'DM Sans',sans-serif;transition:color .15s}
 .nb.on{color:var(--p)}
 .nb svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .nb-lbl{font-size:10px;font-weight:600}
-
 /* COMPONENTS */
 .sec{display:flex;justify-content:space-between;align-items:center;margin:20px 0 12px}
 .sec-title{font-family:'Sora',sans-serif;font-size:15px;font-weight:700;color:var(--txt)}
@@ -107,7 +106,6 @@ html,body{width:100vw;height:100dvh;overflow:hidden;background:#0B0718;font-fami
 .sb-lbl{font-size:12px;color:rgba(255,255,255,.5);margin-top:2px}
 .sb-pct{font-family:'Sora',sans-serif;font-size:20px;font-weight:700;color:#fff}
 .sb-pct-lbl{font-size:11px;color:rgba(255,255,255,.45)}
-
 /* TASK CARDS */
 .task-card{border-radius:var(--r);padding:16px;margin-bottom:10px;cursor:pointer;transition:transform .15s;overflow:hidden}
 .task-card:active{transform:scale(.98)}
@@ -124,37 +122,27 @@ html,body{width:100vw;height:100dvh;overflow:hidden;background:#0B0718;font-fami
 .tp-dk{background:var(--s2);color:var(--txt3)}
 .tc-meta{margin-top:10px;font-size:12px;opacity:.8;display:flex;gap:10px}
 .tc-check{width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.2);border:none;cursor:pointer;color:#fff;font-size:15px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-
 /* CIRCLE CARDS */
 .circle-card{background:var(--surface);border:1.5px solid var(--border);border-radius:var(--r);padding:15px;margin-bottom:10px;cursor:pointer;display:flex;gap:13px;align-items:center;transition:box-shadow .18s}
 .circle-card:hover{box-shadow:var(--shadow)}
 .cir-ava{width:50px;height:50px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-family:'Sora',sans-serif;font-weight:800;font-size:16px;flex-shrink:0}
-.ca1{background:var(--plo);color:var(--p)}
-.ca2{background:var(--bluelo);color:var(--blue)}
-.ca3{background:var(--greenlo);color:var(--green)}
-.ca4{background:var(--orangelo);color:var(--orange)}
+.ca1{background:var(--plo);color:var(--p)}.ca2{background:var(--bluelo);color:var(--blue)}.ca3{background:var(--greenlo);color:var(--green)}.ca4{background:var(--orangelo);color:var(--orange)}
 .cir-name{font-family:'Sora',sans-serif;font-size:15px;font-weight:700;color:var(--txt)}
 .cir-meta{font-size:12px;color:var(--txt3);margin-top:3px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 .tag{display:inline-flex;padding:2px 8px;border-radius:var(--rf);font-size:10px;font-weight:700}
-.tag-p{background:var(--plo);color:var(--p)}
-.tag-g{background:var(--greenlo);color:var(--green)}
-.tag-o{background:var(--orangelo);color:var(--orange)}
-.tag-b{background:var(--bluelo);color:var(--blue)}
-
+.tag-p{background:var(--plo);color:var(--p)}.tag-g{background:var(--greenlo);color:var(--green)}.tag-o{background:var(--orangelo);color:var(--orange)}.tag-b{background:var(--bluelo);color:var(--blue)}
 /* TABS */
 .tab-bar{display:flex;gap:6px;padding:10px 20px 0;flex-shrink:0;background:var(--bg)}
 .tab{flex:1;padding:9px 6px;background:var(--s2);border:1.5px solid transparent;border-radius:var(--rxs);color:var(--txt3);font-family:'DM Sans',sans-serif;font-size:13px;font-weight:600;cursor:pointer;transition:all .18s;text-align:center}
 .tab.on{background:var(--plo);border-color:var(--p);color:var(--p)}
-
 /* CHIPS */
 .chip-row{display:flex;gap:8px;flex-wrap:wrap}
 .chip{padding:7px 14px;border-radius:var(--rf);border:1.5px solid var(--border);background:var(--s2);color:var(--txt3);font-size:13px;cursor:pointer;transition:all .18s;font-family:'DM Sans',sans-serif;font-weight:500}
 .chip.on{background:var(--plo);border-color:var(--p);color:var(--p);font-weight:600}
-
 /* OVERLAY / MODAL */
 .overlay{position:absolute;inset:0;background:rgba(8,4,20,.7);z-index:200;display:none;align-items:flex-end;backdrop-filter:blur(4px)}
 .overlay.on{display:flex}
-.modal{width:100%;background:var(--surface);border-radius:24px 24px 0 0;padding:18px 22px 44px;max-height:92dvh;overflow-y:auto}
+.modal{width:100%;background:var(--surface);border-radius:24px 24px 0 0;padding:18px 22px 44px;max-height:92dvh;overflow-y:auto;animation:slideUp .22s ease}
 .modal::-webkit-scrollbar{display:none}
 .mhandle{width:36px;height:4px;border-radius:2px;background:var(--border2);margin:0 auto 18px}
 .modal-title{font-family:'Sora',sans-serif;font-size:20px;font-weight:800;color:var(--txt);margin-bottom:18px;letter-spacing:-.3px}
@@ -175,8 +163,6 @@ textarea.field-m{resize:none}
 .step-dots{display:flex;gap:6px;justify-content:center;margin-bottom:18px}
 .step-dot{width:6px;height:6px;border-radius:3px;background:var(--border2);transition:all .25s}
 .step-dot.on{width:20px;background:var(--p)}
-
-/* CIRCLE TYPE */
 .ctype-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
 .ctype-card{padding:20px 14px;border:2px solid var(--border);border-radius:var(--rs);cursor:pointer;text-align:center;transition:all .18s;background:var(--s2)}
 .ctype-card.on{border-color:var(--p);background:var(--plo)}
@@ -184,28 +170,22 @@ textarea.field-m{resize:none}
 .ctype-card h3{font-family:'Sora',sans-serif;font-size:16px;font-weight:700;color:var(--txt);margin-bottom:6px}
 .ctype-card.on h3{color:var(--p)}
 .ctype-card p{font-size:12px;color:var(--txt3);line-height:1.5}
-
-/* INVITE BOX */
 .invite-box{background:var(--s2);border:1.5px dashed var(--border2);border-radius:var(--rs);padding:12px 14px;display:flex;align-items:center;gap:10px;margin-bottom:14px}
 .invite-url{flex:1;font-size:12px;color:var(--p);font-weight:600;word-break:break-all}
 .copy-btn{padding:7px 14px;border:1.5px solid var(--p);border-radius:var(--rf);background:transparent;color:var(--p);font-size:12px;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;white-space:nowrap;flex-shrink:0;transition:all .18s}
 .copy-btn:hover{background:var(--p);color:#fff}
-
 /* PANELS */
 .panel{position:absolute;inset:0;background:var(--bg);z-index:250;display:none;flex-direction:column;height:100dvh}
-.panel.on{display:flex}
+.panel.on{display:flex;animation:slideInR .22s ease}
 .panel-hdr{flex-shrink:0;height:var(--hdrh);display:flex;align-items:center;gap:12px;padding:0 20px;border-bottom:1.5px solid var(--border);background:var(--surface)}
 .back-btn{width:36px;height:36px;border-radius:11px;background:var(--s2);border:1.5px solid var(--border);color:var(--txt3);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:700;flex-shrink:0}
 .panel-title{font-family:'Sora',sans-serif;font-size:17px;font-weight:700;color:var(--txt)}
 .panel-sub{font-size:12px;color:var(--txt3);margin-top:1px}
 .panel-scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
 .panel-scroll::-webkit-scrollbar{display:none}
-
-/* CIRCLE DETAIL */
 .cd-tabs{display:flex;gap:4px;padding:8px 16px;flex-shrink:0;background:var(--bg);border-bottom:1.5px solid var(--border)}
 .cd-tab{flex:1;padding:8px 4px;background:var(--s2);border:1.5px solid transparent;border-radius:var(--rxs);color:var(--txt3);font-size:12px;font-weight:700;cursor:pointer;transition:all .18s;text-align:center;font-family:'DM Sans',sans-serif}
 .cd-tab.on{background:var(--plo);border-color:var(--p);color:var(--p)}
-
 /* CHAT */
 .chat-area{flex:1;overflow-y:auto;padding:12px 16px;display:flex;flex-direction:column;gap:10px}
 .chat-area::-webkit-scrollbar{display:none}
@@ -225,9 +205,8 @@ textarea.field-m{resize:none}
 .chat-input::placeholder{color:var(--txt4)}
 .chat-send{width:36px;height:36px;border-radius:50%;background:var(--p);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .chat-send svg{width:15px;height:15px;stroke:#fff;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
-.chat-action{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--border);background:var(--s2);cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .18s}
+.chat-action{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--border);background:var(--s2);cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .chat-action svg{width:15px;height:15px;stroke:var(--txt3);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-
 /* MEMBERS */
 .member-row{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--border)}
 .m-ava{width:40px;height:40px;border-radius:12px;background:var(--plo);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;color:var(--p);flex-shrink:0}
@@ -235,10 +214,9 @@ textarea.field-m{resize:none}
 .m-sub{font-size:12px;color:var(--txt3);margin-top:1px}
 .m-admin{font-size:10px;padding:2px 7px;background:var(--p);color:#fff;border-radius:4px;font-weight:700}
 .m-remove{padding:5px 10px;border:1.5px solid var(--red);border-radius:var(--rf);background:transparent;color:var(--red);font-size:11px;font-weight:700;cursor:pointer;margin-left:auto;font-family:'DM Sans',sans-serif}
-
 /* PROFILE */
 .pf-hero{padding:24px 20px;text-align:center;border-bottom:1.5px solid var(--border)}
-.pf-ava{width:78px;height:78px;border-radius:24px;background:var(--p);display:flex;align-items:center;justify-content:center;font-family:'Sora',sans-serif;font-size:28px;font-weight:800;color:#fff;margin:0 auto 14px;cursor:pointer;position:relative;background-size:cover;background-position:center}
+.pf-ava{width:78px;height:78px;border-radius:24px;background:var(--p);display:flex;align-items:center;justify-content:center;font-family:'Sora',sans-serif;font-size:28px;font-weight:800;color:#fff;margin:0 auto 14px;cursor:pointer;position:relative}
 .pf-ava-edit{position:absolute;bottom:-4px;right:-4px;width:22px;height:22px;border-radius:50%;background:var(--p2);border:2px solid var(--surface);display:flex;align-items:center;justify-content:center;font-size:11px}
 .pf-name{font-family:'Sora',sans-serif;font-size:21px;font-weight:800;color:var(--txt);letter-spacing:-.4px}
 .pf-uname{font-size:14px;color:var(--txt3);margin-top:3px}
@@ -254,12 +232,11 @@ textarea.field-m{resize:none}
 .chart-sel{background:var(--s2);border:1.5px solid var(--border);border-radius:var(--rxs);padding:5px 10px;font-family:'DM Sans',sans-serif;font-size:12px;color:var(--txt);cursor:pointer;outline:none;font-weight:600}
 .bar-chart{display:flex;gap:4px;align-items:flex-end;height:80px}
 .bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px}
-.bar{width:100%;border-radius:4px 4px 0 0;background:var(--plo);transition:height .35s ease;min-height:4px;cursor:pointer}
+.bar{width:100%;border-radius:4px 4px 0 0;background:var(--plo);transition:height .35s ease;min-height:4px}
 .bar:hover,.bar.today{background:var(--p)}
 .bar-lbl{font-size:9px;color:var(--txt4);font-weight:600}
 .chart-sum{font-size:13px;color:var(--txt3);margin-top:10px;line-height:1.5}
 .chart-hi{color:var(--p);font-weight:700}
-
 /* SETTINGS */
 .settings-wrap{padding:0 20px}
 .sg-title{font-size:11px;color:var(--txt4);font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:16px 0 8px}
@@ -271,7 +248,6 @@ textarea.field-m{resize:none}
 .toggle::after{content:'';position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
 .toggle.on{background:var(--p)}
 .toggle.on::after{left:23px}
-
 /* DISCOVER */
 .disc-card{background:var(--surface);border:1.5px solid var(--border);border-radius:var(--r);padding:15px;margin-bottom:10px}
 .disc-name{font-family:'Sora',sans-serif;font-size:15px;font-weight:700;color:var(--txt);margin-bottom:4px}
@@ -286,13 +262,11 @@ textarea.field-m{resize:none}
 .search-bar input{flex:1;background:none;border:none;outline:none;font-family:'DM Sans',sans-serif;font-size:14px;color:var(--txt)}
 .search-bar input::placeholder{color:var(--txt4)}
 .search-bar svg{width:16px;height:16px;stroke:var(--txt4);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
-
 /* STARS */
 .stars{display:flex;gap:8px;justify-content:center;margin:14px 0}
 .star{font-size:34px;cursor:pointer;opacity:.25;transition:opacity .15s;user-select:none}
 .star.on{opacity:1}
-
-/* EXEC SCREEN */
+/* EXEC */
 #exec-screen{position:absolute;inset:0;background:linear-gradient(170deg,#0D0525,#3B0F8C);z-index:300;display:none;flex-direction:column;align-items:center;justify-content:center;padding:40px 28px;text-align:center;height:100dvh}
 #exec-screen.on{display:flex}
 .exec-close{position:absolute;top:calc(20px + env(safe-area-inset-top));right:20px;width:36px;height:36px;border-radius:11px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.5);font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-weight:700}
@@ -306,58 +280,41 @@ textarea.field-m{resize:none}
 .ring-lbl{font-size:12px;color:rgba(255,255,255,.35);margin-top:4px}
 .btn-showedup{width:100%;padding:17px;background:var(--p);border:none;border-radius:var(--rs);font-family:'Sora',sans-serif;font-size:17px;font-weight:800;color:#fff;cursor:pointer}
 .exec-hint{font-size:12px;color:rgba(255,255,255,.3);margin-top:12px}
-
 /* SUCCESS */
 #success{position:absolute;inset:0;background:var(--green);z-index:400;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;height:100dvh}
 #success.on{display:flex}
-.suc-check{font-size:62px}
-.suc-title{font-family:'Sora',sans-serif;font-size:28px;font-weight:800;color:#fff;letter-spacing:-.5px}
-.suc-sub{font-size:14px;color:rgba(255,255,255,.7)}
-
 /* FAB */
-.fab{position:absolute;bottom:calc(var(--navh) + 16px);right:20px;width:54px;height:54px;border-radius:17px;background:var(--p);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(108,60,225,.4);z-index:40;transition:transform .18s}
-.fab:active{transform:scale(.93)}
+.fab{position:absolute;bottom:calc(var(--navh) + 16px);right:20px;width:54px;height:54px;border-radius:17px;background:var(--p);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(108,60,225,.4);z-index:40}
 .fab svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
-
-/* LOADER */
-.loader{display:inline-block;width:18px;height:18px;border:2.5px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-.loading-screen{position:absolute;inset:0;background:var(--bg);display:flex;align-items:center;justify-content:center;z-index:500;flex-direction:column;gap:16px}
-.loading-screen.hide{display:none}
-.loading-logo{width:60px;height:60px;background:var(--p);border-radius:18px;display:flex;align-items:center;justify-content:center;font-family:'Sora',sans-serif;font-size:26px;font-weight:800;color:#fff}
-.loading-spinner{width:32px;height:32px;border:3px solid var(--border);border-top-color:var(--p);border-radius:50%;animation:spin .7s linear infinite}
-
 /* TOAST */
 #toast{position:absolute;bottom:calc(var(--navh) + 12px);left:50%;transform:translateX(-50%) translateY(12px);background:var(--txt);color:var(--bg);padding:10px 22px;border-radius:var(--rf);font-size:13px;font-weight:600;z-index:9999;white-space:nowrap;opacity:0;transition:all .22s;pointer-events:none;font-family:'DM Sans',sans-serif}
 #toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
-
-/* OPT CARDS */
+/* OPT CARD */
 .opt-card{padding:16px 12px;background:var(--surface);border:2px solid var(--border);border-radius:var(--rs);cursor:pointer;transition:all .18s;text-align:center}
 .opt-card.on{background:var(--plo);border-color:var(--p)}
 .oc-icon{font-size:24px;display:block;margin-bottom:8px}
 .oc-lbl{font-size:14px;color:var(--txt3);font-weight:600}
 .opt-card.on .oc-lbl{color:var(--p)}
-
+/* SPINNER inside button */
+.spin-sm{display:inline-block;width:16px;height:16px;border:2.5px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite}
 @keyframes slideUp{from{transform:translateY(40px);opacity:0}to{transform:translateY(0);opacity:1}}
 @keyframes slideInR{from{transform:translateX(100%)}to{transform:translateX(0)}}
-.modal{animation:slideUp .22s ease}
-.panel.on{animation:slideInR .22s ease}
 </style>
 </head>
 <body>
 <div id="app">
 
-<!-- LOADING -->
-<div class="loading-screen" id="loader">
-  <div class="loading-logo">R</div>
-  <div class="loading-spinner"></div>
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-logo">R</div>
+  <div class="loader-spin"></div>
 </div>
 
 <!-- MAINTENANCE -->
 <div class="screen" id="maintenance">
   <div class="mt-icon">🔧</div>
   <div class="mt-title">We'll be right back</div>
-  <div class="mt-sub">Routyn is currently undergoing maintenance. We're working hard to improve your experience. Check back soon.</div>
+  <div class="mt-sub">Routyn is undergoing maintenance. We're working hard to improve your experience. Check back soon.</div>
   <button class="mt-admin-btn" onclick="adminBypass()">Admin access</button>
 </div>
 
@@ -367,18 +324,16 @@ textarea.field-m{resize:none}
     <div class="auth-logo">R</div>
     <div class="auth-title">Routyn</div>
     <div class="auth-sub">Execute. Consistently.</div>
-    <div class="auth-tab-row">
+    <div class="auth-tabs">
       <button class="auth-tab on" id="at-login" onclick="switchAuthTab('login')">Sign in</button>
       <button class="auth-tab" id="at-signup" onclick="switchAuthTab('signup')">Sign up</button>
     </div>
-    <div id="auth-err" class="auth-err"></div>
-    <!-- LOGIN -->
+    <div class="auth-err" id="auth-err"></div>
     <div id="login-form">
       <input class="field" id="login-email" type="email" placeholder="Email address" autocomplete="email"/>
       <input class="field" id="login-pass" type="password" placeholder="Password" autocomplete="current-password"/>
       <button class="btn-main" id="login-btn" onclick="doLogin()">Sign in</button>
     </div>
-    <!-- SIGNUP -->
     <div id="signup-form" style="display:none">
       <input class="field" id="su-name" type="text" placeholder="Full name" autocomplete="name"/>
       <input class="field" id="su-username" type="text" placeholder="Username (no spaces)" autocomplete="off"/>
@@ -390,19 +345,19 @@ textarea.field-m{resize:none}
   </div>
 </div>
 
-<!-- JOIN LANDING (for invite links) -->
+<!-- JOIN LANDING -->
 <div class="screen" id="join-landing">
-  <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 24px;text-align:center;overflow-y:auto">
+  <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 24px;overflow-y:auto">
     <div class="jl-badge">You've been invited</div>
-    <div class="jl-name" id="jl-name">Loading circle…</div>
+    <div class="jl-name" id="jl-name">Loading…</div>
     <div class="jl-desc" id="jl-desc"></div>
     <div class="jl-meta" id="jl-meta"></div>
-    <button class="btn-main" id="jl-join-btn" onclick="handleJoinLanding()" style="width:100%;max-width:300px">Join this circle →</button>
-    <button class="btn-sec" style="margin-top:8px;width:100%;max-width:300px" onclick="showScreen('auth')">Sign in instead</button>
+    <button class="btn-main" style="width:100%;max-width:300px" onclick="handleJoinLanding()">Sign up to join →</button>
+    <button class="btn-sec" style="width:100%;max-width:300px;margin-top:10px" onclick="showScreen('auth')">Already have an account</button>
   </div>
 </div>
 
-<!-- MAIN APP -->
+<!-- MAIN -->
 <div id="main">
   <div class="hdr">
     <div>
@@ -410,7 +365,7 @@ textarea.field-m{resize:none}
       <div class="hdr-name" id="hdr-name">—</div>
     </div>
     <div class="hdr-right">
-      <div class="ico-btn" id="notif-bell" onclick="openPanel('panel-notif')">
+      <div class="ico-btn" onclick="openPanel('panel-notif')">
         <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
         <div class="ndot" id="ndot" style="display:none"></div>
       </div>
@@ -465,19 +420,11 @@ textarea.field-m{resize:none}
         <div id="cir-mine">
           <div id="my-circles-list"></div>
           <div id="circles-empty" style="display:none">
-            <div class="empty">
-              <div class="empty-ico">👥</div>
-              <div class="empty-title">No circles yet</div>
-              <div class="empty-sub">Create a free or paid circle and invite people to hold each other accountable.</div>
-              <button class="btn-empty" onclick="openModal('modal-ctype')">+ Create Circle</button>
-            </div>
+            <div class="empty"><div class="empty-ico">👥</div><div class="empty-title">No circles yet</div><div class="empty-sub">Create a circle and invite others to hold each other accountable.</div><button class="btn-empty" onclick="openModal('modal-ctype')">+ Create Circle</button></div>
           </div>
         </div>
         <div id="cir-disc" style="display:none">
-          <div class="search-bar">
-            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            <input type="text" id="disc-search" placeholder="Search by name…" oninput="renderDiscover()"/>
-          </div>
+          <div class="search-bar"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input type="text" id="disc-search" placeholder="Search by name…" oninput="renderDiscover()"/></div>
           <div id="discover-list"></div>
         </div>
       </div>
@@ -492,9 +439,7 @@ textarea.field-m{resize:none}
       </div>
       <div class="scroller" style="padding-top:12px">
         <div id="task-list"></div>
-        <div id="task-empty" style="display:none">
-          <div class="empty"><div class="empty-ico">📅</div><div class="empty-title">Nothing here</div><div class="empty-sub">Create a task to start tracking your execution.</div></div>
-        </div>
+        <div id="task-empty" style="display:none"><div class="empty"><div class="empty-ico">📅</div><div class="empty-title">Nothing here</div><div class="empty-sub">Create a task to start tracking.</div></div></div>
       </div>
       <button class="fab" onclick="openModal('modal-task')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
     </div>
@@ -521,13 +466,9 @@ textarea.field-m{resize:none}
         <div style="padding:0 20px">
           <div class="sec" style="margin-top:8px"><div class="sec-title">Productivity</div></div>
           <div class="chart-card">
-            <div class="chart-hdr">
-              <div class="chart-title">Sessions completed</div>
+            <div class="chart-hdr"><div class="chart-title">Sessions completed</div>
               <select class="chart-sel" id="chart-period" onchange="renderChart()">
-                <option value="7">7 days</option>
-                <option value="30">30 days</option>
-                <option value="60">60 days</option>
-                <option value="90">90 days</option>
+                <option value="7">7 days</option><option value="30">30 days</option><option value="60">60 days</option><option value="90">90 days</option>
               </select>
             </div>
             <div class="bar-chart" id="prod-chart"></div>
@@ -555,13 +496,10 @@ textarea.field-m{resize:none}
           <div class="setting-row" style="cursor:pointer" onclick="openModal('modal-email')"><span class="setting-lbl">Change email</span><span class="setting-val" id="settings-email">—</span></div>
           <div class="setting-row"><span class="setting-lbl">Timezone</span><span class="setting-val" id="settings-tz">—</span></div>
           <div class="sg-title">App Admin</div>
-          <div class="setting-row">
-            <span class="setting-lbl">🔧 Maintenance mode</span>
-            <button class="toggle" id="maintenance-toggle" onclick="toggleMaintenance()"></button>
-          </div>
+          <div class="setting-row"><span class="setting-lbl">🔧 Maintenance mode</span><button class="toggle" id="maintenance-toggle" onclick="toggleMaintenance()"></button></div>
           <div style="font-size:12px;color:var(--txt4);padding:4px 0 12px;line-height:1.5">When on, all users see a maintenance screen. You can still access the app.</div>
-          <div class="sg-title">Version</div>
-          <div class="setting-row"><span class="setting-lbl">App version</span><span class="setting-val">1.0.0</span></div>
+          <div class="sg-title">App</div>
+          <div class="setting-row"><span class="setting-lbl">Version</span><span class="setting-val">1.0.0</span></div>
           <div class="setting-row" style="cursor:pointer;padding:16px 0" onclick="signOut()"><span class="setting-lbl" style="color:var(--red)">Sign out</span></div>
         </div>
       </div>
@@ -569,33 +507,16 @@ textarea.field-m{resize:none}
 
   </div>
 
-  <!-- BOTTOM NAV -->
   <nav class="bnav">
-    <button class="nb on" id="nb-home" onclick="switchTab('home')">
-      <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-      <span class="nb-lbl">Home</span>
-    </button>
-    <button class="nb" id="nb-circles" onclick="switchTab('circles')">
-      <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 1 0-16 0"/></svg>
-      <span class="nb-lbl">Circles</span>
-    </button>
-    <button class="nb" id="nb-tasks" onclick="switchTab('tasks')">
-      <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-      <span class="nb-lbl">Tasks</span>
-    </button>
-    <button class="nb" id="nb-profile" onclick="switchTab('profile')">
-      <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-      <span class="nb-lbl">Profile</span>
-    </button>
-    <button class="nb" id="nb-settings" onclick="switchTab('settings')">
-      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-      <span class="nb-lbl">Settings</span>
-    </button>
+    <button class="nb on" id="nb-home" onclick="switchTab('home')"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span class="nb-lbl">Home</span></button>
+    <button class="nb" id="nb-circles" onclick="switchTab('circles')"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 1 0-16 0"/></svg><span class="nb-lbl">Circles</span></button>
+    <button class="nb" id="nb-tasks" onclick="switchTab('tasks')"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><span class="nb-lbl">Tasks</span></button>
+    <button class="nb" id="nb-profile" onclick="switchTab('profile')"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span class="nb-lbl">Profile</span></button>
+    <button class="nb" id="nb-settings" onclick="switchTab('settings')"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span class="nb-lbl">Settings</span></button>
   </nav>
 </div>
 
 <!-- MODALS -->
-<!-- CREATE TASK -->
 <div class="overlay" id="modal-task">
   <div class="modal">
     <div class="mhandle"></div>
@@ -607,33 +528,27 @@ textarea.field-m{resize:none}
       <div class="fgroup"><label class="flabel">Time *</label><input class="field-m" id="t-time" type="time"/></div>
     </div>
     <div class="fgroup"><label class="flabel">Priority</label>
-      <div class="chip-row">
-        <div class="chip on" data-g="priority" onclick="selChip(this)">Normal</div>
-        <div class="chip" data-g="priority" onclick="selChip(this)">High</div>
-        <div class="chip" data-g="priority" onclick="selChip(this)">Critical</div>
-      </div>
+      <div class="chip-row"><div class="chip on" data-g="priority" onclick="selChip(this)">Normal</div><div class="chip" data-g="priority" onclick="selChip(this)">High</div><div class="chip" data-g="priority" onclick="selChip(this)">Critical</div></div>
     </div>
     <button class="btn-main" id="save-task-btn" onclick="saveTask()">Schedule Task ✓</button>
     <button class="btn-sec" onclick="closeModal('modal-task')">Cancel</button>
   </div>
 </div>
 
-<!-- CIRCLE TYPE -->
 <div class="overlay" id="modal-ctype">
   <div class="modal">
     <div class="mhandle"></div>
     <div class="modal-title">Create a Circle</div>
     <div class="ctype-grid">
-      <div class="ctype-card on" id="ct-free" onclick="pickCType('free')"><span class="ctype-icon">🆓</span><h3>Free</h3><p>Up to 10 members. Admin approves joins.</p></div>
+      <div class="ctype-card on" id="ct-free" onclick="pickCType('free')"><span class="ctype-icon">🆓</span><h3>Free</h3><p>Up to 10 members. Admin approves all joins.</p></div>
       <div class="ctype-card" id="ct-paid" onclick="pickCType('paid')"><span class="ctype-icon">💎</span><h3>Paid</h3><p>Up to 1000 members via Paystack payment.</p></div>
     </div>
-    <div id="ct-paid-note" style="display:none"><div class="info-box"><p>Paid circles accept members after Paystack payment. You'll provide the payment link in the next step.</p></div></div>
+    <div id="ct-paid-note" style="display:none"><div class="info-box"><p>Paid circles accept members after Paystack payment. Provide your payment link in the next step.</p></div></div>
     <button class="btn-main" onclick="startCCreate()">Continue →</button>
     <button class="btn-sec" onclick="closeModal('modal-ctype')">Cancel</button>
   </div>
 </div>
 
-<!-- CREATE CIRCLE -->
 <div class="overlay" id="modal-ccreate">
   <div class="modal">
     <div class="mhandle"></div>
@@ -656,27 +571,21 @@ textarea.field-m{resize:none}
       <div class="modal-title">Visibility</div>
       <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:20px">
         <div class="opt-card on" id="vis-priv" onclick="pickVis('private')" style="display:flex;align-items:center;gap:14px;text-align:left;padding:16px"><span style="font-size:24px">🔒</span><div><div style="font-size:15px;font-weight:700;color:var(--txt)">Private</div><div style="font-size:13px;color:var(--txt3);margin-top:2px">Invite-only. Not searchable.</div></div></div>
-        <div class="opt-card" id="vis-pub" onclick="pickVis('public')" style="display:flex;align-items:center;gap:14px;text-align:left;padding:16px"><span style="font-size:24px">🌐</span><div><div style="font-size:15px;font-weight:700;color:var(--txt)">Public</div><div style="font-size:13px;color:var(--txt3);margin-top:2px">Visible on Discover. Anyone can request to join.</div></div></div>
+        <div class="opt-card" id="vis-pub" onclick="pickVis('public')" style="display:flex;align-items:center;gap:14px;text-align:left;padding:16px"><span style="font-size:24px">🌐</span><div><div style="font-size:15px;font-weight:700;color:var(--txt)">Public</div><div style="font-size:13px;color:var(--txt3);margin-top:2px">Visible on Discover. Anyone can request.</div></div></div>
       </div>
       <button class="btn-main" id="save-circle-btn" onclick="saveCircle()">Create Circle ✓</button>
       <button class="btn-sec" onclick="ccGo(1)">← Back</button>
     </div>
     <div id="cc-s3" style="display:none">
       <div class="modal-title">Circle Created 🎉</div>
-      <div class="info-box"><p>Share the invite link below. Anyone who taps it can sign up and request to join your circle.</p></div>
-      <div class="invite-box">
-        <div class="invite-url" id="confirm-link">—</div>
-        <button class="copy-btn" onclick="copyText(G('confirm-link').textContent)">Copy</button>
-      </div>
-      <div style="font-size:13px;color:var(--txt3);line-height:1.7;margin-bottom:16px">
-        Admin: <strong style="color:var(--txt)" id="confirm-admin">You</strong> · Type: <strong style="color:var(--txt)" id="confirm-type">Free</strong> · Visibility: <strong style="color:var(--txt)" id="confirm-vis">Private</strong>
-      </div>
+      <div class="info-box"><p>Share this link. Anyone who taps it can sign up and request to join your circle.</p></div>
+      <div class="invite-box"><div class="invite-url" id="confirm-link">—</div><button class="copy-btn" onclick="copyText(G('confirm-link').textContent)">Copy</button></div>
+      <div style="font-size:13px;color:var(--txt3);line-height:1.8;margin-bottom:16px">Admin: <strong style="color:var(--txt)" id="confirm-admin">You</strong> · Type: <strong style="color:var(--txt)" id="confirm-type">Free</strong> · Visibility: <strong style="color:var(--txt)" id="confirm-vis">Private</strong></div>
       <button class="btn-main" onclick="openCreatedCircle()">Open Circle →</button>
     </div>
   </div>
 </div>
 
-<!-- EDIT PROFILE -->
 <div class="overlay" id="modal-edit-profile">
   <div class="modal">
     <div class="mhandle"></div>
@@ -689,7 +598,6 @@ textarea.field-m{resize:none}
   </div>
 </div>
 
-<!-- CHANGE EMAIL -->
 <div class="overlay" id="modal-email">
   <div class="modal">
     <div class="mhandle"></div>
@@ -700,39 +608,34 @@ textarea.field-m{resize:none}
   </div>
 </div>
 
-<!-- JOIN CIRCLE MODAL -->
 <div class="overlay" id="modal-join">
   <div class="modal">
     <div class="mhandle"></div>
     <div class="modal-title" id="join-modal-title">Join Circle</div>
     <div id="join-free-section">
       <div class="info-box"><p>This circle requires a short application. The admin will review and approve your request.</p></div>
-      <div class="fgroup"><label class="flabel">Why do you want to join? *</label><textarea class="field-m" id="j-reason" rows="4" placeholder="Tell the admin about yourself and why you want to join…"></textarea></div>
+      <div class="fgroup"><label class="flabel">Why do you want to join? *</label><textarea class="field-m" id="j-reason" rows="4" placeholder="Tell the admin about yourself…"></textarea></div>
       <button class="btn-main" id="submit-join-btn" onclick="submitJoinRequest()">Submit Application</button>
     </div>
     <div id="join-paid-section" style="display:none">
-      <div class="warn-box"><p>This is a paid circle. Complete payment via Paystack to join automatically.</p></div>
+      <div class="warn-box"><p>This is a paid circle. Complete payment to join automatically.</p></div>
       <button class="btn-main" onclick="simulatePay()">Pay &amp; Join via Paystack →</button>
     </div>
     <button class="btn-sec" onclick="closeModal('modal-join')">Cancel</button>
   </div>
 </div>
 
-<!-- RATE CIRCLE -->
 <div class="overlay" id="modal-rate">
   <div class="modal" style="text-align:center">
     <div class="mhandle"></div>
     <div class="modal-title">Rate this Circle</div>
     <div style="font-size:14px;color:var(--txt3)">How's your experience been?</div>
-    <div class="stars" id="star-row">
-      <span class="star" onclick="tapStar(1)">★</span><span class="star" onclick="tapStar(2)">★</span><span class="star" onclick="tapStar(3)">★</span><span class="star" onclick="tapStar(4)">★</span><span class="star" onclick="tapStar(5)">★</span>
-    </div>
+    <div class="stars" id="star-row"><span class="star" onclick="tapStar(1)">★</span><span class="star" onclick="tapStar(2)">★</span><span class="star" onclick="tapStar(3)">★</span><span class="star" onclick="tapStar(4)">★</span><span class="star" onclick="tapStar(5)">★</span></div>
     <button class="btn-main" onclick="submitRate()">Submit Rating</button>
     <button class="btn-sec" onclick="closeModal('modal-rate')">Cancel</button>
   </div>
 </div>
 
-<!-- ADMIN PANEL -->
 <div class="overlay" id="modal-admin">
   <div class="modal">
     <div class="mhandle"></div>
@@ -740,10 +643,7 @@ textarea.field-m{resize:none}
     <div class="fgroup"><label class="flabel">Circle name</label><input class="field-m" id="ap-name" type="text"/></div>
     <div class="fgroup"><label class="flabel">Description</label><textarea class="field-m" id="ap-desc" rows="2"></textarea></div>
     <div id="ap-pay-row" style="display:none"><div class="fgroup"><label class="flabel">Paystack link</label><input class="field-m" id="ap-pay" type="url"/></div></div>
-    <div class="fgroup" style="display:flex;align-items:center;justify-content:space-between">
-      <label class="flabel" style="margin:0">Lock chat</label>
-      <button class="toggle" id="chat-lock-toggle" onclick="this.classList.toggle('on')"></button>
-    </div>
+    <div class="fgroup" style="display:flex;align-items:center;justify-content:space-between"><label class="flabel" style="margin:0">Lock chat</label><button class="toggle" id="chat-lock-toggle" onclick="this.classList.toggle('on')"></button></div>
     <button class="btn-main" onclick="saveAdminPanel()">Save Changes</button>
     <button class="btn-sec" style="color:var(--orange);border-color:var(--orange)" onclick="pauseCircle()">⏸ Pause Circle</button>
     <button class="btn-danger" onclick="deleteCircle()">🗑 Delete Circle</button>
@@ -752,35 +652,24 @@ textarea.field-m{resize:none}
 </div>
 
 <!-- PANELS -->
-<!-- NOTIFICATIONS -->
 <div class="panel" id="panel-notif">
-  <div class="panel-hdr">
-    <button class="back-btn" onclick="closePanel('panel-notif')">←</button>
-    <div class="panel-title">Notifications</div>
-  </div>
+  <div class="panel-hdr"><button class="back-btn" onclick="closePanel('panel-notif')">←</button><div class="panel-title">Notifications</div></div>
   <div class="panel-scroll" id="notif-list" style="padding:0">
-    <div class="empty" id="notif-empty"><div class="empty-ico">🔔</div><div class="empty-title">All caught up</div><div class="empty-sub">Your notifications will appear here.</div></div>
+    <div class="empty" id="notif-empty"><div class="empty-ico">🔔</div><div class="empty-title">All caught up</div><div class="empty-sub">Notifications will appear here.</div></div>
   </div>
 </div>
 
-<!-- CIRCLE DETAIL -->
 <div class="panel" id="panel-circle">
   <div class="panel-hdr">
     <button class="back-btn" onclick="closePanel('panel-circle')">←</button>
-    <div style="flex:1">
-      <div class="panel-title" id="cd-name">—</div>
-      <div class="panel-sub" id="cd-sub">—</div>
-    </div>
-    <div class="ico-btn" id="cd-admin-btn" style="display:none" onclick="openAdminPanel()">
-      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-    </div>
+    <div style="flex:1"><div class="panel-title" id="cd-name">—</div><div class="panel-sub" id="cd-sub">—</div></div>
+    <div class="ico-btn" id="cd-admin-btn" style="display:none" onclick="openAdminPanel()"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></div>
   </div>
   <div class="cd-tabs">
     <button class="cd-tab on" id="cdt-chat" onclick="switchCDTab('chat')">Chat</button>
     <button class="cd-tab" id="cdt-members" onclick="switchCDTab('members')">Members</button>
     <button class="cd-tab" id="cdt-info" onclick="switchCDTab('info')">Info</button>
   </div>
-  <!-- Chat -->
   <div id="cdtc-chat" style="display:flex;flex-direction:column;flex:1;overflow:hidden">
     <div class="chat-area" id="chat-msgs"></div>
     <div id="chat-locked-bar" class="chat-locked-bar" style="display:none">🔒 Chat is locked by admin</div>
@@ -791,279 +680,216 @@ textarea.field-m{resize:none}
       <button class="chat-send" onclick="sendMsg()"><svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></button>
     </div>
   </div>
-  <!-- Members -->
   <div id="cdtc-members" style="display:none;flex:1;overflow-y:auto">
     <div id="cd-members-list"></div>
     <div style="padding:14px 16px"><button onclick="openModal('modal-rate')" style="width:100%;padding:12px;background:var(--plo);border:1.5px solid var(--p);border-radius:var(--rs);color:var(--p);font-family:'DM Sans',sans-serif;font-size:14px;font-weight:700;cursor:pointer">⭐ Rate this circle</button></div>
   </div>
-  <!-- Info -->
   <div id="cdtc-info" style="display:none;padding:16px;overflow-y:auto;flex:1">
     <div id="cd-info-body"></div>
-    <div style="margin-top:14px">
-      <div class="invite-box"><div class="invite-url" id="cd-invite-link">—</div><button class="copy-btn" onclick="copyText(G('cd-invite-link').textContent)">Copy</button></div>
-    </div>
+    <div style="margin-top:14px"><div class="invite-box"><div class="invite-url" id="cd-invite-link">—</div><button class="copy-btn" onclick="copyText(G('cd-invite-link').textContent)">Copy</button></div></div>
     <button class="btn-danger" style="margin-top:8px" onclick="leaveCircle()">Leave Circle</button>
   </div>
 </div>
 
-<!-- EXEC SCREEN -->
+<!-- EXEC -->
 <div id="exec-screen">
   <button class="exec-close" onclick="closeExec()">✕</button>
   <div class="exec-lbl">⚡ Execution Mode</div>
   <div class="exec-title" id="exec-title">—</div>
   <div class="exec-sub" id="exec-sub">—</div>
   <div class="exec-ring">
-    <svg viewBox="0 0 190 190">
-      <circle cx="95" cy="95" r="83" fill="none" stroke="rgba(255,255,255,0.07)" stroke-width="12"/>
-      <circle cx="95" cy="95" r="83" fill="none" stroke="var(--p)" stroke-width="12" stroke-dasharray="521" stroke-dashoffset="130" stroke-linecap="round" id="exec-ring-c"/>
-    </svg>
+    <svg viewBox="0 0 190 190"><circle cx="95" cy="95" r="83" fill="none" stroke="rgba(255,255,255,0.07)" stroke-width="12"/><circle cx="95" cy="95" r="83" fill="none" stroke="var(--p)" stroke-width="12" stroke-dasharray="521" stroke-dashoffset="130" stroke-linecap="round" id="exec-ring-c"/></svg>
     <div class="ring-center"><div class="ring-time" id="exec-timer">--:--</div><div class="ring-lbl">until session</div></div>
   </div>
   <button class="btn-showedup" onclick="showedUp()">I showed up ✓</button>
   <div class="exec-hint">Check in to record your attendance and update your streak</div>
 </div>
 
-<!-- SUCCESS -->
 <div id="success">
-  <div class="suc-check">✓</div>
-  <div class="suc-title">You showed up!</div>
-  <div class="suc-sub" id="suc-sub">Streak updated · Keep going!</div>
+  <div style="font-size:62px">✓</div>
+  <div style="font-family:'Sora',sans-serif;font-size:28px;font-weight:800;color:#fff;letter-spacing:-.5px">You showed up!</div>
+  <div style="font-size:14px;color:rgba(255,255,255,.7)" id="suc-sub">Streak updated · Keep going!</div>
 </div>
 
-<!-- TOAST -->
 <div id="toast"></div>
 
 <script>
-// ═══════════════════════════════════════════
-// SUPABASE INIT
-// ═══════════════════════════════════════════
+// ── SUPABASE ──────────────────────────────
 const { createClient } = supabase;
 const sb = createClient(
   'https://cwalpaplznlolkyaaaji.supabase.co',
   'sb_publishable_5ySBCjDakPDXlmLBynuh7A_LCZBb6R9'
 );
 
-// ═══════════════════════════════════════════
-// GLOBAL STATE
-// ═══════════════════════════════════════════
-let currentUser = null;
-let currentProfile = null;
-let activeCircle = null;
-let circleType = 'free';
-let circleVis = 'private';
-let createdCircleId = null;
-let starRating = 0;
-let execTask = null;
-let execIv = null;
-let currentTTab = 'today';
-let allTasks = [];
-let allCircles = [];
-let pendingJoinCircleId = null;
-let joinLandingCircle = null;
-let msgSubscription = null;
-let darkMode = localStorage.getItem('routyn_dark') === 'true';
-let maintenanceBypass = false;
-
+// ── STATE ─────────────────────────────────
+let USER = null, PROFILE = null, TASKS = [], CIRCLES = [], ACTIVE_CIRCLE = null;
+let cType = 'free', cVis = 'private', createdCircleId = null;
+let starRating = 0, execTask = null, execIv = null;
+let currentTTab = 'today', msgSub = null, pendingJoinId = null;
+let darkMode = localStorage.getItem('r_dark') === 'true', maintenanceBypass = false;
 const G = id => document.getElementById(id);
 
-// ═══════════════════════════════════════════
-// BOOT
-// ═══════════════════════════════════════════
+// ── BOOT ──────────────────────────────────
 async function boot() {
-  if (darkMode) {
-    document.documentElement.setAttribute('data-theme', 'dark');
-    G('dark-toggle')?.classList.add('on');
-  }
-
-  // Check for invite link param
+  if (darkMode) { document.documentElement.setAttribute('data-theme','dark'); G('dark-toggle')?.classList.add('on'); }
   const params = new URLSearchParams(window.location.search);
   const joinId = params.get('join');
-
-  // Check maintenance mode
+  // Check maintenance
   try {
-    const { data } = await sb.from('app_config').select('value').eq('key', 'maintenance_mode').single();
-    if (data?.value === 'true' && !maintenanceBypass) {
-      hideLoader();
-      showScreen('maintenance');
-      return;
-    }
+    const { data } = await sb.from('app_config').select('value').eq('key','maintenance_mode').single();
+    if (data?.value === 'true' && !maintenanceBypass) { hideLoader(); showScreen('maintenance'); return; }
   } catch(e) {}
-
-  // Check auth
+  // Check session
   const { data: { session } } = await sb.auth.getSession();
-
-  if (joinId && !session) {
-    // Show join landing for non-users
-    await loadJoinLanding(joinId);
-    hideLoader();
-    return;
-  }
-
-  if (joinId && session) {
-    // Logged in user following invite link
-    pendingJoinCircleId = joinId;
-  }
-
+  if (joinId && !session) { await loadJoinLanding(joinId); hideLoader(); return; }
+  if (joinId && session) pendingJoinId = joinId;
   if (session) {
-    currentUser = session.user;
+    USER = session.user;
     await loadProfile();
     hideLoader();
     showMain();
-    if (pendingJoinCircleId) {
-      await openJoinFromLink(pendingJoinCircleId);
-      pendingJoinCircleId = null;
-      // Clean URL
-      window.history.replaceState({}, '', window.location.pathname);
-    }
-  } else {
-    hideLoader();
-    showScreen('auth');
-  }
+    if (pendingJoinId) { await openJoinFromLink(pendingJoinId); pendingJoinId = null; window.history.replaceState({},'',window.location.pathname); }
+  } else { hideLoader(); showScreen('auth'); }
 }
 
 function hideLoader() { G('loader').classList.add('hide'); }
 function showScreen(id) {
-  ['splash','auth','maintenance','join-landing'].forEach(s => {
-    const el = G(s);
-    if (el) el.classList.remove('on');
-  });
+  ['auth','maintenance','join-landing'].forEach(s => G(s)?.classList.remove('on'));
   G('main').classList.remove('on');
-  const target = G(id);
-  if (target) target.classList.add('on');
+  const t = G(id); if (t) t.classList.add('on');
 }
 
-// ═══════════════════════════════════════════
-// AUTH
-// ═══════════════════════════════════════════
-function switchAuthTab(tab) {
-  G('at-login').classList.toggle('on', tab === 'login');
-  G('at-signup').classList.toggle('on', tab === 'signup');
-  G('login-form').style.display = tab === 'login' ? 'block' : 'none';
-  G('signup-form').style.display = tab === 'signup' ? 'block' : 'none';
+// ── AUTH ──────────────────────────────────
+function switchAuthTab(t) {
+  G('at-login').classList.toggle('on', t==='login');
+  G('at-signup').classList.toggle('on', t==='signup');
+  G('login-form').style.display = t==='login' ? 'block' : 'none';
+  G('signup-form').style.display = t==='signup' ? 'block' : 'none';
   G('auth-err').style.display = 'none';
 }
-
-function showAuthErr(msg) {
-  const el = G('auth-err');
-  el.textContent = msg;
-  el.style.display = 'block';
-}
+function showErr(msg) { const e=G('auth-err'); e.textContent=msg; e.style.display='block'; }
 
 async function doLogin() {
   const email = G('login-email').value.trim();
   const pass = G('login-pass').value;
-  if (!email || !pass) { showAuthErr('Please enter your email and password.'); return; }
+  if (!email||!pass) { showErr('Please enter your email and password.'); return; }
   const btn = G('login-btn');
-  btn.innerHTML = '<div class="loader"></div>';
-  btn.disabled = true;
+  btn.innerHTML = '<div class="spin-sm"></div>'; btn.disabled = true;
   const { data, error } = await sb.auth.signInWithPassword({ email, password: pass });
-  if (error) { showAuthErr(error.message); btn.innerHTML = 'Sign in'; btn.disabled = false; return; }
-  currentUser = data.user;
+  if (error) { showErr(error.message); btn.innerHTML='Sign in'; btn.disabled=false; return; }
+  USER = data.user;
   await loadProfile();
   showMain();
 }
 
 async function doSignup() {
   const name = G('su-name').value.trim();
-  const username = G('su-username').value.trim().replace(/\s/g, '');
+  const username = G('su-username').value.trim().replace(/\s/g,'').toLowerCase();
   const email = G('su-email').value.trim();
   const pass = G('su-pass').value;
-  if (!name || !email || !pass) { showAuthErr('Please fill in all required fields.'); return; }
-  if (pass.length < 6) { showAuthErr('Password must be at least 6 characters.'); return; }
-  const btn = G('su-signup-btn') || G('signup-btn');
-  btn.innerHTML = '<div class="loader"></div>';
-  btn.disabled = true;
+  if (!name||!email||!pass) { showErr('Please fill in all fields.'); return; }
+  if (pass.length < 6) { showErr('Password must be at least 6 characters.'); return; }
+  const btn = G('signup-btn');
+  btn.innerHTML = '<div class="spin-sm"></div>'; btn.disabled = true;
   const { data, error } = await sb.auth.signUp({
     email, password: pass,
-    options: { data: { full_name: name, username: username || name.toLowerCase().replace(/\s/g, '') } }
+    options: { data: { full_name: name, username: username || name.toLowerCase().replace(/\s+/g,'') } }
   });
-  if (error) { showAuthErr(error.message); btn.innerHTML = 'Create account'; btn.disabled = false; return; }
-  currentUser = data.user;
-  // Profile created by trigger; load it
-  await new Promise(r => setTimeout(r, 1000));
-  await loadProfile();
-  // If followed invite link before signing up
-  if (pendingJoinCircleId) {
-    await openJoinFromLink(pendingJoinCircleId);
-    pendingJoinCircleId = null;
-    window.history.replaceState({}, '', window.location.pathname);
+  if (error) { showErr(error.message); btn.innerHTML='Create account'; btn.disabled=false; return; }
+  USER = data.user;
+  // Wait for trigger then load profile — retry up to 5 times
+  let profile = null;
+  for (let i = 0; i < 5; i++) {
+    await new Promise(r => setTimeout(r, 800));
+    const { data: p } = await sb.from('profiles').select('*').eq('id', USER.id).single();
+    if (p) { profile = p; break; }
   }
+  if (!profile) {
+    // Trigger didn't fire — insert manually
+    const { data: p } = await sb.from('profiles').upsert({
+      id: USER.id,
+      full_name: name,
+      username: username || name.toLowerCase().replace(/\s+/g,''),
+      streak_count: 0,
+      sessions_completed: 0
+    }, { onConflict: 'id' }).select().single();
+    profile = p;
+  }
+  PROFILE = profile;
+  btn.innerHTML='Create account'; btn.disabled=false;
+  if (pendingJoinId) { await openJoinFromLink(pendingJoinId); pendingJoinId=null; window.history.replaceState({},'',window.location.pathname); }
   showMain();
 }
 
 async function signOut() {
   if (!confirm('Sign out of Routyn?')) return;
   await sb.auth.signOut();
-  currentUser = null; currentProfile = null;
+  USER=null; PROFILE=null; TASKS=[]; CIRCLES=[];
   showScreen('auth');
 }
 
-// ═══════════════════════════════════════════
-// PROFILE
-// ═══════════════════════════════════════════
+// ── PROFILE ───────────────────────────────
 async function loadProfile() {
-  if (!currentUser) return;
-  const { data } = await sb.from('profiles').select('*').eq('id', currentUser.id).single();
-  if (data) {
-    currentProfile = data;
-  } else {
-    // Create profile if trigger didn't fire
-    const meta = currentUser.user_metadata || {};
-    const { data: np } = await sb.from('profiles').insert({
-      id: currentUser.id,
-      full_name: meta.full_name || 'User',
-      username: meta.username || 'user'
-    }).select().single();
-    currentProfile = np;
+  if (!USER) return;
+  // Try up to 3 times in case trigger is slow
+  for (let i = 0; i < 3; i++) {
+    const { data, error } = await sb.from('profiles').select('*').eq('id', USER.id).single();
+    if (data) { PROFILE = data; detectTZ(); return; }
+    if (i < 2) await new Promise(r => setTimeout(r, 600));
   }
+  // Still no profile — create it
+  const meta = USER.user_metadata || {};
+  const { data } = await sb.from('profiles').upsert({
+    id: USER.id,
+    full_name: meta.full_name || USER.email?.split('@')[0] || 'User',
+    username: meta.username || USER.email?.split('@')[0] || 'user',
+    streak_count: 0,
+    sessions_completed: 0
+  }, { onConflict: 'id' }).select().single();
+  PROFILE = data;
   detectTZ();
 }
 
 function detectTZ() {
   try {
     const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
-    if (currentProfile && !currentProfile.timezone) {
-      sb.from('profiles').update({ timezone: tz }).eq('id', currentUser.id);
-      currentProfile.timezone = tz;
+    if (PROFILE && !PROFILE.timezone) {
+      sb.from('profiles').update({ timezone: tz }).eq('id', USER.id);
+      PROFILE.timezone = tz;
     }
-    G('pf-tz').textContent = '📍 ' + (currentProfile?.timezone || tz);
-    G('settings-tz').textContent = currentProfile?.timezone || tz;
+    const el = G('pf-tz'); if(el) el.textContent = '📍 ' + (PROFILE?.timezone || tz);
+    const sel = G('settings-tz'); if(sel) sel.textContent = PROFILE?.timezone || tz;
   } catch(e) {}
 }
 
 function renderProfile() {
-  if (!currentProfile) return;
-  const p = currentProfile;
-  const pf = G('pf-ava');
-  pf.childNodes[0].textContent = (p.full_name || 'U')[0].toUpperCase();
+  if (!PROFILE) return;
+  const p = PROFILE;
+  G('pf-ava').childNodes[0].textContent = (p.full_name||'U')[0].toUpperCase();
   G('pf-name').textContent = p.full_name || '—';
   G('pf-uname').textContent = '@' + (p.username || '—');
   G('pf-bio').textContent = p.bio || 'Tap edit to add your bio.';
   G('pf-tz').textContent = '📍 ' + (p.timezone || 'Unknown');
   G('pf-streak').textContent = p.streak_count || 0;
   G('pf-done').textContent = p.sessions_completed || 0;
-  const rate = allTasks.length ? Math.round(((p.sessions_completed || 0) / allTasks.length) * 100) : 0;
+  const rate = TASKS.length ? Math.round(((p.sessions_completed||0)/TASKS.length)*100) : 0;
   G('pf-rate').textContent = rate + '%';
-  G('settings-email').textContent = currentUser?.email || '—';
-  G('hdr-ava').textContent = (p.full_name || 'U')[0].toUpperCase();
-  renderChart();
-  renderAchievements();
+  G('settings-email').textContent = USER?.email || '—';
+  G('hdr-ava').textContent = (p.full_name||'U')[0].toUpperCase();
+  renderChart(); renderAchievements();
 }
 
 async function saveProfile() {
   const name = G('ep-name').value.trim();
-  const username = G('ep-username').value.trim().replace('@', '');
+  const username = G('ep-username').value.trim().replace('@','');
   const bio = G('ep-bio').value.trim();
   const btn = G('save-profile-btn');
-  btn.innerHTML = '<div class="loader"></div>'; btn.disabled = true;
-  const { error } = await sb.from('profiles').update({ full_name: name, username, bio }).eq('id', currentUser.id);
+  btn.innerHTML = '<div class="spin-sm"></div>'; btn.disabled = true;
+  const { error } = await sb.from('profiles').update({ full_name:name, username, bio }).eq('id', USER.id);
   btn.innerHTML = 'Save Changes'; btn.disabled = false;
   if (error) { toast('Error: ' + error.message); return; }
-  currentProfile = { ...currentProfile, full_name: name, username, bio };
-  closeModal('modal-edit-profile');
-  renderProfile();
-  setGreeting();
-  toast('Profile updated!');
+  PROFILE = { ...PROFILE, full_name:name, username, bio };
+  closeModal('modal-edit-profile'); renderProfile(); setGreeting(); toast('Profile updated!');
 }
 
 async function saveEmail() {
@@ -1071,117 +897,104 @@ async function saveEmail() {
   if (!email) { toast('Please enter an email.'); return; }
   const { error } = await sb.auth.updateUser({ email });
   if (error) { toast('Error: ' + error.message); return; }
-  closeModal('modal-email');
-  toast('Email updated! Check your inbox to confirm.');
+  closeModal('modal-email'); toast('Check your inbox to confirm the new email.');
 }
 
-// ═══════════════════════════════════════════
-// MAIN APP
-// ═══════════════════════════════════════════
+// ── MAIN ──────────────────────────────────
 async function showMain() {
   G('main').classList.add('on');
   ['auth','maintenance','join-landing'].forEach(s => G(s)?.classList.remove('on'));
   setGreeting();
   await Promise.all([loadTasks(), loadCircles()]);
-  renderHome();
-  renderProfile();
+  renderHome(); renderProfile();
 }
 
 function setGreeting() {
   const h = new Date().getHours();
-  G('hdr-greet').textContent = h < 12 ? 'Good morning 👋' : h < 17 ? 'Good afternoon ☀️' : 'Good evening 🌙';
-  G('hdr-name').textContent = currentProfile?.full_name || 'Welcome';
+  G('hdr-greet').textContent = h<12?'Good morning 👋':h<17?'Good afternoon ☀️':'Good evening 🌙';
+  G('hdr-name').textContent = PROFILE?.full_name || 'Welcome';
 }
 
 function switchTab(tab) {
-  document.querySelectorAll('.tab-page').forEach(p => p.classList.remove('on'));
-  document.querySelectorAll('.nb').forEach(b => b.classList.remove('on'));
-  G('page-' + tab)?.classList.add('on');
-  G('nb-' + tab)?.classList.add('on');
-  if (tab === 'profile') renderProfile();
-  if (tab === 'circles') renderCircles();
+  document.querySelectorAll('.tab-page').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.nb').forEach(b=>b.classList.remove('on'));
+  G('page-'+tab)?.classList.add('on');
+  G('nb-'+tab)?.classList.add('on');
+  if (tab==='profile') renderProfile();
+  if (tab==='circles') renderCircles();
 }
 
-// ═══════════════════════════════════════════
-// HOME
-// ═══════════════════════════════════════════
+// ── HOME ──────────────────────────────────
 function renderHome() {
   const today = todayStr();
-  const todayTasks = allTasks.filter(t => t.scheduled_date === today);
-  const hasData = allTasks.length > 0 || allCircles.length > 0;
-  G('home-empty').style.display = hasData ? 'none' : 'block';
-  G('home-content').style.display = hasData ? 'block' : 'none';
+  const todayT = TASKS.filter(t=>t.scheduled_date===today);
+  const hasData = TASKS.length>0 || CIRCLES.length>0;
+  G('home-empty').style.display = hasData?'none':'block';
+  G('home-content').style.display = hasData?'block':'none';
   if (!hasData) return;
-  const done = currentProfile?.sessions_completed || 0;
-  const streak = currentProfile?.streak_count || 0;
-  G('home-streak').style.display = allTasks.length ? 'block' : 'none';
-  G('sc-num').textContent = streak;
-  const rate = allTasks.length ? Math.round((done / allTasks.length) * 100) : 0;
-  G('sc-pct').textContent = rate + '%';
-  G('home-tasks-sec').style.display = todayTasks.length ? 'block' : 'none';
-  const colors = ['tc-p', 'tc-b', 'tc-g', 'tc-o'];
-  G('home-task-list').innerHTML = todayTasks.map((t, i) => taskHTML(t, colors[i % 4])).join('');
-  G('home-circles-sec').style.display = allCircles.length ? 'block' : 'none';
-  const ca = ['ca1', 'ca2', 'ca3', 'ca4'];
-  G('home-circles-list').innerHTML = allCircles.slice(0, 3).map((c, i) => `
+  G('home-streak').style.display = TASKS.length?'block':'none';
+  G('sc-num').textContent = PROFILE?.streak_count||0;
+  const rate = TASKS.length?Math.round(((PROFILE?.sessions_completed||0)/TASKS.length)*100):0;
+  G('sc-pct').textContent = rate+'%';
+  G('home-tasks-sec').style.display = todayT.length?'block':'none';
+  const colors = ['tc-p','tc-b','tc-g','tc-o'];
+  G('home-task-list').innerHTML = todayT.map((t,i)=>taskHTML(t,colors[i%4])).join('');
+  G('home-circles-sec').style.display = CIRCLES.length?'block':'none';
+  const ca = ['ca1','ca2','ca3','ca4'];
+  G('home-circles-list').innerHTML = CIRCLES.slice(0,3).map((c,i)=>`
     <div class="circle-card" onclick="openCircleDetail('${c.id}')">
-      <div class="cir-ava ${ca[i % 4]}">${c.name.substring(0, 2).toUpperCase()}</div>
+      <div class="cir-ava ${ca[i%4]}">${c.name.substring(0,2).toUpperCase()}</div>
       <div style="flex:1">
-        <div class="cir-name">${c.name}</div>
-        <div class="cir-meta">
-          <span class="tag ${c.type === 'paid' ? 'tag-o' : 'tag-p'}">${c.type}</span>
-          <span class="tag ${c.visibility === 'public' ? 'tag-g' : 'tag-b'}">${c.visibility}</span>
-        </div>
+        <div class="cir-name">${esc(c.name)}</div>
+        <div class="cir-meta"><span class="tag ${c.type==='paid'?'tag-o':'tag-p'}">${c.type}</span><span class="tag ${c.visibility==='public'?'tag-g':'tag-b'}">${c.visibility}</span></div>
       </div>
     </div>`).join('');
 }
 
-// ═══════════════════════════════════════════
-// TASKS
-// ═══════════════════════════════════════════
+// ── TASKS ─────────────────────────────────
 async function loadTasks() {
-  if (!currentUser) return;
-  const { data } = await sb.from('tasks').select('*').eq('user_id', currentUser.id).order('scheduled_date').order('scheduled_time');
-  allTasks = data || [];
+  if (!USER) return;
+  const { data } = await sb.from('tasks').select('*').eq('user_id',USER.id).order('scheduled_date').order('scheduled_time');
+  TASKS = data || [];
   renderTasks();
 }
 
 function switchTTab(t) {
-  currentTTab = t;
-  ['today', 'upcoming', 'done'].forEach(x => G('ttab-' + x).classList.toggle('on', x === t));
+  currentTTab=t;
+  ['today','upcoming','done'].forEach(x=>G('ttab-'+x).classList.toggle('on',x===t));
   renderTasks();
 }
 
 function renderTasks() {
   const today = todayStr();
-  let tasks = currentTTab === 'today' ? allTasks.filter(t => t.scheduled_date === today)
-    : currentTTab === 'upcoming' ? allTasks.filter(t => t.scheduled_date > today)
-    : allTasks.filter(t => t.status === 'completed');
-  G('task-empty').style.display = !tasks.length ? 'block' : 'none';
-  const colors = ['tc-p', 'tc-b', 'tc-g', 'tc-o'];
-  G('task-list').innerHTML = tasks.map((t, i) => taskHTML(t, colors[i % colors.length])).join('');
+  let tasks = currentTTab==='today'?TASKS.filter(t=>t.scheduled_date===today)
+    :currentTTab==='upcoming'?TASKS.filter(t=>t.scheduled_date>today)
+    :TASKS.filter(t=>t.status==='completed');
+  G('task-empty').style.display = !tasks.length?'block':'none';
+  const colors=['tc-p','tc-b','tc-g','tc-o'];
+  G('task-list').innerHTML = tasks.map((t,i)=>taskHTML(t,colors[i%colors.length])).join('');
 }
 
-function taskHTML(t, col) {
-  const done = t.status === 'completed';
-  return `<div class="task-card ${done ? 'tc-done' : col}" onclick="openExec('${t.id}')">
+function taskHTML(t,col) {
+  const done = t.status==='completed';
+  return `<div class="task-card ${done?'tc-done':col}" onclick="openExec('${t.id}')">
     <div class="tc-row">
-      <div class="tc-title" style="${done ? 'text-decoration:line-through;opacity:.5' : ''}">${esc(t.title)}</div>
+      <div class="tc-title" style="${done?'text-decoration:line-through;opacity:.5':''}">${esc(t.title)}</div>
       <div style="display:flex;gap:6px;align-items:center">
-        ${!done ? `<button class="tc-check" onclick="event.stopPropagation();completeTask('${t.id}')">✓</button>` : ''}
-        <span class="tc-pill ${done ? 'tp-done' : 'tp-w'}">${done ? 'Done ✓' : 'Pending'}</span>
+        ${!done?`<button class="tc-check" onclick="event.stopPropagation();completeTask('${t.id}')">✓</button>`:''}
+        <span class="tc-pill ${done?'tp-done':'tp-w'}">${done?'Done ✓':'Pending'}</span>
       </div>
     </div>
-    <div class="tc-meta"><span>🕐 ${fmtT(t.scheduled_time)}</span>${t.priority !== 'Normal' ? `<span>· ${t.priority}</span>` : ''}</div>
+    <div class="tc-meta"><span>🕐 ${fmtT(t.scheduled_time)}</span>${t.priority!=='Normal'?`<span>· ${t.priority}</span>`:''}</div>
   </div>`;
 }
 
 function openTaskModal() {
   const now = new Date();
   G('t-date').value = todayStr();
-  G('t-time').value = `${pad(now.getHours())}:${pad(Math.round(now.getMinutes() / 15) * 15 % 60 || 0)}`;
-  G('t-title').value = ''; G('t-desc').value = '';
-  document.querySelectorAll('[data-g="priority"]').forEach((c, i) => c.classList.toggle('on', i === 0));
+  G('t-time').value = `${pad(now.getHours())}:${pad(Math.round(now.getMinutes()/15)*15%60||0)}`;
+  G('t-title').value=''; G('t-desc').value='';
+  document.querySelectorAll('[data-g="priority"]').forEach((c,i)=>c.classList.toggle('on',i===0));
   openModal('modal-task');
 }
 
@@ -1189,200 +1002,154 @@ async function saveTask() {
   const title = G('t-title').value.trim();
   if (!title) { toast('Please enter a task title.'); return; }
   const btn = G('save-task-btn');
-  btn.innerHTML = '<div class="loader"></div>'; btn.disabled = true;
+  btn.innerHTML='<div class="spin-sm"></div>'; btn.disabled=true;
   const { data, error } = await sb.from('tasks').insert({
-    user_id: currentUser.id,
-    title,
+    user_id: USER.id, title,
     description: G('t-desc').value.trim(),
     scheduled_date: G('t-date').value || todayStr(),
     scheduled_time: G('t-time').value || '09:00',
     priority: document.querySelector('[data-g="priority"].on')?.textContent || 'Normal',
     status: 'pending'
   }).select().single();
-  btn.innerHTML = 'Schedule Task ✓'; btn.disabled = false;
-  if (error) { toast('Error: ' + error.message); return; }
-  allTasks.push(data);
-  closeModal('modal-task');
-  renderTasks();
-  renderHome();
-  toast('Task scheduled!');
+  btn.innerHTML='Schedule Task ✓'; btn.disabled=false;
+  if (error) { toast('Error: '+error.message); return; }
+  TASKS.push(data);
+  closeModal('modal-task'); renderTasks(); renderHome(); toast('Task scheduled!');
 }
 
 async function completeTask(id) {
-  const t = allTasks.find(x => x.id === id);
-  if (!t || t.status === 'completed') return;
-  await sb.from('tasks').update({ status: 'completed' }).eq('id', id);
-  t.status = 'completed';
-  // Update profile stats
-  const newDone = (currentProfile.sessions_completed || 0) + 1;
-  const newStreak = (currentProfile.streak_count || 0) + 1;
-  await sb.from('profiles').update({ sessions_completed: newDone, streak_count: newStreak }).eq('id', currentUser.id);
-  currentProfile.sessions_completed = newDone;
-  currentProfile.streak_count = newStreak;
+  const t = TASKS.find(x=>x.id===id);
+  if (!t||t.status==='completed') return;
+  await sb.from('tasks').update({status:'completed'}).eq('id',id);
+  t.status='completed';
+  const newDone = (PROFILE.sessions_completed||0)+1;
+  const newStreak = (PROFILE.streak_count||0)+1;
+  await sb.from('profiles').update({sessions_completed:newDone,streak_count:newStreak}).eq('id',USER.id);
+  PROFILE.sessions_completed=newDone; PROFILE.streak_count=newStreak;
   renderTasks(); renderHome(); renderProfile();
-  toast('Done! 🔥 Streak: ' + newStreak);
+  toast('Done! 🔥 Streak: '+newStreak);
 }
 
-// ═══════════════════════════════════════════
-// CIRCLES
-// ═══════════════════════════════════════════
+// ── CIRCLES ───────────────────────────────
 async function loadCircles() {
-  if (!currentUser) return;
+  if (!USER) return;
   const { data } = await sb.from('circle_members')
-    .select('circle_id, status, role, circles(*)')
-    .eq('user_id', currentUser.id)
-    .eq('status', 'approved');
-  allCircles = (data || []).map(d => ({ ...d.circles, myRole: d.role }));
+    .select('role, status, circles(*)')
+    .eq('user_id',USER.id)
+    .eq('status','approved');
+  CIRCLES = (data||[]).map(d=>({...d.circles, myRole:d.role}));
   renderCircles();
 }
 
 function switchCTab(t) {
-  G('cir-mine').style.display = t === 'mine' ? 'block' : 'none';
-  G('cir-disc').style.display = t === 'discover' ? 'block' : 'none';
-  G('ctab-mine').classList.toggle('on', t === 'mine');
-  G('ctab-disc').classList.toggle('on', t === 'discover');
-  if (t === 'discover') renderDiscover();
+  G('cir-mine').style.display=t==='mine'?'block':'none';
+  G('cir-disc').style.display=t==='discover'?'block':'none';
+  G('ctab-mine').classList.toggle('on',t==='mine');
+  G('ctab-disc').classList.toggle('on',t==='discover');
+  if (t==='discover') renderDiscover();
 }
 
 function renderCircles() {
-  G('circles-empty').style.display = !allCircles.length ? 'block' : 'none';
-  const ca = ['ca1', 'ca2', 'ca3', 'ca4'];
-  G('my-circles-list').innerHTML = allCircles.map((c, i) => `
+  G('circles-empty').style.display=!CIRCLES.length?'block':'none';
+  const ca=['ca1','ca2','ca3','ca4'];
+  G('my-circles-list').innerHTML=CIRCLES.map((c,i)=>`
     <div class="circle-card" onclick="openCircleDetail('${c.id}')">
-      <div class="cir-ava ${ca[i % 4]}">${c.name.substring(0, 2).toUpperCase()}</div>
+      <div class="cir-ava ${ca[i%4]}">${c.name.substring(0,2).toUpperCase()}</div>
       <div style="flex:1">
         <div class="cir-name">${esc(c.name)}</div>
         <div class="cir-meta">
-          <span class="tag ${c.type === 'paid' ? 'tag-o' : 'tag-p'}">${c.type}</span>
-          <span class="tag ${c.visibility === 'public' ? 'tag-g' : 'tag-b'}">${c.visibility}</span>
-          ${c.myRole === 'admin' ? '<span class="tag tag-p">Admin</span>' : ''}
+          <span class="tag ${c.type==='paid'?'tag-o':'tag-p'}">${c.type}</span>
+          <span class="tag ${c.visibility==='public'?'tag-g':'tag-b'}">${c.visibility}</span>
+          ${c.myRole==='admin'?'<span class="tag tag-p">Admin</span>':''}
         </div>
       </div>
     </div>`).join('');
 }
 
 async function renderDiscover() {
-  const q = (G('disc-search')?.value || '').toLowerCase();
-  const { data } = await sb.from('circles').select('*').eq('visibility', 'public');
-  const filtered = (data || []).filter(c => q ? c.name.toLowerCase().includes(q) : true);
-  G('discover-list').innerHTML = filtered.length ? filtered.map(c => `
+  const q=(G('disc-search')?.value||'').toLowerCase();
+  const { data } = await sb.from('circles').select('*').eq('visibility','public');
+  const filtered=(data||[]).filter(c=>q?c.name.toLowerCase().includes(q):true);
+  G('discover-list').innerHTML=filtered.length?filtered.map(c=>`
     <div class="disc-card">
-      <div class="disc-name">${esc(c.name)} ${c.type === 'paid' ? '<span class="tag tag-o">Paid</span>' : ''}</div>
-      <div class="disc-desc">${esc(c.description || 'No description.')}</div>
-      <div class="disc-tags">${(c.tags || []).map(t => `<span class="disc-tag">${t}</span>`).join('')}</div>
+      <div class="disc-name">${esc(c.name)} ${c.type==='paid'?'<span class="tag tag-o">Paid</span>':''}</div>
+      <div class="disc-desc">${esc(c.description||'No description.')}</div>
+      <div class="disc-tags">${(c.tags||[]).map(t=>`<span class="disc-tag">${t}</span>`).join('')}</div>
       <div class="disc-footer">
-        <div class="disc-stats">⭐ ${c.rating || 'New'} ${c.rating_count ? `(${c.rating_count})` : ''}</div>
+        <div class="disc-stats">⭐ ${c.rating||'New'}${c.rating_count?` (${c.rating_count})`:''}</div>
         <button class="btn-req" onclick="openJoinModal('${c.id}','${esc(c.name)}','${c.type}')">Request →</button>
       </div>
     </div>`).join('')
-    : `<div class="empty"><div class="empty-ico">🔍</div><div class="empty-title">${q ? 'No results' : 'No public circles yet'}</div><div class="empty-sub">${q ? 'Try a different name.' : 'Public circles will appear here.'}</div></div>`;
+    :`<div class="empty"><div class="empty-ico">🔍</div><div class="empty-title">${q?'No results':'No public circles yet'}</div><div class="empty-sub">${q?'Try a different name.':'Public circles will appear here.'}</div></div>`;
 }
 
 // CIRCLE CREATION
-function pickCType(t) {
-  circleType = t;
-  G('ct-free').classList.toggle('on', t === 'free');
-  G('ct-paid').classList.toggle('on', t === 'paid');
-  G('ct-paid-note').style.display = t === 'paid' ? 'block' : 'none';
-}
-function pickVis(v) {
-  circleVis = v;
-  G('vis-priv').classList.toggle('on', v === 'private');
-  G('vis-pub').classList.toggle('on', v === 'public');
-}
-function startCCreate() {
-  closeModal('modal-ctype');
-  G('cc-paid-fields').style.display = circleType === 'paid' ? 'block' : 'none';
-  ccGo(1);
-  openModal('modal-ccreate');
-}
+function pickCType(t) { cType=t; G('ct-free').classList.toggle('on',t==='free'); G('ct-paid').classList.toggle('on',t==='paid'); G('ct-paid-note').style.display=t==='paid'?'block':'none'; }
+function pickVis(v) { cVis=v; G('vis-priv').classList.toggle('on',v==='private'); G('vis-pub').classList.toggle('on',v==='public'); }
+function startCCreate() { closeModal('modal-ctype'); G('cc-paid-fields').style.display=cType==='paid'?'block':'none'; ccGo(1); openModal('modal-ccreate'); }
 function ccGo(n) {
-  [1, 2, 3].forEach(i => {
-    G('cc-s' + i).style.display = i === n ? 'block' : 'none';
-    const d = G('sd' + i);
-    d.classList.toggle('on', i === n);
-    d.style.width = i === n ? '20px' : '6px';
-  });
+  [1,2,3].forEach(i=>{ G('cc-s'+i).style.display=i===n?'block':'none'; const d=G('sd'+i); d.classList.toggle('on',i===n); d.style.width=i===n?'20px':'6px'; });
 }
 
 async function saveCircle() {
   const name = G('c-name').value.trim();
   if (!name) { toast('Circle name is required.'); return; }
-  const tags = G('c-tags').value.split(',').map(t => t.trim()).filter(Boolean);
+  const tags = G('c-tags').value.split(',').map(t=>t.trim()).filter(Boolean);
+  const capText = document.querySelector('[data-g="cap"].on')?.textContent;
+  const capacity = cType==='paid' ? parseInt(capText||'100') : 10;
   const btn = G('save-circle-btn');
-  btn.innerHTML = '<div class="loader"></div>'; btn.disabled = true;
+  btn.innerHTML='<div class="spin-sm"></div>'; btn.disabled=true;
   const { data: circle, error } = await sb.from('circles').insert({
-    name,
-    description: G('c-desc').value.trim(),
-    tags,
-    type: circleType,
-    visibility: circleVis,
-    paystack_link: G('c-paystack')?.value || null,
-    capacity: parseInt(document.querySelector('[data-g="cap"].on')?.textContent || '10'),
-    admin_id: currentUser.id
+    name, description: G('c-desc').value.trim(), tags,
+    type: cType, visibility: cVis,
+    paystack_link: G('c-paystack')?.value.trim() || null,
+    capacity, admin_id: USER.id,
+    chat_locked: false, is_active: true, rating: 0, rating_count: 0
   }).select().single();
-  if (error) { toast('Error: ' + error.message); btn.innerHTML = 'Create Circle ✓'; btn.disabled = false; return; }
-  // Add admin as approved member
-  await sb.from('circle_members').insert({
-    circle_id: circle.id,
-    user_id: currentUser.id,
-    status: 'approved',
-    role: 'admin'
-  });
+  btn.innerHTML='Create Circle ✓'; btn.disabled=false;
+  if (error) { toast('Error: '+error.message); return; }
+  // Add creator as approved admin member
+  await sb.from('circle_members').insert({ circle_id:circle.id, user_id:USER.id, status:'approved', role:'admin' });
   createdCircleId = circle.id;
   const inviteUrl = `${window.location.origin}${window.location.pathname}?join=${circle.id}`;
   G('confirm-link').textContent = inviteUrl;
-  G('confirm-admin').textContent = currentProfile?.full_name || 'You';
-  G('confirm-type').textContent = circleType === 'paid' ? 'Paid 💎' : 'Free';
-  G('confirm-vis').textContent = circleVis === 'public' ? 'Public 🌐' : 'Private 🔒';
-  btn.innerHTML = 'Create Circle ✓'; btn.disabled = false;
-  await loadCircles();
+  G('confirm-admin').textContent = PROFILE?.full_name||'You';
+  G('confirm-type').textContent = cType==='paid'?'Paid 💎':'Free';
+  G('confirm-vis').textContent = cVis==='public'?'Public 🌐':'Private 🔒';
+  await loadCircles(); renderHome();
   ccGo(3);
 }
 
-async function openCreatedCircle() {
-  closeModal('modal-ccreate');
-  if (createdCircleId) await openCircleDetail(createdCircleId);
-}
+async function openCreatedCircle() { closeModal('modal-ccreate'); if (createdCircleId) await openCircleDetail(createdCircleId); }
 
-// CIRCLE INVITE LINK LANDING
+// INVITE LINK LANDING
 async function loadJoinLanding(circleId) {
-  pendingJoinCircleId = circleId;
+  pendingJoinId = circleId;
   showScreen('join-landing');
-  G('jl-name').textContent = 'Loading…';
-  const { data: circle } = await sb.from('circles').select('*').eq('id', circleId).single();
-  if (!circle) { G('jl-name').textContent = 'Circle not found'; return; }
-  joinLandingCircle = circle;
+  const { data: circle } = await sb.from('circles').select('*').eq('id',circleId).single();
+  if (!circle) { G('jl-name').textContent='Circle not found'; return; }
   G('jl-name').textContent = circle.name;
-  G('jl-desc').textContent = circle.description || '';
-  G('jl-meta').innerHTML = `
-    <span class="jl-meta-item">${circle.type === 'paid' ? '💎 Paid circle' : '🆓 Free circle'}</span>
-    <span class="jl-meta-item">${circle.visibility === 'public' ? '🌐 Public' : '🔒 Private'}</span>
-    ${circle.rating ? `<span class="jl-meta-item">⭐ ${circle.rating}</span>` : ''}
-  `;
-  G('jl-join-btn').textContent = 'Sign up to join →';
+  G('jl-desc').textContent = circle.description||'';
+  G('jl-meta').innerHTML = `<span class="jl-pill">${circle.type==='paid'?'💎 Paid':'🆓 Free'}</span><span class="jl-pill">${circle.visibility==='public'?'🌐 Public':'🔒 Private'}</span>${circle.rating?`<span class="jl-pill">⭐ ${circle.rating}</span>`:''}`;
 }
 
-function handleJoinLanding() {
-  // Take them to signup, then join after
-  showScreen('auth');
-  switchAuthTab('signup');
-}
+function handleJoinLanding() { showScreen('auth'); switchAuthTab('signup'); }
 
 async function openJoinFromLink(circleId) {
-  const { data: circle } = await sb.from('circles').select('*').eq('id', circleId).single();
+  const { data: circle } = await sb.from('circles').select('*').eq('id',circleId).single();
   if (!circle) { toast('Circle not found.'); return; }
-  activeCircle = circle;
+  ACTIVE_CIRCLE = circle;
   openJoinModal(circle.id, circle.name, circle.type);
 }
 
-// JOIN CIRCLE
-let joiningCircleId = '', joiningCircleType = '';
-function openJoinModal(id, name, type) {
-  joiningCircleId = id; joiningCircleType = type;
-  G('join-modal-title').textContent = 'Join ' + name;
-  G('join-free-section').style.display = type === 'free' ? 'block' : 'none';
-  G('join-paid-section').style.display = type === 'paid' ? 'block' : 'none';
+// JOIN
+let joiningCircleId='', joiningCircleType='';
+function openJoinModal(id,name,type) {
+  joiningCircleId=id; joiningCircleType=type;
+  G('join-modal-title').textContent='Join '+name;
+  G('join-free-section').style.display=type==='free'?'block':'none';
+  G('join-paid-section').style.display=type==='paid'?'block':'none';
+  G('j-reason').value='';
   openModal('modal-join');
 }
 
@@ -1390,348 +1157,265 @@ async function submitJoinRequest() {
   const reason = G('j-reason').value.trim();
   if (!reason) { toast('Please explain why you want to join.'); return; }
   const btn = G('submit-join-btn');
-  btn.innerHTML = '<div class="loader"></div>'; btn.disabled = true;
-  const { error } = await sb.from('circle_members').insert({
-    circle_id: joiningCircleId,
-    user_id: currentUser.id,
-    status: 'pending',
-    role: 'member'
-  });
-  btn.innerHTML = 'Submit Application'; btn.disabled = false;
-  if (error && error.code !== '23505') { toast('Error: ' + error.message); return; }
-  closeModal('modal-join');
-  toast('Application submitted! Waiting for admin approval.');
+  btn.innerHTML='<div class="spin-sm"></div>'; btn.disabled=true;
+  const { error } = await sb.from('circle_members').insert({ circle_id:joiningCircleId, user_id:USER.id, status:'pending', role:'member' });
+  btn.innerHTML='Submit Application'; btn.disabled=false;
+  if (error && error.code!=='23505') { toast('Error: '+error.message); return; }
+  closeModal('modal-join'); toast('Application submitted! Waiting for admin approval.');
 }
 
 async function simulatePay() {
-  const { error } = await sb.from('circle_members').insert({
-    circle_id: joiningCircleId, user_id: currentUser.id, status: 'approved', role: 'member'
-  });
-  if (error && error.code !== '23505') { toast('Error: ' + error.message); return; }
-  closeModal('modal-join');
-  await loadCircles();
-  toast('Payment confirmed! You joined the circle.');
+  const { error } = await sb.from('circle_members').upsert({ circle_id:joiningCircleId, user_id:USER.id, status:'approved', role:'member' },{onConflict:'circle_id,user_id'});
+  if (error) { toast('Error: '+error.message); return; }
+  closeModal('modal-join'); await loadCircles(); renderHome(); toast('Payment confirmed! You joined the circle.');
 }
 
 // CIRCLE DETAIL
 async function openCircleDetail(id) {
-  const { data: circle } = await sb.from('circles').select('*').eq('id', id).single();
+  const { data: circle } = await sb.from('circles').select('*').eq('id',id).single();
   if (!circle) { toast('Circle not found.'); return; }
-  activeCircle = circle;
-  const isAdmin = circle.admin_id === currentUser?.id;
+  ACTIVE_CIRCLE = circle;
   G('cd-name').textContent = circle.name;
   G('cd-sub').textContent = `${circle.type} · ${circle.visibility}`;
-  G('cd-admin-btn').style.display = isAdmin ? 'flex' : 'none';
+  G('cd-admin-btn').style.display = circle.admin_id===USER?.id?'flex':'none';
   G('cd-invite-link').textContent = `${window.location.origin}${window.location.pathname}?join=${circle.id}`;
   switchCDTab('chat');
   await loadMessages();
   await loadMembers();
   renderCircleInfo();
   openPanel('panel-circle');
-  // Real-time chat subscription
-  if (msgSubscription) msgSubscription.unsubscribe();
-  msgSubscription = sb.channel('msgs-' + id)
-    .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'messages', filter: `circle_id=eq.${id}` },
-      payload => appendMessage(payload.new))
-    .subscribe();
+  // Real-time chat
+  if (msgSub) msgSub.unsubscribe();
+  msgSub = sb.channel('msgs-'+id)
+    .on('postgres_changes',{event:'INSERT',schema:'public',table:'messages',filter:`circle_id=eq.${id}`},
+      p=>appendMsg(p.new)).subscribe();
 }
 
 function switchCDTab(t) {
-  ['chat', 'members', 'info'].forEach(x => {
-    G('cdt-' + x).classList.toggle('on', x === t);
-    G('cdtc-' + x).style.display = x === t ? (x === 'chat' ? 'flex' : 'block') : 'none';
+  ['chat','members','info'].forEach(x=>{
+    G('cdt-'+x).classList.toggle('on',x===t);
+    G('cdtc-'+x).style.display=x===t?(x==='chat'?'flex':'block'):'none';
   });
   updateChatUI();
 }
 
 async function loadMessages() {
-  if (!activeCircle) return;
-  const { data } = await sb.from('messages')
-    .select('*, profiles(full_name)')
-    .eq('circle_id', activeCircle.id)
-    .order('created_at');
+  if (!ACTIVE_CIRCLE) return;
+  const { data } = await sb.from('messages').select('*, profiles(full_name)').eq('circle_id',ACTIVE_CIRCLE.id).order('created_at');
   const area = G('chat-msgs');
-  if (!data?.length) { area.innerHTML = `<div style="text-align:center;padding:48px 20px;color:var(--txt4);font-size:14px">No messages yet. Say hello 👋</div>`; return; }
-  area.innerHTML = data.map(m => msgHTML(m)).join('');
+  if (!data?.length) { area.innerHTML=`<div style="text-align:center;padding:48px 20px;color:var(--txt4);font-size:14px">No messages yet. Say hello 👋</div>`; return; }
+  area.innerHTML = data.map(m=>msgHTML(m)).join('');
   area.scrollTop = area.scrollHeight;
 }
 
 function msgHTML(m) {
-  const mine = m.user_id === currentUser?.id;
-  const senderName = m.profiles?.full_name || 'Member';
-  if (m.type === 'image') return `<div class="msg ${mine ? 'mine' : 'theirs'}">${!mine ? `<div class="msg-sender">${senderName}</div>` : ''}<img class="msg-img" src="${m.content}" style="max-width:180px"/><div class="msg-time">${fmtDate(m.created_at)}</div></div>`;
-  return `<div class="msg ${mine ? 'mine' : 'theirs'}">${!mine ? `<div class="msg-sender">${senderName}</div>` : ''}<div class="bubble">${esc(m.content)}</div><div class="msg-time">${fmtDate(m.created_at)}</div></div>`;
+  const mine = m.user_id===USER?.id;
+  const sender = m.profiles?.full_name||'Member';
+  if (m.type==='image') return `<div class="msg ${mine?'mine':'theirs'}">${!mine?`<div class="msg-sender">${sender}</div>`:''}<img class="msg-img" src="${m.content}"/><div class="msg-time">${fmtDate(m.created_at)}</div></div>`;
+  return `<div class="msg ${mine?'mine':'theirs'}">${!mine?`<div class="msg-sender">${sender}</div>`:''}<div class="bubble">${esc(m.content)}</div><div class="msg-time">${fmtDate(m.created_at)}</div></div>`;
 }
 
-function appendMessage(m) {
+function appendMsg(m) {
   const area = G('chat-msgs');
-  if (area.querySelector('div[style*="padding"]')) area.innerHTML = '';
-  const div = document.createElement('div');
-  div.innerHTML = msgHTML(m);
-  area.appendChild(div.firstChild);
-  area.scrollTop = area.scrollHeight;
+  if (area.querySelector('div[style*="padding"]')) area.innerHTML='';
+  const d=document.createElement('div'); d.innerHTML=msgHTML(m); area.appendChild(d.firstChild);
+  area.scrollTop=area.scrollHeight;
 }
 
 async function sendMsg() {
-  if (!activeCircle || activeCircle.chat_locked) return;
-  const inp = G('chat-input');
-  const text = inp.value.trim();
-  if (!text) return;
-  inp.value = '';
-  await sb.from('messages').insert({ circle_id: activeCircle.id, user_id: currentUser.id, content: text, type: 'text' });
+  if (!ACTIVE_CIRCLE||(ACTIVE_CIRCLE.chat_locked&&ACTIVE_CIRCLE.admin_id!==USER?.id)) return;
+  const inp=G('chat-input'); const text=inp.value.trim(); if (!text) return;
+  inp.value='';
+  await sb.from('messages').insert({circle_id:ACTIVE_CIRCLE.id,user_id:USER.id,content:text,type:'text'});
 }
 
 async function sendImage(input) {
-  if (!activeCircle || !input.files[0]) return;
-  const reader = new FileReader();
-  reader.onload = async e => {
-    await sb.from('messages').insert({ circle_id: activeCircle.id, user_id: currentUser.id, content: e.target.result, type: 'image' });
-  };
-  reader.readAsDataURL(input.files[0]);
-  input.value = '';
+  if (!ACTIVE_CIRCLE||!input.files[0]) return;
+  const r=new FileReader();
+  r.onload=async e=>{ await sb.from('messages').insert({circle_id:ACTIVE_CIRCLE.id,user_id:USER.id,content:e.target.result,type:'image'}); };
+  r.readAsDataURL(input.files[0]); input.value='';
 }
 
 function updateChatUI() {
-  const locked = activeCircle?.chat_locked;
-  G('chat-locked-bar').style.display = locked ? 'block' : 'none';
-  G('chat-bar').style.display = locked && activeCircle?.admin_id !== currentUser?.id ? 'none' : 'flex';
+  const locked=ACTIVE_CIRCLE?.chat_locked;
+  G('chat-locked-bar').style.display=locked?'block':'none';
+  G('chat-bar').style.display=(locked&&ACTIVE_CIRCLE?.admin_id!==USER?.id)?'none':'flex';
 }
 
 async function loadMembers() {
-  if (!activeCircle) return;
-  const { data } = await sb.from('circle_members')
-    .select('*, profiles(full_name, username)')
-    .eq('circle_id', activeCircle.id)
-    .eq('status', 'approved');
-  const isAdmin = activeCircle.admin_id === currentUser?.id;
-  G('cd-members-list').innerHTML = (data || []).map(m => {
-    const isThisAdmin = activeCircle.admin_id === m.user_id;
+  if (!ACTIVE_CIRCLE) return;
+  const { data } = await sb.from('circle_members').select('*, profiles(full_name,username)').eq('circle_id',ACTIVE_CIRCLE.id).eq('status','approved');
+  const isAdmin=ACTIVE_CIRCLE.admin_id===USER?.id;
+  G('cd-members-list').innerHTML=(data||[]).map(m=>{
+    const isThisAdmin=ACTIVE_CIRCLE.admin_id===m.user_id;
     return `<div class="member-row">
-      <div class="m-ava">${(m.profiles?.full_name || 'U')[0].toUpperCase()}</div>
-      <div style="flex:1">
-        <div class="m-name">${esc(m.profiles?.full_name || 'Member')}${isThisAdmin ? '<span class="m-admin">ADMIN</span>' : ''}</div>
-        <div class="m-sub">@${m.profiles?.username || '—'}</div>
-      </div>
-      ${isAdmin && !isThisAdmin ? `<button class="m-remove" onclick="removeMember('${m.user_id}')">Remove</button>` : ''}
+      <div class="m-ava">${(m.profiles?.full_name||'U')[0].toUpperCase()}</div>
+      <div style="flex:1"><div class="m-name">${esc(m.profiles?.full_name||'Member')}${isThisAdmin?'<span class="m-admin">ADMIN</span>':''}</div><div class="m-sub">@${m.profiles?.username||'—'}</div></div>
+      ${isAdmin&&!isThisAdmin?`<button class="m-remove" onclick="removeMember('${m.user_id}')">Remove</button>`:''}
     </div>`;
   }).join('');
 }
 
 async function removeMember(userId) {
   if (!confirm('Remove this member?')) return;
-  await sb.from('circle_members').delete().eq('circle_id', activeCircle.id).eq('user_id', userId);
-  await loadMembers();
-  toast('Member removed.');
+  await sb.from('circle_members').delete().eq('circle_id',ACTIVE_CIRCLE.id).eq('user_id',userId);
+  await loadMembers(); toast('Member removed.');
 }
 
 function renderCircleInfo() {
-  if (!activeCircle) return;
-  G('cd-info-body').innerHTML = `
-    <div class="fgroup"><label class="flabel">Description</label><div style="font-size:14px;color:var(--txt3);line-height:1.6">${esc(activeCircle.description || 'No description.')}</div></div>
-    <div class="fgroup"><label class="flabel">Type</label><div style="font-size:14px;color:var(--txt);font-weight:600">${activeCircle.type === 'paid' ? '💎 Paid' : '🆓 Free'}</div></div>
-    <div class="fgroup"><label class="flabel">Rating</label><div style="font-size:14px;color:#F59E0B">⭐ ${activeCircle.rating || 'No ratings yet'}${activeCircle.rating_count ? ` (${activeCircle.rating_count})` : ''}</div></div>
-    ${activeCircle.paystack_link ? `<div class="fgroup"><label class="flabel">Payment link</label><a href="${activeCircle.paystack_link}" target="_blank" style="font-size:13px;color:var(--p);word-break:break-all">${activeCircle.paystack_link}</a></div>` : ''}
-  `;
+  if (!ACTIVE_CIRCLE) return;
+  G('cd-info-body').innerHTML=`
+    <div class="fgroup"><label class="flabel">Description</label><div style="font-size:14px;color:var(--txt3);line-height:1.6">${esc(ACTIVE_CIRCLE.description||'No description.')}</div></div>
+    <div class="fgroup"><label class="flabel">Type</label><div style="font-size:14px;font-weight:600;color:var(--txt)">${ACTIVE_CIRCLE.type==='paid'?'💎 Paid':'🆓 Free'}</div></div>
+    <div class="fgroup"><label class="flabel">Rating</label><div style="font-size:14px;color:#F59E0B">⭐ ${ACTIVE_CIRCLE.rating||'No ratings yet'}${ACTIVE_CIRCLE.rating_count?` (${ACTIVE_CIRCLE.rating_count})`:''}</div></div>
+    ${ACTIVE_CIRCLE.paystack_link?`<div class="fgroup"><label class="flabel">Payment link</label><a href="${ACTIVE_CIRCLE.paystack_link}" target="_blank" style="font-size:13px;color:var(--p);word-break:break-all">${ACTIVE_CIRCLE.paystack_link}</a></div>`:''}`;
 }
 
 async function leaveCircle() {
   if (!confirm('Leave this circle?')) return;
-  await sb.from('circle_members').delete().eq('circle_id', activeCircle.id).eq('user_id', currentUser.id);
-  closePanel('panel-circle');
-  await loadCircles();
-  renderHome();
-  toast('You left the circle.');
+  await sb.from('circle_members').delete().eq('circle_id',ACTIVE_CIRCLE.id).eq('user_id',USER.id);
+  closePanel('panel-circle'); await loadCircles(); renderHome(); toast('You left the circle.');
 }
 
-// ADMIN
 function openAdminPanel() {
-  if (!activeCircle) return;
-  G('ap-name').value = activeCircle.name;
-  G('ap-desc').value = activeCircle.description || '';
-  G('ap-pay-row').style.display = activeCircle.type === 'paid' ? 'block' : 'none';
-  G('ap-pay').value = activeCircle.paystack_link || '';
-  G('chat-lock-toggle').classList.toggle('on', !!activeCircle.chat_locked);
+  if (!ACTIVE_CIRCLE) return;
+  G('ap-name').value=ACTIVE_CIRCLE.name; G('ap-desc').value=ACTIVE_CIRCLE.description||'';
+  G('ap-pay-row').style.display=ACTIVE_CIRCLE.type==='paid'?'block':'none';
+  G('ap-pay').value=ACTIVE_CIRCLE.paystack_link||'';
+  G('chat-lock-toggle').classList.toggle('on',!!ACTIVE_CIRCLE.chat_locked);
   openModal('modal-admin');
 }
 
 async function saveAdminPanel() {
-  if (!activeCircle) return;
-  const chatLocked = G('chat-lock-toggle').classList.contains('on');
+  if (!ACTIVE_CIRCLE) return;
+  const chatLocked=G('chat-lock-toggle').classList.contains('on');
   const { data, error } = await sb.from('circles').update({
-    name: G('ap-name').value.trim() || activeCircle.name,
-    description: G('ap-desc').value.trim(),
-    paystack_link: G('ap-pay').value.trim() || null,
-    chat_locked: chatLocked
-  }).eq('id', activeCircle.id).select().single();
-  if (error) { toast('Error: ' + error.message); return; }
-  activeCircle = data;
-  closeModal('modal-admin');
-  G('cd-name').textContent = activeCircle.name;
-  renderCircleInfo();
-  updateChatUI();
-  toast('Settings saved!');
+    name:G('ap-name').value.trim()||ACTIVE_CIRCLE.name,
+    description:G('ap-desc').value.trim(),
+    paystack_link:G('ap-pay').value.trim()||null,
+    chat_locked:chatLocked
+  }).eq('id',ACTIVE_CIRCLE.id).select().single();
+  if (error) { toast('Error: '+error.message); return; }
+  ACTIVE_CIRCLE=data; closeModal('modal-admin');
+  G('cd-name').textContent=ACTIVE_CIRCLE.name; renderCircleInfo(); updateChatUI(); toast('Settings saved!');
 }
 
 async function pauseCircle() {
-  if (!activeCircle || !confirm('Pause this circle?')) return;
-  await sb.from('circles').update({ is_active: false }).eq('id', activeCircle.id);
-  closeModal('modal-admin');
-  toast('Circle paused.');
+  if (!ACTIVE_CIRCLE||!confirm('Pause this circle?')) return;
+  await sb.from('circles').update({is_active:false}).eq('id',ACTIVE_CIRCLE.id);
+  closeModal('modal-admin'); toast('Circle paused.');
 }
 
 async function deleteCircle() {
-  if (!activeCircle || !confirm('Delete this circle permanently?')) return;
-  await sb.from('circles').delete().eq('id', activeCircle.id);
-  closeModal('modal-admin');
-  closePanel('panel-circle');
-  await loadCircles();
-  renderHome();
-  toast('Circle deleted.');
+  if (!ACTIVE_CIRCLE||!confirm('Delete this circle permanently? This cannot be undone.')) return;
+  await sb.from('circles').delete().eq('id',ACTIVE_CIRCLE.id);
+  closeModal('modal-admin'); closePanel('panel-circle'); await loadCircles(); renderHome(); toast('Circle deleted.');
 }
 
 // RATE
-function tapStar(n) { starRating = n; document.querySelectorAll('#star-row .star').forEach((s, i) => s.classList.toggle('on', i < n)); }
+function tapStar(n) { starRating=n; document.querySelectorAll('#star-row .star').forEach((s,i)=>s.classList.toggle('on',i<n)); }
 async function submitRate() {
   if (!starRating) { toast('Please pick a rating.'); return; }
-  if (activeCircle) {
-    const newCount = (activeCircle.rating_count || 0) + 1;
-    const newRating = Math.round(((activeCircle.rating || 0) * (newCount - 1) + starRating) / newCount * 10) / 10;
-    await sb.from('circles').update({ rating: newRating, rating_count: newCount }).eq('id', activeCircle.id);
-    activeCircle.rating = newRating; activeCircle.rating_count = newCount;
-    renderCircleInfo();
+  if (ACTIVE_CIRCLE) {
+    const newCount=(ACTIVE_CIRCLE.rating_count||0)+1;
+    const newRating=Math.round(((ACTIVE_CIRCLE.rating||0)*(newCount-1)+starRating)/newCount*10)/10;
+    await sb.from('circles').update({rating:newRating,rating_count:newCount}).eq('id',ACTIVE_CIRCLE.id);
+    ACTIVE_CIRCLE.rating=newRating; ACTIVE_CIRCLE.rating_count=newCount; renderCircleInfo();
   }
-  closeModal('modal-rate');
-  toast(`Rated ${starRating}★ — thanks!`);
+  closeModal('modal-rate'); toast(`Rated ${starRating}★ — thanks!`);
 }
 
-// ═══════════════════════════════════════════
-// EXECUTION
-// ═══════════════════════════════════════════
+// ── EXECUTION ─────────────────────────────
 function openExec(id) {
-  execTask = allTasks.find(t => t.id === id); if (!execTask) return;
-  G('exec-title').textContent = execTask.title;
-  G('exec-sub').textContent = 'Scheduled: ' + fmtT(execTask.scheduled_time) + ' · ' + execTask.scheduled_date;
-  let secs = 1500; clearInterval(execIv);
-  G('exec-timer').textContent = fmtSecs(secs);
-  execIv = setInterval(() => {
-    if (secs <= 0) { clearInterval(execIv); return; }
-    secs--;
-    G('exec-timer').textContent = fmtSecs(secs);
-    G('exec-ring-c').style.strokeDashoffset = 521 * (1 - (secs / 1500) * 0.75);
-  }, 1000);
+  execTask=TASKS.find(t=>t.id===id); if (!execTask) return;
+  G('exec-title').textContent=execTask.title;
+  G('exec-sub').textContent='Scheduled: '+fmtT(execTask.scheduled_time)+' · '+execTask.scheduled_date;
+  let secs=1500; clearInterval(execIv);
+  G('exec-timer').textContent=fmtSecs(secs);
+  execIv=setInterval(()=>{ if(secs<=0){clearInterval(execIv);return;} secs--; G('exec-timer').textContent=fmtSecs(secs); G('exec-ring-c').style.strokeDashoffset=521*(1-(secs/1500)*.75); },1000);
   G('exec-screen').classList.add('on');
 }
-
 function closeExec() { clearInterval(execIv); G('exec-screen').classList.remove('on'); }
-
 async function showedUp() {
   closeExec();
   if (execTask) await completeTask(execTask.id);
-  G('suc-sub').textContent = `Streak: ${currentProfile?.streak_count || 0} days · Keep going!`;
+  G('suc-sub').textContent=`Streak: ${PROFILE?.streak_count||0} days · Keep going!`;
   G('success').classList.add('on');
-  setTimeout(() => G('success').classList.remove('on'), 2200);
+  setTimeout(()=>G('success').classList.remove('on'),2200);
 }
 
-// ═══════════════════════════════════════════
-// CHART & ACHIEVEMENTS
-// ═══════════════════════════════════════════
+// ── CHART & ACHIEVEMENTS ──────────────────
 function renderChart() {
-  const days = parseInt(G('chart-period')?.value || '7');
-  const today = new Date();
-  const maxC = days <= 7 ? days : days <= 30 ? 10 : 12;
-  const step = Math.ceil(days / maxC);
-  let total = 0;
-  const cols = [];
-  for (let i = maxC - 1; i >= 0; i--) {
-    const d = new Date(today); d.setDate(d.getDate() - i * step);
-    const ds = dtStr(d);
-    const done = allTasks.filter(t => t.scheduled_date === ds && t.status === 'completed').length;
-    total += done;
-    cols.push({ l: d.toLocaleDateString('en', { weekday: 'short' }).slice(0, 1), done, today: ds === todayStr() });
+  const days=parseInt(G('chart-period')?.value||'7');
+  const today=new Date(); const maxC=days<=7?days:days<=30?10:12; const step=Math.ceil(days/maxC);
+  let total=0; const cols=[];
+  for(let i=maxC-1;i>=0;i--){
+    const d=new Date(today); d.setDate(d.getDate()-i*step);
+    const ds=dtStr(d);
+    const done=TASKS.filter(t=>t.scheduled_date===ds&&t.status==='completed').length;
+    total+=done; cols.push({l:d.toLocaleDateString('en',{weekday:'short'}).slice(0,1),done,today:ds===todayStr()});
   }
-  const max = Math.max(...cols.map(c => c.done), 1);
-  G('prod-chart').innerHTML = cols.map(c => `<div class="bar-col"><div class="bar${c.today ? ' today' : ''}" style="height:${Math.max(4, Math.round((c.done / max) * 72))}px"></div><div class="bar-lbl">${c.l}</div></div>`).join('');
-  G('chart-summary').innerHTML = `<span class="chart-hi">${total} session${total !== 1 ? 's' : ''}</span> completed in the last ${days} days.`;
+  const max=Math.max(...cols.map(c=>c.done),1);
+  G('prod-chart').innerHTML=cols.map(c=>`<div class="bar-col"><div class="bar${c.today?' today':''}" style="height:${Math.max(4,Math.round((c.done/max)*72))}px"></div><div class="bar-lbl">${c.l}</div></div>`).join('');
+  G('chart-summary').innerHTML=`<span class="chart-hi">${total} session${total!==1?'s':''}</span> completed in the last ${days} days.`;
 }
 
 function renderAchievements() {
-  const done = currentProfile?.sessions_completed || 0;
-  const streak = currentProfile?.streak_count || 0;
-  const list = [];
-  if (done >= 1) list.push({ i: '⚡', t: 'First execution', s: 'Completed your first session' });
-  if (streak >= 7) list.push({ i: '🔥', t: '7-day streak', s: '7 consecutive days' });
-  if (allCircles.length) list.push({ i: '👥', t: 'Circle founder', s: 'Created your first circle' });
-  if (done >= 10) list.push({ i: '💪', t: '10 sessions done', s: 'Building real momentum' });
-  const locked = [{ i: '🏆', t: '30-day streak', s: `${Math.max(0, 30 - streak)} days to go`, locked: true }];
-  G('achievements').innerHTML = [...list, ...locked].map(a => `
-    <div style="display:flex;gap:14px;align-items:center;padding:13px 0;border-bottom:1px solid var(--border);${a.locked ? 'opacity:.35' : ''}">
+  const done=PROFILE?.sessions_completed||0; const streak=PROFILE?.streak_count||0;
+  const list=[];
+  if(done>=1) list.push({i:'⚡',t:'First execution',s:'Completed your first session'});
+  if(streak>=7) list.push({i:'🔥',t:'7-day streak',s:'7 consecutive days of showing up'});
+  if(CIRCLES.length) list.push({i:'👥',t:'Circle founder',s:'Created your first circle'});
+  if(done>=10) list.push({i:'💪',t:'10 sessions done',s:'Building real momentum'});
+  const locked=[{i:'🏆',t:'30-day streak',s:`${Math.max(0,30-streak)} days to go`,locked:true}];
+  G('achievements').innerHTML=[...list,...locked].map(a=>`
+    <div style="display:flex;gap:14px;align-items:center;padding:13px 0;border-bottom:1px solid var(--border);${a.locked?'opacity:.35':''}">
       <div style="width:44px;height:44px;border-radius:13px;background:var(--plo);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0">${a.i}</div>
       <div><div style="font-size:14px;font-weight:600;color:var(--txt)">${a.t}</div><div style="font-size:12px;color:var(--txt3);margin-top:1px">${a.s}</div></div>
-    </div>`).join('') || `<div class="empty" style="padding:20px 0"><div class="empty-sub">Complete sessions to unlock achievements.</div></div>`;
+    </div>`).join('');
 }
 
-// ═══════════════════════════════════════════
-// MAINTENANCE MODE
-// ═══════════════════════════════════════════
+// ── MAINTENANCE ───────────────────────────
 async function toggleMaintenance() {
-  const toggle = G('maintenance-toggle');
-  const isOn = toggle.classList.contains('on');
-  const newVal = !isOn;
-  toggle.classList.toggle('on', newVal);
-  await sb.from('app_config').upsert({ key: 'maintenance_mode', value: String(newVal), updated_by: currentUser.id });
-  toast(newVal ? '🔧 Maintenance mode ON — users will see maintenance screen.' : '✅ Maintenance mode OFF — app is live.');
+  const isOn=G('maintenance-toggle').classList.contains('on');
+  const newVal=!isOn;
+  G('maintenance-toggle').classList.toggle('on',newVal);
+  await sb.from('app_config').upsert({key:'maintenance_mode',value:String(newVal),updated_by:USER.id},{onConflict:'key'});
+  toast(newVal?'🔧 Maintenance mode ON — users see maintenance screen.':'✅ Maintenance mode OFF — app is live.');
 }
+function adminBypass() { maintenanceBypass=true; G('maintenance').classList.remove('on'); showScreen('auth'); }
 
-async function loadMaintenanceSetting() {
-  const { data } = await sb.from('app_config').select('value').eq('key', 'maintenance_mode').single();
-  G('maintenance-toggle')?.classList.toggle('on', data?.value === 'true');
-}
-
-function adminBypass() {
-  maintenanceBypass = true;
-  G('maintenance').classList.remove('on');
-  showScreen('auth');
-}
-
-// ═══════════════════════════════════════════
-// DARK MODE
-// ═══════════════════════════════════════════
+// ── DARK MODE ─────────────────────────────
 function toggleDark() {
-  darkMode = !darkMode;
-  document.documentElement.setAttribute('data-theme', darkMode ? 'dark' : 'light');
-  G('dark-toggle').classList.toggle('on', darkMode);
-  localStorage.setItem('routyn_dark', darkMode);
+  darkMode=!darkMode;
+  document.documentElement.setAttribute('data-theme',darkMode?'dark':'light');
+  G('dark-toggle').classList.toggle('on',darkMode);
+  localStorage.setItem('r_dark',darkMode);
 }
 
-// ═══════════════════════════════════════════
-// UTILS
-// ═══════════════════════════════════════════
-function openModal(id) { G(id).classList.add('on'); }
-function closeModal(id) { G(id).classList.remove('on'); }
-function openPanel(id) { G(id).classList.add('on'); }
-function closePanel(id) {
+// ── UTILS ─────────────────────────────────
+function openModal(id){G(id).classList.add('on');}
+function closeModal(id){G(id).classList.remove('on');}
+function openPanel(id){G(id).classList.add('on');}
+function closePanel(id){
   G(id).classList.remove('on');
-  if (id === 'panel-circle' && msgSubscription) { msgSubscription.unsubscribe(); msgSubscription = null; }
+  if(id==='panel-circle'&&msgSub){msgSub.unsubscribe();msgSub=null;}
 }
-document.querySelectorAll('.overlay').forEach(o => o.addEventListener('click', e => { if (e.target === o) o.classList.remove('on'); }));
-function selChip(el) { el.closest('.chip-row').querySelectorAll('.chip').forEach(c => c.classList.remove('on')); el.classList.add('on'); }
-function copyText(text) { navigator.clipboard?.writeText(text).catch(() => {}); toast('Link copied! 📋'); }
-function todayStr() { return dtStr(new Date()); }
-function dtStr(d) { return d.toISOString().slice(0, 10); }
-function pad(n) { return String(n).padStart(2, '0'); }
-function fmtT(t) { if (!t) return '—'; const [h, m] = t.split(':'); const hr = parseInt(h); return `${hr % 12 || 12}:${m} ${hr < 12 ? 'AM' : 'PM'}`; }
-function fmtDate(iso) { return new Date(iso).toLocaleTimeString('en', { hour: '2-digit', minute: '2-digit' }); }
-function fmtSecs(s) { return `${pad(Math.floor(s / 60))}:${pad(s % 60)}`; }
-function esc(s) { return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
-function toast(msg) {
-  const t = G('toast'); t.textContent = msg; t.classList.add('on');
-  clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('on'), 2600);
-}
+document.querySelectorAll('.overlay').forEach(o=>o.addEventListener('click',e=>{if(e.target===o)o.classList.remove('on');}));
+function selChip(el){el.closest('.chip-row').querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));el.classList.add('on');}
+function copyText(text){navigator.clipboard?.writeText(text).catch(()=>{});toast('Link copied! 📋');}
+function todayStr(){return dtStr(new Date());}
+function dtStr(d){return d.toISOString().slice(0,10);}
+function pad(n){return String(n).padStart(2,'0');}
+function fmtT(t){if(!t)return'—';const[h,m]=t.split(':');const hr=parseInt(h);return`${hr%12||12}:${m} ${hr<12?'AM':'PM'}`;}
+function fmtDate(iso){return new Date(iso).toLocaleTimeString('en',{hour:'2-digit',minute:'2-digit'});}
+function fmtSecs(s){return`${pad(Math.floor(s/60))}:${pad(s%60)}`;}
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function toast(msg){const t=G('toast');t.textContent=msg;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2600);}
 
-// ═══════════════════════════════════════════
-// START
-// ═══════════════════════════════════════════
 boot();
 </script>
 </body>
 </html>
+HTMLEOF
+echo "Done. Size: $(wc -c < /mnt/user-data/outputs/routyn.html) bytes"
